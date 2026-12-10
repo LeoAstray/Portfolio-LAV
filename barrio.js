@@ -257,6 +257,12 @@
     const link = event.target.closest('a');
     focusStop = running && event.detail === 0 && link ? ids.indexOf(link.hash.slice(1)) : -1;
     if (focusStop >= 0 && !posters[focusStop].inert) focusProject();
+
+    if (!running || event.defaultPrevented || !link?.matches('.hero-copy a[href="#proyectos"]') ||
+        event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    moveTo(scrollY + stops[0].getBoundingClientRect().top);
   });
   function focusProject() {
     if (focusStop >= 0 && running && !posters[focusStop].inert) {
