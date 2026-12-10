@@ -1,4 +1,3 @@
-// El desplazamiento del documento es la única línea de tiempo. No se captura la rueda.
 (() => {
   const walk = document.querySelector('.walk');
   const view = walk.querySelector('.walk-view');
@@ -21,8 +20,8 @@
   const clamp = t => Math.max(0, Math.min(t, 1));
   const ease = t => t * t * (3 - 2 * t);
   const between = (value, from, to) => ease(clamp((value - from) / (to - from)));
-  const ids = ['proyectos', 'spring-boot'];
-  const anchors = [projects, posters[1]];
+  const ids = ['proyectos', 'lav', 'spring-boot'];
+  const anchors = [projects, ...posters.slice(1)];
   let width, height, step, pin, top, activeStop, drag, frame;
   let lookX = 0, lookY = 0, targetX = 0, targetY = 0;
   let running = false;
@@ -39,22 +38,24 @@
       if (index === i) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
-    previous.href = index === 2 ? '#proyectos' : '#inicio';
-    previous.setAttribute('aria-label', index === 2 ? 'Ver Nodo Norte' : 'Volver al mural');
-    next.href = index === 2 ? '#trayectoria' : '#spring-boot';
-    next.setAttribute('aria-label', index === 2 ? 'Ir a la trayectoria' : 'Ver Spring Boot');
+    const back = map[Math.max(0, index - 1)];
+    const forward = map[index + 1];
+    previous.href = back.hash;
+    previous.setAttribute('aria-label', 'Volver a ' + back.textContent);
+    next.href = forward?.hash || '#trayectoria';
+    next.setAttribute('aria-label', forward ? 'Ver ' + forward.textContent : 'Ir a la trayectoria');
   }
 
   function draw() {
     frame = 0;
     if (!running) return;
     const distance = (scrollY - top + pin) / step;
-    if (activeStop != null && (distance > 3.6 || distance < -1)) return;
+    if (activeStop != null && (distance > 4.2 || distance < -1)) return;
     const approach = between(distance, 0, .9);
-    const turn = between(distance, 1.27, 2.12);
+    const turn = (between(distance, 1.12, 1.88) + between(distance, 2.12, 2.88)) / 2;
     const opening = Math.sin(Math.PI * turn);
     const reveal = between(distance, .25, .67);
-    const station = distance < .49 ? 0 : turn < .5 ? 1 : 2;
+    const station = distance < .49 ? 0 : 1 + Math.round(turn * 2);
     setStop(station);
 
     lookX += (targetX - lookX) * .12;
@@ -73,20 +74,20 @@
     wall.style.visibility = station ? 'hidden' : '';
     projects.style.opacity = nav.style.opacity = reveal;
     projects.style.visibility = nav.style.visibility = station ? '' : 'hidden';
-    nav.style.setProperty('--route', (approach + turn) * .5);
+    nav.style.setProperty('--route', (approach + 2 * turn) / 3);
 
     for (const [i, poster] of posters.entries()) {
-      const offset = i ? 1 - turn : 1 - approach - turn;
+      const offset = i + 1 - approach - 2 * turn;
       const abs = Math.abs(offset);
-      const visible = station && abs < .47;
+      const visible = station && abs < .78;
       poster.style.visibility = visible ? 'visible' : 'hidden';
       if (!visible) continue;
-      const side = i ? -1 : 1;
-      const shift = width * offset * 2.05 + lookX * width * .017;
+      const side = 1 - i;
+      const shift = width * offset * 1.08 + lookX * width * .017;
       const depth = width * abs * .85;
       const angle = side * (width > 768 ? 11 : 3) - 53 * offset + lookX * 2.4;
       poster.style.transform = `perspective(${Math.max(920, width)}px) translate3d(${shift}px, calc(-50% + ${lookY * 8}px), ${-depth}px) rotateY(${angle}deg) rotateX(${lookY * -2}deg) rotate(var(--tilt))`;
-      poster.style.opacity = 1 - between(abs, .24, .46);
+      poster.style.opacity = 1 - between(abs, .38, .77);
     }
     if (Math.abs(targetX - lookX) + Math.abs(targetY - lookY) > .005) requestDraw();
   }
@@ -118,6 +119,82 @@
     requestDraw();
   }
 
+  // Una ráfaga de rueda o de trackpad solo puede iniciar un desplazamiento.
+  const sections = ['#trayectoria', '#formacion', '#contacto'].map(id => document.querySelector(id));
+  let travel, lastWheel = -Infinity, touch;
+  function destinations() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const points = [0, ...stops.map(stop => stop.getBoundingClientRect().top + scrollY),
+      ...sections.map(section => Math.min(max, section.getBoundingClientRect().top + scrollY))];
+    // Si una sección es más alta que la ventana, permite leer también el final.
+    const result = [];
+    for (const y of points) {
+      const last = result.at(-1);
+      if (last != null && y - last < 3) continue;
+      if (last != null && y - last > innerHeight + 12 &&
+          ((last === 0 && wall.offsetHeight > innerHeight + 24) || last >= points[4] - 1)) {
+        for (let p = last + innerHeight * .85; p < y - innerHeight; p += innerHeight * .85) result.push(p);
+        result.push(y - innerHeight);
+      }
+      result.push(y);
+    }
+    return result;
+  }
+
+  function advance(direction) {
+    if (travel) return;
+    const points = destinations();
+    const target = direction > 0 ? points.find(y => y > scrollY + 3)
+      : points.reverse().find(y => y < scrollY - 3);
+    if (target == null) return;
+    const from = scrollY;
+    const startTime = performance.now();
+    const duration = Math.min(560, 250 + Math.abs(target - from) * .38);
+    function move(now) {
+      const t = clamp((now - startTime) / duration);
+      scrollTo({ top: from + (target - from) * ease(t), behavior: 'instant' });
+      travel = t < 1 ? requestAnimationFrame(move) : 0;
+    }
+    travel = requestAnimationFrame(move);
+  }
+
+  function cancelTravel() {
+    cancelAnimationFrame(travel);
+    travel = 0;
+  }
+
+  window.addEventListener('wheel', event => {
+    if (!running || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+        !event.cancelable || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    const now = performance.now();
+    const tail = now - lastWheel < 155;
+    lastWheel = now;
+    if (travel || tail || drag?.moved || document.body.classList.contains('intro-active')) return;
+    advance(Math.sign(event.deltaY));
+  }, { passive: false });
+
+  // Deja los gestos horizontales al giro manual y el zoom al navegador.
+  window.addEventListener('touchstart', event => {
+    touch = running && event.touches.length === 1 && !event.target.closest('.touch-paint, .intro')
+      ? { x: event.touches[0].clientX, y: event.touches[0].clientY, consumed: !!travel } : null;
+  }, { passive: true });
+  window.addEventListener('touchmove', event => {
+    if (!running || !touch || event.touches.length !== 1 || !event.cancelable) return;
+    const dy = touch.y - event.touches[0].clientY;
+    if (drag?.moved || Math.abs(touch.x - event.touches[0].clientX) > Math.abs(dy)) return;
+    event.preventDefault();
+    if (touch.consumed || Math.abs(dy) < 24) return;
+    touch.consumed = true;
+    drag = null;
+    advance(Math.sign(dy));
+  }, { passive: false });
+  document.addEventListener('click', event => {
+    if (event.target.closest('a, button')) cancelTravel();
+  });
+  window.addEventListener('keydown', cancelTravel);
+  window.addEventListener('resize', cancelTravel);
+
   function endDrag(event) {
     if (!drag || (event.pointerId != null && event.pointerId !== drag.id)) return;
     const { moved, origin, delta } = drag;
@@ -126,13 +203,13 @@
     if (!moved) return;
     blockClick = true;
     setTimeout(() => { blockClick = false; }, 0);
-    const target = Math.max(0, Math.min(2, origin - (Math.abs(delta) > Math.min(90, width * .14) ? Math.sign(delta) : 0)));
-    scrollTo({ top: target ? top - pin + (target === 1 ? 1 : 2.2) * step : 0, behavior: 'smooth' });
+    const target = Math.max(0, Math.min(3, origin - (Math.abs(delta) > Math.min(90, width * .14) ? Math.sign(delta) : 0)));
+    scrollTo({ top: target ? top - pin + target * step : 0, behavior: 'smooth' });
   }
 
   view.addEventListener('pointerdown', event => {
     blockClick = false;
-    if (!running || !event.isPrimary || event.button !== 0 ||
+    if (!running || travel || !event.isPrimary || event.button !== 0 ||
         event.target.closest('button, .paint-surface, .hero-copy, .hero-bottom, .walk-nav, .section-head')) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, scroll: scrollY, origin: activeStop, delta: 0 };
   });
@@ -158,7 +235,7 @@
     }
     drag.delta = dx;
     const position = drag.scroll - dx / width * step * 1.8;
-    scrollTo({ top: Math.max(0, Math.min(top - pin + 2.2 * step, position)), behavior: 'instant' });
+    scrollTo({ top: Math.max(0, Math.min(top - pin + 3 * step, position)), behavior: 'instant' });
   });
   view.addEventListener('click', event => {
     if (blockClick) { event.preventDefault(); event.stopPropagation(); }
@@ -187,12 +264,13 @@
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const index = activeStop + (event.key === 'ArrowRight' ? 1 : -1);
-    if (index === 3) document.querySelector('#trayectoria').scrollIntoView();
+    if (index === 4) document.querySelector('#trayectoria').scrollIntoView();
     else if (index >= 0) map[index].click();
   });
 
   const observer = new ResizeObserver(measure);
   function disable() {
+    cancelTravel();
     running = false;
     observer.disconnect();
     cancelAnimationFrame(frame);

@@ -3,6 +3,7 @@ function setupWallPainting(startSpray, stopSpray) {
   const tools = document.querySelector('.paint-tools');
   const canvas = surface.querySelector('canvas');
   const context = canvas.getContext('2d');
+  const preview = document.querySelector('.mural-preview canvas')?.getContext('2d');
   if (!context) return;
 
   const mode = tools.querySelector('.paint-mode');
@@ -96,6 +97,8 @@ function setupWallPainting(startSpray, stopSpray) {
     stroke = null;
     cancelAnimationFrame(frame);
     setSpraying(false);
+    preview?.clearRect(0, 0, canvas.width, canvas.height);
+    preview?.drawImage(canvas, 0, 0);
   }
 
   function wallPoint({ clientX, clientY }) {
@@ -180,6 +183,7 @@ function setupWallPainting(startSpray, stopSpray) {
   clear.addEventListener('click', () => {
     stopStroke();
     context.clearRect(0, 0, canvas.width, canvas.height);
+    preview?.clearRect(0, 0, canvas.width, canvas.height);
     status.textContent = 'Trazos borrados.';
   });
 

@@ -9,10 +9,10 @@
   <link rel="icon" href="assets/lav.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="barrio.css">
-  <script src="wall-paint.js" defer></script>
+  <link rel="stylesheet" href="barrio.css?v=2">
+  <script src="wall-paint.js?v=2" defer></script>
   <script src="main.js?v=6" defer></script>
-  <script src="barrio.js" defer></script>
+  <script src="barrio.js?v=2" defer></script>
 </head>
 <body id="inicio">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@
 
         <div class="mural-position">
           <div class="mural" id="mural">
-            <svg class="mural-art" viewBox="0 0 640 470" role="img" aria-labelledby="mural-title">
+            <svg class="mural-art" id="mural-source" viewBox="0 0 640 470" role="img" aria-labelledby="mural-title">
               <title id="mural-title">Un grafitero pinta las letras redondeadas LAV en blanco y negro sobre un muro</title>
               <defs>
                 <path id="letter-l" d="M91 130C109 112 139 112 154 126C168 138 164 160 157 183L139 248C137 255 142 259 150 256C170 249 182 239 199 237C219 235 232 249 232 269C231 290 211 303 191 310L121 337C97 346 77 342 67 326C56 311 60 290 67 267L94 173C80 179 68 174 67 159C65 148 77 139 91 130Z"/>
@@ -183,6 +183,19 @@
           <p>Web de una comunidad tecnológica de A Coruña, con un calendario de eventos y formularios de inscripción.</p>
           <ul class="project-tags" aria-label="Tecnologías"><li>Bootstrap</li><li>JavaScript</li></ul>
         </article>
+        <article class="project project-lav" id="lav">
+          <a class="project-link" href="https://github.com/LeoAstray/Portfolio-LAV">
+            <div class="project-poster">
+              <div class="mural-preview">
+                <svg viewBox="0 0 640 470" role="img" aria-label="Grafiti LAV con los trazos pintados en el muro"><use href="#mural-source"/></svg>
+                <canvas width="960" height="705" aria-hidden="true"></canvas>
+              </div>
+            </div>
+            <div class="project-title"><h3>Portfolio LAV</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+          </a>
+          <p>Un paseo panorámico entre grafitis. Lo que pintas con el aerosol al inicio aparece también en este cartel.</p>
+          <ul class="project-tags" aria-label="Tecnologías"><li>JavaScript</li><li>Canvas</li><li>Web Audio</li></ul>
+        </article>
         <article class="project project-spring" id="spring-boot">
           <a class="project-link" href="https://leoastray.github.io/Guia-Animada-SpringBoot/guia/index.html">
             <div class="project-poster">
@@ -202,11 +215,13 @@
       <div class="walk-map">
         <a href="#inicio">Mural</a>
         <a href="#proyectos">Nodo Norte</a>
+        <a href="#lav">LAV</a>
         <a href="#spring-boot">Spring Boot</a>
       </div>
       <a class="walk-next" href="#spring-boot" aria-label="Ver Spring Boot"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
     </nav>
     </div>
+    <div class="walk-stop" hidden></div>
     <div class="walk-stop" hidden></div>
     <div class="walk-stop" hidden></div>
     </div>
