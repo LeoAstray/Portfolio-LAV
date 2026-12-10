@@ -189,7 +189,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .project-print { --print-angle: -4deg; position: relative; width: 85%; padding: 1.2% 1.4% 2.8%; filter: drop-shadow(.24rem .55rem .65rem #1117); transform: translate3d(var(--print-x, 0), var(--print-y, 0), 0) rotate(var(--print-angle)) scale(var(--print-scale, 1)); transition: transform .45s var(--ease-out); }
 .project-spring .project-print { --print-angle: 4deg; }
 .project-print::before, .project-print::after { position: absolute; pointer-events: none; content: ""; }
-.project-print::before { inset: 0; background: linear-gradient(#f5f2e886, #eee9dc72), var(--paper-texture) center / cover; clip-path: polygon(0 1%, 40% 0, 100% 1%, 99.5% 70%, 100% 96%, 91% 96%, 86% 100%, 56% 99%, 0 100%); }
+.project-print::before { inset: 0; background: linear-gradient(#f5f2e886, #eee9dc72), var(--paper-texture) center / cover; }
 .project-print::after { inset: -2% 38% auto; height: 7%; background: #d3c7a6ba; clip-path: polygon(1% 4%, 98% 0, 96% 28%, 100% 55%, 98% 100%, 3% 96%, 5% 71%, 0 40%); transform: rotate(-5deg); }
 .project-print img { position: relative; width: 100%; height: auto; aspect-ratio: 1080/688; object-fit: cover; filter: saturate(.74); transition: filter .35s ease; }
 .project-link:is(:hover, :focus-visible) .project-print { --print-angle: 0deg; --print-scale: 1.045; }

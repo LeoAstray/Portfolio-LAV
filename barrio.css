@@ -101,7 +101,6 @@
   z-index: -1;
   inset: 0;
   background: linear-gradient(98deg, #f5f2e8cb, #ece9df88), var(--paper-texture) center / cover;
-  clip-path: polygon(0 .3%, 30% 0, 81% .4%, 100% 0, 99.7% 80%, 100% 97.8%, 97.4% 99.9%, 63% 99.5%, 33% 100%, 0 99.3%, .3% 55%);
 }
 .is-on .project::after {
   inset: -1.7% 37% auto;
