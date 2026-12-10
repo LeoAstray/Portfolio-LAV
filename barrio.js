@@ -52,7 +52,7 @@
     const distance = (scrollY - top + pin) / step;
     if (activeStop != null && (distance > 4.2 || distance < -1)) return;
     const approach = between(distance, 0, .9);
-    const turn = (between(distance, 1.12, 1.88) + between(distance, 2.12, 2.88)) / 2;
+    const turn = (between(distance, 1.04, 1.96) + between(distance, 2.04, 2.96)) / 2;
     const opening = Math.sin(Math.PI * turn);
     const reveal = between(distance, .25, .67);
     const station = distance < .49 ? 0 : 1 + Math.round(turn * 2);
@@ -146,10 +146,19 @@
     const points = destinations();
     const target = direction > 0 ? points.find(y => y > scrollY + 3)
       : points.reverse().find(y => y < scrollY - 3);
-    if (target == null) return;
+    if (target != null) moveTo(target);
+  }
+
+  function moveTo(target) {
     const from = scrollY;
+    const distance = Math.abs(target - from);
+    if (distance < 1) return;
+    const endOfWalk = top - pin + stops.length * step;
+    const insideWalk = Math.min(from, target) < endOfWalk;
+    const duration = insideWalk
+      ? Math.min(1080, 360 + distance * .8)
+      : Math.min(700, 250 + distance * .45);
     const startTime = performance.now();
-    const duration = Math.min(560, 250 + Math.abs(target - from) * .38);
     function move(now) {
       const t = clamp((now - startTime) / duration);
       scrollTo({ top: from + (target - from) * ease(t), behavior: 'instant' });
@@ -204,7 +213,7 @@
     blockClick = true;
     setTimeout(() => { blockClick = false; }, 0);
     const target = Math.max(0, Math.min(3, origin - (Math.abs(delta) > Math.min(90, width * .14) ? Math.sign(delta) : 0)));
-    scrollTo({ top: target ? top - pin + target * step : 0, behavior: 'smooth' });
+    moveTo(target ? top - pin + target * step : 0);
   }
 
   view.addEventListener('pointerdown', event => {
