@@ -149,13 +149,19 @@
     if (target != null) moveTo(target);
   }
 
-  function moveTo(target) {
+  function moveTo(target, navigation = false, finish) {
     const from = scrollY;
+    target = Math.min(target, document.documentElement.scrollHeight - innerHeight);
     const distance = Math.abs(target - from);
-    if (distance < 1) return;
+    if (distance < 1) {
+      finish?.();
+      return;
+    }
     const endOfWalk = top - pin + stops.length * step;
     const insideWalk = Math.min(from, target) < endOfWalk;
-    const duration = insideWalk
+    const duration = navigation && distance > step * 1.3
+      ? Math.min(1750, 1050 + distance / step * 140)
+      : insideWalk
       ? Math.min(1080, 360 + distance * .8)
       : Math.min(700, 250 + distance * .45);
     const startTime = performance.now();
@@ -163,6 +169,10 @@
       const t = clamp((now - startTime) / duration);
       scrollTo({ top: from + (target - from) * ease(t), behavior: 'instant' });
       travel = t < 1 ? requestAnimationFrame(move) : 0;
+      if (!travel && finish) {
+        requestDraw();
+        requestAnimationFrame(finish);
+      }
     }
     travel = requestAnimationFrame(move);
   }
@@ -258,11 +268,25 @@
     focusStop = running && event.detail === 0 && link ? ids.indexOf(link.hash.slice(1)) : -1;
     if (focusStop >= 0 && !posters[focusStop].inert) focusProject();
 
-    if (!running || event.defaultPrevented || !link?.matches('.hero-copy a[href="#proyectos"]') ||
+    if (!running || event.defaultPrevented ||
+        !link?.matches('.topbar nav a, .walk-nav a, .walk-start, .hero-copy a[href="#proyectos"]') ||
         event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    moveTo(scrollY + stops[0].getBoundingClientRect().top);
+    const fromKeyboard = event.detail === 0;
+    moveTo(scrollY + target.getBoundingClientRect().top, true, fromKeyboard ? () => {
+      if (ids.includes(target.id)) {
+        focusProject();
+        return;
+      }
+      const heading = target.querySelector(target === document.body ? 'h1' : 'h2');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    } : undefined);
   });
   function focusProject() {
     if (focusStop >= 0 && running && !posters[focusStop].inert) {
@@ -279,7 +303,7 @@
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const index = activeStop + (event.key === 'ArrowRight' ? 1 : -1);
-    if (index === 4) document.querySelector('#trayectoria').scrollIntoView();
+    if (index === 4) next.click();
     else if (index >= 0) map[index].click();
   });
 
