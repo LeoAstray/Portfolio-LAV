@@ -160,8 +160,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-email { display: inline-flex; align-items: center; gap: .3rem; margin-top: clamp(1.4rem, 3vw, 2.45rem); overflow-wrap: anywhere; font-size: clamp(.9rem, 2vw, 1.4rem); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
 .contact-email .icon { transition: transform .3s var(--ease-out); }
 .contact-email:hover .icon { transform: translate(3px, -3px); }
-.portrait { width: clamp(7rem, 17vw, 13rem); height: auto; aspect-ratio: 1; margin: .5rem 1rem .5rem 0; border: .45rem solid var(--chalk); background: var(--chalk); object-fit: cover; box-shadow: .25rem .6rem 1.3rem #35353537; filter: grayscale(1); transform: rotate(7deg); transition: transform .5s var(--ease-out); }
-.portrait:hover { transform: rotate(0); }
+.portrait { width: clamp(7rem, 17vw, 13rem); height: auto; aspect-ratio: 1; margin: .5rem 1rem .5rem 0; border-radius: 50%; object-fit: cover; box-shadow: .25rem .6rem 1.3rem #35353537; }
 .contact-bottom, .contact-bottom ul { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; }
 .contact-bottom { min-height: 4.75rem; justify-content: space-between; padding-block: .8rem; border-top: 1px solid var(--ink); font-size: .82rem; font-weight: 700; }
 .contact-bottom a:hover { text-decoration: underline; text-underline-offset: .25em; }
