@@ -49,6 +49,7 @@ h1, h2, h3 { text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .wrap { width: min(100% - var(--gutter) * 2, 88rem); margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .skip-link { position: fixed; z-index: 20; inset: .6rem auto auto .6rem; padding: .8rem 1rem; color: var(--chalk); background: var(--ink); transform: translateY(-180%); }
@@ -95,12 +96,36 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .button-primary { margin-top: 1.7rem; color: var(--ink); background: var(--chalk); }
 .button-primary:hover { background: var(--stone); }
 .button-primary:focus-visible { outline-color: var(--chalk); }
-.mural-position { position: relative; width: calc(100% + clamp(1rem, 5.2vw, 6rem)); aspect-ratio: 640/470; margin-left: clamp(-2.2rem, -2.5vw, -.7rem); }
+.mural-position { --mural-shift: 1.2rem; position: relative; display: grid; width: calc(100% + clamp(1rem, 5.2vw, 6rem)); grid-template: "art" "tools" / minmax(0, 1fr); margin-left: clamp(-2.2rem, -2.5vw, -.7rem); isolation: isolate; }
+.mural-position::before { grid-area: art; aspect-ratio: 640/470; content: ""; }
 .mural { width: 100%; aspect-ratio: 640/470; pointer-events: none; transform-origin: top left; }
 .mural-art { display: block; width: 100%; height: auto; overflow: visible; }
-.mural-position .mural { transform: translateY(1.2rem); }
+.mural-position :is(.mural, .paint-surface) { grid-area: art; transform: translateY(var(--mural-shift)); }
 .painted-letters { filter: drop-shadow(.3rem .6rem .8rem #0005); }
 .painter-shadow { transform: translate(518px, 407px); }
+.paint-surface { position: relative; z-index: 1; align-self: stretch; cursor: crosshair; }
+.paint-surface.touch-paint { touch-action: none; user-select: none; -webkit-touch-callout: none; }
+.paint-surface canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.paint-surface:focus-visible { outline: 1px dashed var(--chalk); outline-offset: -5px; }
+.paint-marker { position: absolute; top: var(--key-y, 50%); left: var(--key-x, 50%); display: none; width: 1.4rem; height: 1.4rem; border: 1px solid #fff; border-radius: 100%; transform: translate(-50%, -50%); pointer-events: none; mix-blend-mode: difference; }
+.paint-marker::after { position: absolute; inset: calc(50% - 1px); border-radius: 100%; background: #fff; content: ""; }
+.paint-surface:focus-visible .paint-marker { display: block; }
+.paint-tools { position: relative; grid-area: tools; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .6rem; margin: calc(var(--mural-shift) + .25rem) 1rem 0; padding-top: .2rem; border-top: 1px dashed var(--rule-on-dark); color: var(--muted-on-dark); }
+.paint-hint { font-size: .79rem; }
+.paint-actions, .paint-inks { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem; }
+.paint-inks { gap: .15rem; }
+.paint-actions button { min-height: 2rem; padding: .18rem .48rem; border: 1px solid transparent; background: none; color: inherit; font-size: .77rem; font-weight: 700; }
+.paint-actions :is(button:hover, button[aria-pressed="true"]) { border-color: var(--rule-on-dark); color: var(--chalk); }
+.paint-ink { display: inline-flex; align-items: center; gap: .33rem; }
+.paint-ink span { width: .68rem; height: .68rem; flex: none; border: 1px solid #bbb; border-radius: 100%; background: #f3efe3; }
+.paint-ink[data-ink="carbon"] span { background: #141412; }
+.paint-actions .paint-mode { display: none; border-color: var(--rule-on-dark); }
+.paint-actions .paint-mode[aria-pressed="true"] { background: var(--chalk); color: var(--ink); }
+.paint-clear { text-decoration: underline; text-decoration-color: #ffffff60; text-underline-offset: .22em; }
+@media (any-pointer: coarse) {
+  .paint-actions .paint-mode { display: block; }
+  .paint-actions button { min-height: 2.75rem; }
+}
 .hero-bottom { position: absolute; inset: auto clamp(2.1rem, 5vw, 5rem) 1.3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-top: .8rem; border-top: 1px solid var(--rule-on-dark); }
 .hero-social { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.6rem, 2.5vw, 1.7rem); }
 .hero-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
@@ -129,13 +154,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .intro-controls .sound-toggle[aria-pressed="true"] { background: var(--chalk); color: var(--ink); }
 
 .street-pointer { display: none; position: fixed; z-index: 18; top: 0; left: 0; width: 0; height: 0; pointer-events: none; mix-blend-mode: difference; }
-.street-pointer span { position: absolute; top: -1rem; left: -1rem; width: 2rem; height: 2rem; border: 1px solid #fff; border-radius: 100%; transition: transform .28s var(--ease-out), border-color .2s ease; }
-.street-pointer span::before, .street-pointer span::after { position: absolute; inset: 50% auto auto 50%; width: .56rem; height: 1px; background: #fff; content: ""; transform: translate(-50%, -50%); }
-.street-pointer span::after { transform: translate(-50%, -50%) rotate(90deg); }
-.street-pointer.is-link span { transform: scale(1.55); border-style: dashed; }
-.street-pointer.is-down span { transform: scale(.72); }
+.street-pointer svg { position: absolute; top: -9px; left: -9px; width: 40px; height: 48px; color: #fff; overflow: visible; transform: scale(.77); transform-origin: 9px 9px; transition: transform .25s var(--ease-out); }
+.cursor-can { transform: rotate(-24deg); transform-origin: 9px 9px; transition: transform .22s var(--ease-out); }
+.cursor-cap { transition: transform .15s ease; }
+.cursor-dust { opacity: 0; }
+.street-pointer.is-link svg { transform: scale(.58); }
+.street-pointer.is-link .cursor-can { transform: rotate(-5deg); }
+.street-pointer.is-down .cursor-cap { transform: translateY(1.8px); }
+.street-pointer.is-on-wall svg { transform: scale(1); }
+.is-painting-wall .cursor-dust { opacity: 1; animation: dust-pulse .26s linear infinite alternate; }
+@keyframes dust-pulse { from { opacity: .31; transform: translateX(1px); } to { transform: translateX(-3px); } }
 @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .has-street-pointer, .has-street-pointer :is(a, button) { cursor: none; }
+  .has-street-pointer, .has-street-pointer :is(a, button, .paint-surface) { cursor: none; }
   .has-street-pointer .street-pointer { display: block; }
 }
 
@@ -227,8 +257,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-copy { padding: 0; }
   .hero-role { margin-top: 1.1rem; }
   .button-primary { margin-top: 1.15rem; }
-  .mural-position { width: min(100% + 1.5rem, 34rem); margin: .2rem auto 0; }
-  .mural-position .mural { transform: none; }
+  .mural-position { --mural-shift: 0rem; width: min(100% + 1.5rem, 34rem); margin: .2rem auto 0; }
+  .paint-tools { margin-inline: .5rem; }
   .hero-bottom { bottom: .75rem; padding-top: .55rem; }
   .street-wall::before { background: linear-gradient(160deg, #141414de, #22222282 58%, #131313e6), var(--concrete) 57% center / cover; }
   .project-grid { grid-template-columns: 1fr; gap: 2.65rem; }

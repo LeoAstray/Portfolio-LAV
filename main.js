@@ -20,6 +20,7 @@ let soundRequest = 0;
 let audio;
 let audioBuffers;
 let audioLoading;
+let wallSpray;
 
 const painter = mural.querySelector('.painter');
 const shadow = mural.querySelector('.painter-shadow');
@@ -42,8 +43,12 @@ let wallFade;
 let active = false;
 let returnFocus;
 
+function canPlaySound() {
+  return soundEnabled && !document.hidden && audioBuffers && audio.state === 'running';
+}
+
 function playSound(name) {
-  if (!soundEnabled || document.hidden || !audioBuffers || audio.state !== 'running') return false;
+  if (!canPlaySound()) return false;
   const { offset, duration, volume } = sounds[name];
   const source = audio.createBufferSource();
   const level = audio.createGain();
@@ -67,8 +72,40 @@ function playSound(name) {
 }
 
 function stopSound() {
+  stopWallSpray();
   playingSounds.forEach(source => source.stop());
   playingSounds.clear();
+}
+
+function startWallSpray() {
+  if (wallSpray || !canPlaySound()) return;
+  const { offset, duration, volume } = sounds.spray;
+  const source = audio.createBufferSource();
+  const level = audio.createGain();
+  const now = audio.currentTime;
+  source.buffer = audioBuffers.spray;
+  source.loop = true;
+  source.loopStart = offset + .05;
+  source.loopEnd = offset + duration;
+  level.gain.setValueAtTime(0, now);
+  level.gain.linearRampToValueAtTime(volume * .84, now + .045);
+  source.connect(level).connect(audio.destination);
+  source.onended = () => {
+    source.disconnect();
+    level.disconnect();
+  };
+  wallSpray = { source, level };
+  source.start(now, offset);
+}
+
+function stopWallSpray() {
+  if (!wallSpray) return;
+  const { source, level } = wallSpray;
+  const now = audio.currentTime;
+  wallSpray = null;
+  level.gain.cancelScheduledValues(now);
+  level.gain.setTargetAtTime(0, now, .015);
+  source.stop(now + .065);
 }
 
 function reflectSound(busy = false) {
@@ -99,7 +136,8 @@ async function toggleSound() {
     await Promise.all([resumed, audioLoading]);
     if (request === soundRequest) {
       reflectSound();
-      if (!active) playSound('shake');
+      if (document.body.classList.contains('is-painting-wall')) startWallSpray();
+      else if (!active) playSound('shake');
     }
   } catch {
     audioLoading = undefined;
@@ -180,6 +218,7 @@ function endIntro(transition = true) {
 
 function playIntro(origin) {
   if (active || motion.matches) return;
+  stopWallPainting?.();
   active = true;
   returnFocus = origin;
   wallFade?.cancel();
@@ -233,6 +272,8 @@ if (AudioEngine) {
   });
 }
 
+const stopWallPainting = typeof setupWallPainting === 'function' ? setupWallPainting(startWallSpray, stopWallSpray) : null;
+
 if (typeof mural.animate === 'function') {
   replay.hidden = motion.matches;
   replay.addEventListener('click', () => playIntro(replay));
@@ -281,7 +322,7 @@ function resetPoster() {
 
 function hidePointer() {
   document.body.classList.remove('has-street-pointer');
-  pointer.classList.remove('is-down');
+  pointer.classList.remove('is-down', 'is-on-wall');
   wallLight.classList.remove('is-tracking');
   resetPoster();
 }
@@ -295,6 +336,7 @@ window.addEventListener('pointermove', ({ target, clientX, clientY, pointerType 
   pointer.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
   document.body.classList.add('has-street-pointer');
   pointer.classList.toggle('is-link', Boolean(target.closest('a, button')));
+  pointer.classList.toggle('is-on-wall', Boolean(target.closest('.paint-surface')));
 
   const poster = target.closest('.project-poster');
   if (poster !== hoveredPoster) {
