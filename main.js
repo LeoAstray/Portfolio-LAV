@@ -5,6 +5,21 @@ const stage = document.querySelector('#intro-stage');
 const skip = document.querySelector('.intro-skip');
 const replay = document.querySelector('.replay');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const soundButtons = document.querySelectorAll('.sound-toggle');
+const soundStatus = document.querySelector('#sound-status');
+const AudioEngine = window.AudioContext || window.webkitAudioContext;
+
+// Grabaciones CC0 de Freesound: wolfdoctor (555112) y getwecked (764685).
+const sounds = {
+  spray: { path: 'assets/aerosol.mp3', offset: .24, duration: .56, volume: .52 },
+  shake: { path: 'assets/can-rattle.mp3', offset: .895, duration: .31, volume: 2.35 }
+};
+const playingSounds = new Set();
+let soundEnabled = false;
+let soundRequest = 0;
+let audio;
+let audioBuffers;
+let audioLoading;
 
 const painter = mural.querySelector('.painter');
 const shadow = mural.querySelector('.painter-shadow');
@@ -26,6 +41,74 @@ let animationFrame;
 let wallFade;
 let active = false;
 let returnFocus;
+
+function playSound(name) {
+  if (!soundEnabled || document.hidden || !audioBuffers || audio.state !== 'running') return false;
+  const { offset, duration, volume } = sounds[name];
+  const source = audio.createBufferSource();
+  const level = audio.createGain();
+  const start = audio.currentTime;
+  const stop = start + duration;
+
+  source.buffer = audioBuffers[name];
+  level.gain.setValueAtTime(0, start);
+  level.gain.linearRampToValueAtTime(volume, start + .025);
+  level.gain.setValueAtTime(volume, stop - .075);
+  level.gain.linearRampToValueAtTime(0, stop);
+  source.connect(level).connect(audio.destination);
+  playingSounds.add(source);
+  source.onended = () => {
+    playingSounds.delete(source);
+    source.disconnect();
+    level.disconnect();
+  };
+  source.start(start, offset, duration);
+  return true;
+}
+
+function stopSound() {
+  playingSounds.forEach(source => source.stop());
+  playingSounds.clear();
+}
+
+function reflectSound(busy = false) {
+  soundButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(soundEnabled));
+    button.setAttribute('aria-busy', String(busy));
+  });
+}
+
+async function toggleSound() {
+  const request = ++soundRequest;
+  soundEnabled = !soundEnabled;
+  soundStatus.textContent = '';
+  reflectSound(soundEnabled && !audioBuffers);
+  if (!soundEnabled) {
+    stopSound();
+    return;
+  }
+
+  try {
+    audio ??= new AudioEngine();
+    const resumed = audio.resume();
+    audioLoading ??= Promise.all(Object.entries(sounds).map(async ([name, { path }]) => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error('No se pudo cargar el sonido');
+      return [name, await audio.decodeAudioData(await response.arrayBuffer())];
+    })).then(entries => { audioBuffers = Object.fromEntries(entries); });
+    await Promise.all([resumed, audioLoading]);
+    if (request === soundRequest) {
+      reflectSound();
+      if (!active) playSound('shake');
+    }
+  } catch {
+    audioLoading = undefined;
+    if (request !== soundRequest) return;
+    soundEnabled = false;
+    reflectSound();
+    soundStatus.textContent = 'No se pudo activar el sonido. Puedes volver a intentarlo.';
+  }
+}
 
 function showMural(index, point, progress, settling) {
   const ripple = Math.sin(progress * Math.PI * 17);
@@ -53,8 +136,12 @@ function endIntro(transition = true) {
   if (!active) return;
   active = false;
   cancelAnimationFrame(animationFrame);
+  stopSound();
   const previous = mural.getBoundingClientRect();
-  const focusTarget = returnFocus ?? (document.activeElement === skip ? document.querySelector('#nombre') : null);
+  const introFocus = document.activeElement;
+  let focusTarget = returnFocus;
+  if (!focusTarget && introFocus === skip) focusTarget = document.querySelector('#nombre');
+  if (!focusTarget && intro.contains(introFocus)) focusTarget = soundButtons[0];
 
   paintedLetters.removeAttribute('mask');
   painter.setAttribute('transform', restingPainter);
@@ -112,13 +199,16 @@ function playIntro(origin) {
   finishMarks.forEach(mark => { mark.style.opacity = '0'; });
 
   const started = performance.now();
+  let soundedLetter = -1;
+  playSound('shake');
   function draw(now) {
-    const elapsed = now - started;
+    const elapsed = Math.max(0, now - started - 150);
     const progress = Math.min(1, Math.max(0, elapsed / paintTime));
     const index = Math.min(traces.length - 1, Math.floor(progress * traces.length));
     const settling = Math.max(0, Math.min(1, (elapsed - paintTime) / settleTime));
     const { path, length } = traces[index];
     const lineProgress = Math.min(1, progress * traces.length - index);
+    if (soundedLetter !== index && lineProgress >= .025 && lineProgress < .68 && playSound('spray')) soundedLetter = index;
     traces.forEach((trace, traceIndex) => {
       if (traceIndex < index) trace.path.style.strokeDashoffset = '0';
     });
@@ -131,6 +221,16 @@ function playIntro(origin) {
     else animationFrame = requestAnimationFrame(draw);
   }
   draw(started);
+}
+
+if (AudioEngine) {
+  soundButtons.forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', toggleSound);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopSound();
+  });
 }
 
 if (typeof mural.animate === 'function') {
@@ -163,5 +263,69 @@ if ('IntersectionObserver' in window && !motion.matches) {
       observer.unobserve(target);
     });
   }, { threshold: .22 });
-  document.querySelectorAll('.marked-heading, .project-poster, .record-list').forEach(element => observer.observe(element));
+  document.querySelectorAll('.marked-heading, .project-poster, .record-list, .contact h2').forEach(element => observer.observe(element));
 }
+
+const pointer = document.querySelector('.street-pointer');
+const hero = document.querySelector('.hero');
+const wallLight = hero.querySelector('.wall-light');
+const finePointer = matchMedia('(any-pointer: fine)');
+let hoveredPoster;
+
+function resetPoster() {
+  if (!hoveredPoster) return;
+  hoveredPoster.style.removeProperty('--print-x');
+  hoveredPoster.style.removeProperty('--print-y');
+  hoveredPoster = undefined;
+}
+
+function hidePointer() {
+  document.body.classList.remove('has-street-pointer');
+  pointer.classList.remove('is-down');
+  wallLight.classList.remove('is-tracking');
+  resetPoster();
+}
+
+window.addEventListener('pointermove', ({ target, clientX, clientY, pointerType }) => {
+  if (motion.matches || !finePointer.matches || pointerType === 'touch') {
+    hidePointer();
+    return;
+  }
+
+  pointer.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
+  document.body.classList.add('has-street-pointer');
+  pointer.classList.toggle('is-link', Boolean(target.closest('a, button')));
+
+  const poster = target.closest('.project-poster');
+  if (poster !== hoveredPoster) {
+    resetPoster();
+    hoveredPoster = poster;
+  }
+  if (poster) {
+    const { left, top, width, height } = poster.getBoundingClientRect();
+    poster.style.setProperty('--print-x', `${((clientX - left) / width - .5) * 14}px`);
+    poster.style.setProperty('--print-y', `${((clientY - top) / height - .5) * 12}px`);
+  }
+
+  const onWall = hero.contains(target);
+  wallLight.classList.toggle('is-tracking', onWall);
+  if (onWall) {
+    const { left, top } = hero.getBoundingClientRect();
+    wallLight.style.setProperty('--wall-x', `${clientX - left}px`);
+    wallLight.style.setProperty('--wall-y', `${clientY - top}px`);
+  }
+}, { passive: true });
+
+window.addEventListener('pointerdown', () => pointer.classList.add('is-down'), { passive: true });
+window.addEventListener('pointerup', () => pointer.classList.remove('is-down'), { passive: true });
+window.addEventListener('pointercancel', hidePointer);
+window.addEventListener('pointerout', ({ relatedTarget }) => { if (!relatedTarget) hidePointer(); });
+window.addEventListener('blur', hidePointer);
+window.addEventListener('scroll', () => {
+  pointer.classList.remove('is-link');
+  wallLight.classList.remove('is-tracking');
+  resetPoster();
+}, { passive: true });
+document.addEventListener('keydown', ({ key }) => { if (key === 'Tab') hidePointer(); });
+motion.addEventListener('change', hidePointer);
+finePointer.addEventListener('change', hidePointer);
