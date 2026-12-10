@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio de Leo Astray Villanueva, desarrollador full-stack junior. Proyectos de desarrollo web, backend con Java y automatización.">
-  <meta name="theme-color" content="#eeebdf">
+  <meta name="theme-color" content="#efeeeb">
   <title>Leo Astray Villanueva · Portfolio</title>
-  <link rel="icon" href="assets/lav.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/lav.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="main.js" defer></script>
 </head>
 <body id="inicio">
@@ -35,97 +35,99 @@
     <section class="hero wrap" aria-labelledby="nombre">
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1 id="nombre"><span>Leo Astray</span><span>Villanueva<span class="name-dot">.</span></span></h1>
+          <h1 id="nombre"><span>Leo Astray</span><span>Villanueva<span class="name-dot" aria-hidden="true">.</span></span></h1>
           <p class="hero-role">Desarrollador full-stack junior</p>
           <p class="hero-text">Backend con Java, desarrollo web y automatización de procesos.</p>
-          <a class="button button-lime" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          <a class="button button-primary" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
         </div>
 
         <div class="mural-position">
           <div class="mural" id="mural">
             <svg class="mural-art" viewBox="0 0 640 470" role="img" aria-labelledby="mural-title">
-              <title id="mural-title">Un grafitero pinta las letras LAV de verde lima sobre un muro</title>
+              <title id="mural-title">Un grafitero pinta las letras redondeadas LAV en blanco y negro sobre un muro</title>
               <defs>
-                <path id="letter-l" d="m63 156 112-37-15 45-16 8-24 95 90-39-5 63L71 339l26-145-35 22Z"/>
-                <path id="letter-a" fill-rule="evenodd" d="m174 286 86-177 66-21 35 159-61 24-5-38-48 18-21 52Zm96-89 21-7-5-38Z"/>
-                <path id="letter-v" d="m335 105 67-25 16 101 49-119 88-26-41 50-72 162-65 24-27-134-16 8Z"/>
+                <path id="letter-l" d="M91 130C109 112 139 112 154 126C168 138 164 160 157 183L139 248C137 255 142 259 150 256C170 249 182 239 199 237C219 235 232 249 232 269C231 290 211 303 191 310L121 337C97 346 77 342 67 326C56 311 60 290 67 267L94 173C80 179 68 174 67 159C65 148 77 139 91 130Z"/>
+                <path id="letter-a" fill-rule="evenodd" d="M189 274C208 221 221 164 246 128C263 103 285 92 309 95C334 98 344 121 351 151L371 237C377 262 366 278 346 283C322 289 306 278 304 256L301 242L266 252L257 280C250 305 230 316 209 310C190 305 182 294 189 274ZM275 208C282 209 293 205 298 202C297 190 293 176 289 168C284 173 277 196 275 208Z"/>
+                <path id="letter-v" d="M339 135C330 112 341 94 360 88C380 80 399 88 406 109L424 177C428 170 449 113 461 87C472 62 489 48 510 53C532 58 542 79 531 101C516 131 502 165 487 198L468 237C458 258 435 272 413 266C393 264 382 253 374 230Z"/>
                 <g id="lav-letters"><use href="#letter-l"/><use href="#letter-a"/><use href="#letter-v"/></g>
                 <clipPath id="letter-clip"><use href="#letter-l"/><use href="#letter-a"/><use href="#letter-v"/></clipPath>
-                <radialGradient id="mist-color"><stop stop-color="#dfff37" stop-opacity=".88"/><stop offset="1" stop-color="#dfff37" stop-opacity="0"/></radialGradient>
+                <radialGradient id="mist-color"><stop stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
                 <linearGradient id="paint-tone" x2="0" y2="1">
-                  <stop stop-color="#efff8d"/><stop offset=".48" stop-color="#dfff37"/><stop offset="1" stop-color="#9bbb1c"/>
+                  <stop stop-color="#fff"/><stop offset=".56" stop-color="#f1f1f1"/><stop offset="1" stop-color="#bbb"/>
                 </linearGradient>
+                <pattern id="ink-dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+                  <circle cx="3" cy="3" r=".95" fill="#161616"/>
+                </pattern>
                 <mask id="paint-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="470">
                   <rect width="640" height="470" fill="#000"/>
                   <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-                    <path class="paint-trace" stroke-width="110" d="M130 123 119 213 99 301 184 265"/>
-                    <path class="paint-trace" stroke-width="114" d="M208 284 259 171 290 107 316 186 328 260 271 228 219 250"/>
-                    <path class="paint-trace" stroke-width="135" d="M368 111 409 237 464 104 525 57"/>
+                    <path class="paint-trace" stroke-width="116" d="M118 140C125 170 112 218 101 254S98 313 125 308L203 272"/>
+                    <path class="paint-trace" stroke-width="120" d="M222 280C244 224 254 137 289 127C316 119 325 159 330 195L343 255"/>
+                    <path class="paint-trace" stroke-width="124" d="M369 113C394 144 391 212 421 237C447 239 472 141 502 80"/>
                   </g>
                 </mask>
               </defs>
 
               <g class="wall-marks" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M39 313 139 270M82 124l129-52m223 198 139-57m-3-69 27-16M246 329l113-46M33 282l44-14" stroke="#c8c8a9" opacity=".17" stroke-width="2"/>
-                <path d="m265 77-11-33 30 13 14-29 17 20 31-23-8 38m-65 5q33-13 68-14" stroke="#fc79ab" stroke-width="4.5"/>
-                <path d="m532 127 21 11 20-40m-7 32 30-17M49 341l44-13m-33 25 86-33m334-48 55-16" stroke="#fc79ab" stroke-width="6"/>
-                <path d="M33 125q5-18 17-28M25 131l28-10M562 53l12-21m-5 27 24-10" stroke="#eae6d9" stroke-width="2.5"/>
-                <path d="M234 322q73-33 166-43-61 20-108 50" stroke="#dfff37" stroke-width="7"/>
+                <path d="M41 292 141 256m33-140 59-25m239 126 78-31M263 350l103-42m181-245 36-9" stroke="#e0e0e0" opacity=".15" stroke-width="2"/>
+                <path d="M241 87q-10-11-13-24 1-6 10-1l23 10q5-19 10-27 4-5 10 1l14 17 23-19q9-6 7 3l-6 24m-71 12q26-12 69-14" stroke="#efefef" stroke-width="4.2"/>
+                <path d="M540 132q16-10 20-23m-6 33q18-4 32-15M38 335q17 3 43-3m-37 18q23-2 57-16" stroke="#bdbdbd" stroke-width="4.5"/>
+                <path d="M34 185q4-14 16-23m-24 19 29-8M543 66q10-6 15-19m-9 24 24-4" stroke="#eaeaea" stroke-width="2.5"/>
+                <path d="M236 341q102-53 206-54-29 14-64 19m-89 32q34-18 83-30" stroke="#f2f2f2" stroke-width="5.5"/>
               </g>
-              <g class="tag-finish" fill="#e981ac">
-                <circle cx="48" cy="231" r="6"/><circle cx="55" cy="205" r="2.5"/><circle cx="26" cy="237" r="2"/>
-                <circle cx="527" cy="169" r="5"/><circle cx="554" cy="174" r="2.5"/><circle cx="538" cy="192" r="2"/>
-                <circle cx="223" cy="95" r="5"/><circle cx="208" cy="102" r="2.5"/><circle cx="238" cy="87" r="2"/>
-                <path d="M106 320q9-8 8 3l-4 46q-2 6-4 0Zm212-63q13-8 13 0l-4 37q-2 7-6 0Zm63 7 11-2-2 50q-2 6-5-1Z"/>
+              <g class="tag-finish" fill="#cfcfcf">
+                <circle cx="47" cy="238" r="5"/><circle cx="57" cy="217" r="2.2"/><circle cx="32" cy="248" r="1.7"/>
+                <circle cx="527" cy="170" r="4.5"/><circle cx="553" cy="168" r="2.4"/><circle cx="537" cy="195" r="2"/>
+                <circle cx="199" cy="104" r="4"/><circle cx="208" cy="91" r="1.8"/>
               </g>
               <g class="painted-letters">
-                <use href="#lav-letters" transform="translate(13 17)" fill="#11100e" stroke="#11100e" stroke-width="25" stroke-linejoin="round"/>
-                <use href="#lav-letters" transform="translate(12 15)" fill="#f77aa9" stroke="#f77aa9" stroke-width="15" stroke-linejoin="round"/>
-                <use href="#lav-letters" transform="translate(7 8)" fill="#a74379" stroke="#a74379" stroke-width="9" stroke-linejoin="round"/>
-                <use href="#lav-letters" fill="url(#paint-tone)" stroke="#141510" stroke-width="8" stroke-linejoin="round"/>
+                <use href="#lav-letters" transform="translate(10 13)" fill="#101010" stroke="#e5e5e5" stroke-width="21" stroke-linejoin="round"/>
+                <use href="#lav-letters" transform="translate(10 13)" fill="#101010" stroke="#101010" stroke-width="16" stroke-linejoin="round"/>
+                <use href="#lav-letters" transform="translate(4 6)" fill="#606060" stroke="#606060" stroke-width="9" stroke-linejoin="round"/>
+                <use href="#lav-letters" fill="url(#paint-tone)" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>
                 <g clip-path="url(#letter-clip)" fill="none" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="m71 183 89-55-39 140 76-31m-8 42 79-165 54-20m-78 133 65-19m42-97 46-19 18 117 62-140 59-22" stroke="#f7ffbc" stroke-width="4.5" opacity=".9"/>
-                  <path d="m80 330 115-45M190 293l31 2 17-47m13-3 54-19 6 33 37-14M385 261l51-21 59-135" stroke="#718b16" stroke-width="6"/>
-                  <path d="m80 308 61-25-24 24m119-139 25-42-9 42m142 38 14 33-6-71m81-76 21-27 21-6" stroke="#fbffcb" stroke-width="3" opacity=".7"/>
-                  <path d="m107 172 20-29m199 69 7 30m-110 41 5-11m169-98 5 18m45 21 5-12" stroke="#161711" stroke-width="2.5" opacity=".72"/>
+                  <path d="M51 313q84 5 157-45 38 5 47-27 18-27 60-34 46-9 64-35 40 61 90 2l66-50 37 191-411 68-112-23Z" fill="url(#ink-dots)" opacity=".35"/>
+                  <path d="M79 309q8 20 33 14t83-33m12-16q-7 30 18 25 15-3 21-21m65-37q3 31 25 29m52-51q17 39 48 29 15-6 24-26" stroke="#595959" stroke-width="4.5" opacity=".5"/>
+                  <path d="M81 153q29-32 58-26m-3 140q18 4 52-14m48-86q25-52 57-58m53 13q1-22 26-24m94 3q15-36 40-35" stroke="#fff" stroke-width="6"/>
+                  <path d="M77 165l1-4m122 90 6-2m92-140 7 1m74-12 5 3m126-35 6 3" stroke="#fff" stroke-width="3"/>
                 </g>
               </g>
-              <g class="tag-finish" fill="#dfff37">
-                <path d="M85 334q10-6 9 2l-4 27q-2 9-5 0Zm132-39 8-3-4 30q-2 6-5 0Zm240-63 7-7-2 20q-4 7-5 0Z"/>
-                <circle cx="149" cy="321" r="3"/><circle cx="36" cy="301" r="4"/><circle cx="44" cy="310" r="1.7"/><circle cx="470" cy="251" r="3"/>
+              <g class="tag-finish" fill="#ededed">
+                <path d="M91 339q10-2 9 3l-3 24q-2 9-5 0Zm129-27q8-2 8 2l-3 16q-2 6-4 0Zm229-40q7-5 8 0l-3 14q-3 7-5 0Z"/>
+                <circle cx="139" cy="353" r="2.4"/><circle cx="37" cy="309" r="3.5"/><circle cx="49" cy="300" r="1.6"/><circle cx="473" cy="276" r="3"/>
               </g>
 
-              <ellipse class="painter-shadow" cx="0" cy="5" rx="56" ry="8" fill="#090908" opacity=".66"/>
+              <ellipse class="painter-shadow" cx="0" cy="5" rx="56" ry="8" fill="#090909" opacity=".66"/>
               <g class="painter" transform="translate(518 407)">
-                <g stroke="#171411" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m-22-75 45 4 9 24-3 22 9 20-5 8-14-2-13-25-1-18-9 16-11 24-18 2-1-9 11-27-1-21Z" fill="#a8a298"/>
-                  <path d="M10-60 5-41m11 10 5 13m-39-9-5 15m11-45-3 15" fill="none" stroke="#5d5851" stroke-width="2"/>
-                  <path d="M-30-10q6 4 13 3l-1 11-31 2q-7-3-3-9l15-3Zm64 1 12 6 9 2q5 4 1 8l-29-1-5-8Z" fill="#f4eddd"/>
-                  <path d="M-51 2h30m49 0 27 2m-88-9 2 5m10-6 1 4m58-4 1 4m4-2 2 4" fill="none" stroke="#a64c75" stroke-width="2"/>
-                  <path d="M-15-123q-10 1-13 13l-2 38q21 14 57 4l-3-36q-5-18-14-19Z" fill="#b74779"/>
-                  <path d="M-18-108q15 15 33 2M12-96l1 20m-33-2q18 5 35 3" fill="none" stroke="#f884b1" stroke-width="2"/>
-                  <path d="M17-113q10 3 12 13l8 24-7 17-10-4 3-16-9-18" fill="#ec7aa6"/>
-                  <path d="m31-65 3 5-4 8-7-2-1-7 3-5" fill="#e5b388" stroke-width="2"/>
-                  <path d="M-16-127q-10 5-11 13l8 8 16-3 13-13-6-17Z" fill="#e971a2"/>
-                  <path d="M-20-142q-2-17 13-23 13-4 20 11l1 15-6 13-15-1-5-6-9-3Z" fill="#dfa477"/>
-                  <path d="M-18-142q-12-5-6-16 7-16 26-11 13 4 15 14l-25 8-7 9Z" fill="#e9edcc"/>
-                  <path d="M17-155q-10 9-34 11l-14 3q-8 0-5-4 4-5 14-7" fill="#dfff37"/>
+                <g stroke="#171717" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m-22-75 45 4 9 24-3 22 9 20-5 8-14-2-13-25-1-18-9 16-11 24-18 2-1-9 11-27-1-21Z" fill="#9d9d9d"/>
+                  <path d="M10-60 5-41m11 10 5 13m-39-9-5 15m11-45-3 15" fill="none" stroke="#565656" stroke-width="2"/>
+                  <path d="M-30-10q6 4 13 3l-1 11-31 2q-7-3-3-9l15-3Zm64 1 12 6 9 2q5 4 1 8l-29-1-5-8Z" fill="#f2f2f2"/>
+                  <path d="M-51 2h30m49 0 27 2m-88-9 2 5m10-6 1 4m58-4 1 4m4-2 2 4" fill="none" stroke="#737373" stroke-width="2"/>
+                  <path d="M-15-123q-10 1-13 13l-2 38q21 14 57 4l-3-36q-5-18-14-19Z" fill="#515151"/>
+                  <path d="M-18-108q15 15 33 2M12-96l1 20m-33-2q18 5 35 3" fill="none" stroke="#989898" stroke-width="2"/>
+                  <path d="M17-113q10 3 12 13l8 24-7 17-10-4 3-16-9-18" fill="#818181"/>
+                  <path d="m31-65 3 5-4 8-7-2-1-7 3-5" fill="#d5d5d5" stroke-width="2"/>
+                  <path d="M-16-127q-10 5-11 13l8 8 16-3 13-13-6-17Z" fill="#777"/>
+                  <path d="M-20-142q-2-17 13-23 13-4 20 11l1 15-6 13-15-1-5-6-9-3Z" fill="#c2c2c2"/>
+                  <path d="M-18-142q-12-5-6-16 7-16 26-11 13 4 15 14l-25 8-7 9Z" fill="#e7e7e7"/>
+                  <path d="M17-155q-10 9-34 11l-14 3q-8 0-5-4 4-5 14-7" fill="#f8f8f8"/>
                   <path d="M5-157q-6-8-17-7m8 26-4 3m11-7 1 4" fill="none" stroke-width="1.7"/>
                 </g>
                 <g class="painting-arm" fill="none" stroke-linecap="round">
-                  <path class="arm-outline" stroke="#171411" stroke-width="17" d="M-18-112-39-114-57-137"/>
-                  <path class="arm-sleeve" stroke="#ec7aa6" stroke-width="11" d="M-18-112-39-114-57-137"/>
+                  <path class="arm-outline" stroke="#171717" stroke-width="17" d="M-18-112-39-114-57-137"/>
+                  <path class="arm-sleeve" stroke="#868686" stroke-width="11" d="M-18-112-39-114-57-137"/>
                   <g class="spray-can" transform="translate(-59 -140) rotate(-23)">
-                    <path d="M-7-11H6v22H-7z" fill="#dfff37" stroke="#161411" stroke-width="2.5"/>
-                    <path d="M-6-7H6m-12 13H6" stroke="#698013" stroke-width="1.8"/>
-                    <path d="M-3-12v-4h5v4" fill="#f1eddb" stroke="#161411" stroke-width="2"/>
-                    <path d="M5 0q5-5 7 0l-3 7-5 1" fill="#dfa477" stroke="#161411" stroke-width="2"/>
+                    <path d="M-7-11H6v22H-7z" fill="#ededed" stroke="#161616" stroke-width="2.5"/>
+                    <path d="M-6-7H6m-12 13H6" stroke="#646464" stroke-width="1.8"/>
+                    <path d="M-3-12v-4h5v4" fill="#f6f6f6" stroke="#161616" stroke-width="2"/>
+                    <path d="M5 0q5-5 7 0l-3 7-5 1" fill="#c2c2c2" stroke="#161616" stroke-width="2"/>
                   </g>
                 </g>
               </g>
               <g class="paint-mist" opacity="0" pointer-events="none">
                 <ellipse rx="34" ry="22" fill="url(#mist-color)"/>
-                <path d="m-14-5 5-2m17 14 7 2m-9-14 6-8m-21 24-2 6" fill="none" stroke="#efffa2" stroke-linecap="round" stroke-width="2"/>
+                <path d="m-14-5 5-2m17 14 7 2m-9-14 6-8m-21 24-2 6" fill="none" stroke="#f4f4f4" stroke-linecap="round" stroke-width="2"/>
               </g>
             </svg>
           </div>
