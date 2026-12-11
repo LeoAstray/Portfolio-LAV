@@ -63,7 +63,7 @@
     lookY += (targetY - lookY) * .12;
     // Cada parada encuadra una foto local. Durante el giro se mezclan las dos contiguas.
     streetScenes.style.setProperty('--falperra', between(crossing, .14, .92));
-    streetScenes.style.setProperty('--alley', between(crossing, 1.12, 1.92));
+    streetScenes.style.setProperty('--painted-shop', between(crossing, 1.12, 1.92));
     streetScenes.style.setProperty('--columns', between(crossing, 2.12, 2.92));
     streetScenes.style.setProperty('--pan-x', (Math.sin(crossing * Math.PI) * 4 + lookX * 1.5) + '%');
     streetScenes.style.setProperty('--pan-y', (lookY * 1.5) + '%');

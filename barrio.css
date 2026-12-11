@@ -47,7 +47,7 @@
 }
 .scene-facade { background-image: url("assets/grafiti-fachada.jpg"); background-position: 64% 57%; }
 .scene-falperra { background-image: url("assets/grafiti-falperra.jpg"); background-position: 63% 55%; opacity: var(--falperra, 0); }
-.scene-alley { background-image: url("assets/grafiti-calle.jpg"); background-position: 56% 55%; opacity: var(--alley, 0); }
+.scene-painted-shop { background-image: url("assets/grafiti-local.jpg"); background-position: center 54%; opacity: var(--painted-shop, 0); }
 .scene-columns { background-image: url("assets/grafiti-columnas.jpg"); background-position: 57% 63%; opacity: var(--columns, 0); }
 .street-scenes::before, .street-scenes::after { content: ""; }
 .street-scenes::before { z-index: 1; background: linear-gradient(180deg,#100f0de8,#100f0d7a 25%,#100f0d4f 52%,#100f0d65 66%,#090908ed 96%); }
