@@ -14,14 +14,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: DynaPuff;
-  src: url("assets/fonts/dynapuff-700.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   --paper: #efeeeb;
@@ -84,14 +76,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .topbar :focus-visible { outline-color: var(--paint-orange); outline-offset: 3px; }
 .topbar nav { display: flex; align-items: center; gap: clamp(.85rem, 3.5vw, 3.6rem); }
 .topbar nav a {
-  --spray-duration: .9s;
+  --spray-duration: .7s;
   position: relative;
   display: grid;
   min-height: 2.75rem;
   align-items: center;
   padding: .42rem .22rem .72rem;
-  font: 700 clamp(1.03rem, 1.83vw, 1.46rem)/1.15 DynaPuff, var(--body);
-  letter-spacing: -.025em;
+  font: 900 clamp(1.22rem, 2.2vw, 1.65rem)/1 var(--display);
+  letter-spacing: .025em;
   text-transform: uppercase;
   text-shadow: .06em .1em #12100f;
 }
@@ -349,7 +341,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 44rem) {
   .topbar-inner { grid-template-columns: 1fr auto; gap: .25rem .75rem; padding-block: .55rem .25rem; }
   .topbar nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .45rem; border-top: 1px dashed #ffffff47; }
-  .topbar nav a { font-size: clamp(.85rem, 3.9vw, 1.15rem); }
+  .topbar nav a { font-size: clamp(1.1rem, 5vw, 1.42rem); }
 }
 
 @media (max-width: 32rem) {
