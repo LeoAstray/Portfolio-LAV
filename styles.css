@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("assets/fonts/permanent-marker.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #efeeeb;
@@ -80,25 +88,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: grid;
   min-height: 2.75rem;
   align-items: center;
-  padding: .5rem .22rem .6rem;
-  font: 900 clamp(1.22rem, 2.2vw, 1.65rem)/1 var(--display);
-  letter-spacing: .025em;
-  text-transform: uppercase;
+  padding: .46rem .22rem .7rem;
+  font: 400 clamp(1.18rem, 2.05vw, 1.58rem)/1.18 "Permanent Marker", var(--body);
 }
 .topbar nav a::after {
   position: absolute;
-  inset: auto -.14rem .26rem;
-  height: .42rem;
-  background:
-    radial-gradient(circle at 8% 74%, var(--paint-orange) 1px, transparent 1.65px),
-    radial-gradient(circle at 93% 20%, var(--paint-orange) 1.2px, transparent 1.8px),
-    linear-gradient(var(--paint-orange), var(--paint-orange)) center / 84% 3px no-repeat;
+  inset: auto -.18rem .03rem;
+  height: .73rem;
+  background: url("assets/nav-spray.svg") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
   content: "";
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform .32s var(--ease-out);
+  pointer-events: none;
+  transition: clip-path .19s ease-in;
 }
-.topbar nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: left; }
+.topbar nav a:is(:hover, :focus-visible)::after { clip-path: inset(0); transition: clip-path .4s var(--ease-out); }
 .text-link::after { position: absolute; right: 0; bottom: .28rem; left: 0; height: 2px; background: currentColor; content: ""; transform: scaleX(0); transform-origin: right; transition: transform .28s var(--ease-out); }
 .text-link:hover::after { transform: scaleX(1); transform-origin: left; }
 .cv-link {
@@ -319,10 +322,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .contact-main { min-height: 0; }
 }
 
-@media (max-width: 39rem) {
+@media (max-width: 44rem) {
   .topbar-inner { grid-template-columns: 1fr auto; gap: .25rem .75rem; padding-block: .55rem .25rem; }
   .topbar nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .45rem; border-top: 1px dashed #ffffff47; }
-  .topbar nav a { font-size: clamp(1.1rem, 5vw, 1.42rem); }
+  .topbar nav a { font-size: clamp(.98rem, 4.5vw, 1.22rem); }
 }
 
 @media (max-width: 32rem) {
