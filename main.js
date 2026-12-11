@@ -322,7 +322,7 @@ function resetPoster() {
 
 function hidePointer() {
   document.body.classList.remove('has-street-pointer');
-  pointer.classList.remove('is-down', 'is-on-wall');
+  pointer.classList.remove('is-down', 'is-on-wall', 'is-spraying-nav');
   wallLight.classList.remove('is-tracking');
   resetPoster();
 }
@@ -337,6 +337,7 @@ window.addEventListener('pointermove', ({ target, clientX, clientY, pointerType 
   document.body.classList.add('has-street-pointer');
   pointer.classList.toggle('is-link', Boolean(target.closest('a, button')));
   pointer.classList.toggle('is-on-wall', Boolean(target.closest('.paint-surface')));
+  pointer.classList.toggle('is-spraying-nav', Boolean(target.closest('.topbar nav a')));
 
   const poster = target.closest('.project-poster');
   if (poster !== hoveredPoster) {
@@ -364,7 +365,7 @@ window.addEventListener('pointercancel', hidePointer);
 window.addEventListener('pointerout', ({ relatedTarget }) => { if (!relatedTarget) hidePointer(); });
 window.addEventListener('blur', hidePointer);
 window.addEventListener('scroll', () => {
-  pointer.classList.remove('is-link');
+  pointer.classList.remove('is-link', 'is-spraying-nav');
   wallLight.classList.remove('is-tracking');
   resetPoster();
 }, { passive: true });
