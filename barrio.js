@@ -1,11 +1,11 @@
 (() => {
   const walk = document.querySelector('.walk');
   const view = walk.querySelector('.walk-view');
-  const tunnel = walk.querySelector('.tunnel');
-  const camera = tunnel.querySelector('.camera');
+  const streetScenes = walk.querySelector('.street-scenes');
   const wall = walk.querySelector('.hero');
   const start = walk.querySelector('.walk-start');
   const projects = walk.querySelector('.projects');
+  const projectPhoto = projects.querySelector('.district-open');
   const posters = [...projects.querySelectorAll('.project')];
   const stops = [...walk.querySelectorAll('.walk-stop')];
   const nav = walk.querySelector('.walk-nav');
@@ -14,7 +14,7 @@
   const map = [...nav.querySelectorAll('.walk-map a')];
   const header = document.querySelector('.topbar');
   const enabled = matchMedia('(min-height: 39rem) and (prefers-reduced-motion: no-preference)');
-  if (!CSS.supports('transform-style', 'preserve-3d') || !CSS.supports('height', '100svh') || !CSS.supports('overflow', 'clip') ||
+  if (!CSS.supports('height', '100svh') || !CSS.supports('overflow', 'clip') ||
       !('inert' in HTMLElement.prototype) || !window.ResizeObserver) return;
 
   const clamp = t => Math.max(0, Math.min(t, 1));
@@ -40,6 +40,7 @@
     });
     const back = map[Math.max(0, index - 1)];
     const forward = map[index + 1];
+    projectPhoto.dataset.photo = Math.max(1, index);
     previous.href = back.hash;
     previous.setAttribute('aria-label', 'Volver a ' + back.textContent);
     next.href = forward?.hash || '#trayectoria';
@@ -53,19 +54,21 @@
     if (activeStop != null && (distance > 4.2 || distance < -1)) return;
     const approach = between(distance, 0, .9);
     const turn = (between(distance, 1.04, 1.96) + between(distance, 2.04, 2.96)) / 2;
-    const opening = Math.sin(Math.PI * turn);
+    const crossing = approach + 2 * turn;
     const reveal = between(distance, .25, .67);
     const station = distance < .49 ? 0 : 1 + Math.round(turn * 2);
     setStop(station);
 
     lookX += (targetX - lookX) * .12;
     lookY += (targetY - lookY) * .12;
-    const yaw = -24 + 42 * approach + 144 * turn + lookX * (1.5 + approach * 2);
-    const focal = Math.max((height - pin) * .83, width * .415) * (1.48 - .48 * approach + .25 * opening);
-    camera.style.setProperty('--lens', focal + 'px');
-    camera.style.setProperty('--pitch', -1.6 * lookY + 'deg');
-    camera.style.setProperty('--yaw', yaw + 'deg');
-    tunnel.style.setProperty('--shade', 1 - reveal);
+    // Cada parada encuadra una foto local. Durante el giro se mezclan las dos contiguas.
+    streetScenes.style.setProperty('--senra', between(crossing, .14, .92));
+    streetScenes.style.setProperty('--aerial', between(crossing, 1.12, 1.92));
+    streetScenes.style.setProperty('--sagrada', between(crossing, 2.12, 2.92));
+    streetScenes.style.setProperty('--pan-x', (Math.sin(crossing * Math.PI) * 4 + lookX * 1.5) + '%');
+    streetScenes.style.setProperty('--pan-y', (lookY * 1.5) + '%');
+    streetScenes.style.setProperty('--photo-scale', 1 + Math.abs(Math.sin(crossing * Math.PI)) * .08);
+    streetScenes.style.setProperty('--shade', 1 - reveal);
     if (turn > .02 || drag?.moved) nav.classList.add('has-turned');
 
     wall.style.opacity = 1 - between(distance, .04, .48);
@@ -74,10 +77,10 @@
     wall.style.visibility = station ? 'hidden' : '';
     projects.style.opacity = nav.style.opacity = reveal;
     projects.style.visibility = nav.style.visibility = station ? '' : 'hidden';
-    nav.style.setProperty('--route', (approach + 2 * turn) / 3);
+    nav.style.setProperty('--route', crossing / 3);
 
     for (const [i, poster] of posters.entries()) {
-      const offset = i + 1 - approach - 2 * turn;
+      const offset = i + 1 - crossing;
       const abs = Math.abs(offset);
       const visible = station && abs < .78;
       poster.style.visibility = visible ? 'visible' : 'hidden';
@@ -184,7 +187,8 @@
 
   window.addEventListener('wheel', event => {
     if (!running || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
-        !event.cancelable || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        !event.cancelable || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        event.target.closest?.('.district-viewer')) return;
     event.preventDefault();
     const now = performance.now();
     const tail = now - lastWheel < 155;
@@ -195,7 +199,7 @@
 
   // Deja los gestos horizontales al giro manual y el zoom al navegador.
   window.addEventListener('touchstart', event => {
-    touch = running && event.touches.length === 1 && !event.target.closest('.touch-paint, .intro')
+    touch = running && event.touches.length === 1 && !event.target.closest('.touch-paint, .intro, .district-viewer')
       ? { x: event.touches[0].clientX, y: event.touches[0].clientY, consumed: !!travel } : null;
   }, { passive: true });
   window.addEventListener('touchmove', event => {
@@ -325,14 +329,14 @@
       stop.removeAttribute('id');
       anchors[i].id = ids[i];
     });
-    tunnel.hidden = start.hidden = nav.hidden = true;
+    streetScenes.hidden = start.hidden = nav.hidden = true;
   }
 
   function setup() {
     if (!enabled.matches) { disable(); return; }
     running = true;
     walk.classList.add('is-on');
-    tunnel.hidden = start.hidden = nav.hidden = false;
+    streetScenes.hidden = start.hidden = nav.hidden = false;
     stops.forEach((stop, i) => {
       anchors[i].removeAttribute('id');
       stop.id = ids[i];

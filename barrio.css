@@ -1,5 +1,3 @@
-/* Proyección de Birbeck Street Underpass, Poly Haven (CC0).
-   https://polyhaven.com/a/birbeck_street_underpass */
 .walk.is-on { position: relative; }
 .walk.is-on::after { display: block; height: calc(3 * var(--step)); content: ""; }
 .is-on .walk-view {
@@ -34,31 +32,29 @@
 .walk-start .icon { font-size: 1.25rem; animation: walk-cue 2.3s ease-out 2; }
 @keyframes walk-cue { 0%, 65%, 100% { transform: none; } 30% { transform: translateY(5px); } }
 
-.tunnel, .tunnel::before, .tunnel::after { position: absolute; inset: 0; pointer-events: none; }
-.tunnel { z-index: -1; overflow: hidden; }
-.camera { --radius: 768px; position: absolute; top: 50%; left: 50%; }
-.camera > div {
+.street-scenes, .street-scenes::before, .street-scenes::after, .street-scene {
   position: absolute;
-  width: calc(2 * var(--radius) + 1.5px);
-  aspect-ratio: 1;
-  background-size: 100% 100%;
-  transform: translate(-50%, -50%) perspective(var(--lens)) translateZ(var(--lens))
-    rotateX(var(--pitch)) rotateY(calc(var(--yaw) + var(--bearing))) translateZ(calc(-1 * var(--radius)));
+  inset: 0;
+  pointer-events: none;
 }
-.camera :nth-child(1) { --bearing: 0deg; background-image: url("assets/paso-0.webp"); }
-.camera :nth-child(2) { --bearing: -90deg; background-image: url("assets/paso-1.webp"); }
-.camera :nth-child(3) { --bearing: -180deg; background-image: url("assets/paso-2.webp"); }
-.camera :nth-child(4) { --bearing: -270deg; background-image: url("assets/paso-3.webp"); }
-@media (max-width: 48rem) {
-  .camera { --radius: 432px; }
-  .camera :nth-child(1) { background-image: url("assets/paso-0-sm.webp"); }
-  .camera :nth-child(2) { background-image: url("assets/paso-1-sm.webp"); }
-  .camera :nth-child(3) { background-image: url("assets/paso-2-sm.webp"); }
-  .camera :nth-child(4) { background-image: url("assets/paso-3-sm.webp"); }
+.street-scenes { z-index: -1; overflow: hidden; background: #222; }
+.street-scene {
+  inset: -7%;
+  background-position: center;
+  background-size: cover;
+  transform: translate3d(var(--pan-x, 0), var(--pan-y, 0), 0) scale(var(--photo-scale, 1));
+  filter: saturate(.62);
 }
-.tunnel::before, .tunnel::after { z-index: 1; content: ""; }
-.tunnel::before { background: linear-gradient(180deg, #100f0df5, #100f0d66 22%, #100f0d26 44%, #100f0d33 67%, #0a0a09eb 96%); }
-.tunnel::after { opacity: var(--shade); background: linear-gradient(95deg, #0e0e0eeb 0%, #141414cd 36%, #18181880 74%), linear-gradient(0deg, #080808e6 9%, transparent 42%); }
+.scene-mallos { background-image: url("assets/mallos-fachada.jpg"); background-position: center 54%; }
+.scene-senra { background-image: url("assets/mallos-angel-senra.jpg"); opacity: var(--senra, 0); }
+.scene-aerial { background-image: url("assets/sagrada-desde-arriba.jpg"); opacity: var(--aerial, 0); }
+.scene-sagrada { background-image: url("assets/sagrada-placa.jpg"); opacity: var(--sagrada, 0); }
+.street-scenes::before, .street-scenes::after { content: ""; }
+.street-scenes::before { z-index: 1; background: linear-gradient(180deg,#100f0de8,#100f0d7a 25%,#100f0d4f 52%,#100f0d65 66%,#090908ed 96%); }
+.street-scenes::after { z-index: 1; opacity: var(--shade, 1); background: linear-gradient(95deg,#0e0e0eec 0%,#141414bf 38%,#1818185c 78%),linear-gradient(0deg,#080808d6,transparent 45%); }
+.walk:not(.is-on) .hero::before {
+  background: linear-gradient(100deg,#111e,#1717179e), url("assets/mallos-fachada.jpg") center 50% / cover;
+}
 
 .is-on .projects {
   position: absolute;
@@ -179,7 +175,7 @@
   .is-on .hero-inner { padding-block: 2rem 5rem; }
   .is-on .mural-position { max-width: min(33rem, 59svh); }
   .is-on .hero-bottom { bottom: 1rem; }
-  .tunnel::after { background: linear-gradient(165deg, #101010ed 10%, #15151594 58%, #090909f5 86%); }
+  .street-scenes::after { background: linear-gradient(165deg, #101010ed 10%, #15151594 58%, #090909f5 86%); }
   .is-on .project { width: min(84vw, 63svh); left: 50%; right: auto; margin-left: max(-42vw, -31.5svh); --tilt: -2deg; }
   .is-on .project-spring { --tilt: 2deg; }
   .is-on .project p { font-size: .93rem; }
@@ -220,7 +216,7 @@
   .is-on .project { margin-left: max(-41vw, -29svh); }
 }
 .project-lav .project-poster, .is-on .project-lav .project-poster {
-  background: linear-gradient(#15141266, #111c), url("assets/paso-0-sm.webp") center / cover;
+  background: linear-gradient(#15141266, #111c), url("assets/mallos-fachada.jpg") center / cover;
   position: relative;
 }
 .mural-preview { position: absolute; height: 100%; aspect-ratio: 640/470; }
