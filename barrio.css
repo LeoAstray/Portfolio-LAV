@@ -45,15 +45,15 @@
   transform: translate3d(var(--pan-x, 0), var(--pan-y, 0), 0) scale(var(--photo-scale, 1));
   filter: saturate(.62);
 }
-.scene-mallos { background-image: url("assets/mallos-fachada.jpg"); background-position: center 54%; }
-.scene-senra { background-image: url("assets/mallos-angel-senra.jpg"); opacity: var(--senra, 0); }
-.scene-aerial { background-image: url("assets/sagrada-desde-arriba.jpg"); opacity: var(--aerial, 0); }
-.scene-sagrada { background-image: url("assets/sagrada-placa.jpg"); opacity: var(--sagrada, 0); }
+.scene-facade { background-image: url("assets/grafiti-fachada.jpg"); background-position: 64% 57%; }
+.scene-falperra { background-image: url("assets/grafiti-falperra.jpg"); background-position: 63% 55%; opacity: var(--falperra, 0); }
+.scene-alley { background-image: url("assets/grafiti-calle.jpg"); background-position: 56% 55%; opacity: var(--alley, 0); }
+.scene-columns { background-image: url("assets/grafiti-columnas.jpg"); background-position: 57% 63%; opacity: var(--columns, 0); }
 .street-scenes::before, .street-scenes::after { content: ""; }
 .street-scenes::before { z-index: 1; background: linear-gradient(180deg,#100f0de8,#100f0d7a 25%,#100f0d4f 52%,#100f0d65 66%,#090908ed 96%); }
 .street-scenes::after { z-index: 1; opacity: var(--shade, 1); background: linear-gradient(95deg,#0e0e0eec 0%,#141414bf 38%,#1818185c 78%),linear-gradient(0deg,#080808d6,transparent 45%); }
 .walk:not(.is-on) .hero::before {
-  background: linear-gradient(100deg,#111e,#1717179e), url("assets/mallos-fachada.jpg") center 50% / cover;
+  background: linear-gradient(100deg,#111e,#1717179e), url("assets/grafiti-fachada.jpg") center 55% / cover;
 }
 
 .is-on .projects {
@@ -216,7 +216,7 @@
   .is-on .project { margin-left: max(-41vw, -29svh); }
 }
 .project-lav .project-poster, .is-on .project-lav .project-poster {
-  background: linear-gradient(#15141266, #111c), url("assets/mallos-fachada.jpg") center / cover;
+  background: linear-gradient(#15141266, #111c), url("assets/grafiti-fachada.jpg") center / cover;
   position: relative;
 }
 .mural-preview { position: absolute; height: 100%; aspect-ratio: 640/470; }

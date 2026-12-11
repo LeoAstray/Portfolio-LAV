@@ -9,11 +9,11 @@
   <link rel="icon" href="assets/lav.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=7">
-  <link rel="stylesheet" href="barrio.css?v=4">
+  <link rel="stylesheet" href="barrio.css?v=5">
   <link rel="stylesheet" href="barrios-coruna.css">
   <script src="wall-paint.js?v=2" defer></script>
   <script src="main.js?v=6" defer></script>
-  <script src="barrio.js?v=6" defer></script>
+  <script src="barrio.js?v=7" defer></script>
   <script src="barrios-coruna.js" defer></script>
 </head>
 <body id="inicio">
@@ -42,10 +42,10 @@
     <div class="walk">
     <div class="walk-view">
       <div class="street-scenes" hidden aria-hidden="true">
-        <div class="street-scene scene-mallos"></div>
-        <div class="street-scene scene-senra"></div>
-        <div class="street-scene scene-aerial"></div>
-        <div class="street-scene scene-sagrada"></div>
+        <div class="street-scene scene-facade"></div>
+        <div class="street-scene scene-falperra"></div>
+        <div class="street-scene scene-alley"></div>
+        <div class="street-scene scene-columns"></div>
       </div>
     <section class="hero wrap street-wall" aria-labelledby="nombre">
       <div class="wall-light" aria-hidden="true"></div>
@@ -190,7 +190,7 @@
             </div>
             <div class="project-title"><h3>Portfolio LAV</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
           </a>
-          <p>Un paseo por Os Mallos y Sagrada Familia. Lo que pintas con el aerosol al inicio aparece también en este cartel.</p>
+          <p>Un paseo entre grafitis de A Coruña. Lo que pintas con el aerosol al inicio aparece también en este cartel.</p>
           <ul class="project-tags" aria-label="Tecnologías"><li>JavaScript</li><li>Canvas</li><li>Web Audio</li></ul>
         </article>
         <article class="project project-spring" id="spring-boot">
@@ -288,7 +288,7 @@
         </ul>
         <a href="#inicio" class="back-top" aria-label="Volver arriba"><svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
       </div>
-      <noscript><small>Fotografía de fondo de <a href="https://commons.wikimedia.org/wiki/File:Conjunto_de_viviendas_en_Os_Mallos.jpg">Laura Gl F</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Imagen redimensionada y encuadrada.</small></noscript>
+      <noscript><small>Fotografía de fondo de <a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Imagen redimensionada y encuadrada.</small></noscript>
     </div>
   </footer>
 
@@ -298,31 +298,31 @@
       <form method="dialog"><button class="district-close" aria-label="Cerrar fotos" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
     </div>
     <div class="district-select" role="group" aria-label="Fotografías del barrio">
-      <button type="button" aria-pressed="true" aria-controls="district-mallos">Os Mallos</button>
-      <button type="button" aria-pressed="false" aria-controls="district-senra">Ángel Senra</button>
-      <button type="button" aria-pressed="false" aria-controls="district-aerial">Vista aérea</button>
-      <button type="button" aria-pressed="false" aria-controls="district-sagrada">Sagrada Familia</button>
-      <button type="button" aria-pressed="false" aria-controls="district-avenue">Av. dos Mallos</button>
+      <button type="button" aria-pressed="true" aria-controls="district-facade">Fachada</button>
+      <button type="button" aria-pressed="false" aria-controls="district-falperra">A Falperra</button>
+      <button type="button" aria-pressed="false" aria-controls="district-alley">Callejón</button>
+      <button type="button" aria-pressed="false" aria-controls="district-columns">Columnas</button>
+      <button type="button" aria-pressed="false" aria-controls="district-viaduct">Cuatro Caminos</button>
     </div>
-    <figure id="district-mallos" class="district-photo">
-      <img data-src="assets/mallos-fachada.jpg" width="1357" height="1400" alt="Fachadas de un conjunto de viviendas en Os Mallos">
-      <figcaption><span>Viviendas de Os Mallos</span><small><a href="https://commons.wikimedia.org/wiki/File:Conjunto_de_viviendas_en_Os_Mallos.jpg">Laura Gl F</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption>
+    <figure id="district-facade" class="district-photo">
+      <img data-src="assets/grafiti-fachada.jpg" width="1600" height="1063" alt="Una fachada cubierta de grafitis junto a una acera estrecha">
+      <figcaption><span>Fachada pintada, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
     </figure>
-    <figure id="district-senra" class="district-photo" hidden>
-      <img data-src="assets/mallos-angel-senra.jpg" width="1000" height="750" alt="Terrazas y árboles en la calle peatonal Ángel Senra">
-      <figcaption><span>Rúa Ángel Senra, Os Mallos</span><small><a href="https://commons.wikimedia.org/wiki/File:Terrazas_en_la_calle_peatonal_%C3%81ngel_Senra.jpg">Laura Gl F</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+    <figure id="district-falperra" class="district-photo" hidden>
+      <img data-src="assets/grafiti-falperra.jpg" width="1600" height="1200" alt="Muro de una cancha de A Falperra lleno de firmas y letras de grafiti">
+      <figcaption><span>Muro de A Falperra</span><small><a href="https://commons.wikimedia.org/wiki/File:Graffiti_Falperra.003_-_A_Coru%C3%B1a.jpg">Fernando Losada Rodríguez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
     </figure>
-    <figure id="district-aerial" class="district-photo" hidden>
-      <img data-src="assets/sagrada-desde-arriba.jpg" width="1440" height="969" alt="Ortofoto del entorno de la rúa Sagrada Familia y sus manzanas">
-      <figcaption><span>Sagrada Familia desde arriba</span><small><a href="https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-maxima-actualidad">© PNOA / IGN</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption>
+    <figure id="district-alley" class="district-photo" hidden>
+      <img data-src="assets/grafiti-calle.jpg" width="1600" height="1063" alt="Una calle estrecha de A Coruña con un mural de color en la esquina">
+      <figcaption><span>Mural en una esquina, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_55_(9792413653).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
     </figure>
-    <figure id="district-sagrada" class="district-photo" hidden>
-      <img data-src="assets/sagrada-placa.jpg" width="1050" height="563" alt="Placa azul de la rúa Sagrada Familia sobre una pared">
-      <figcaption><span>Placa de la rúa Sagrada Familia</span><small><a href="https://commons.wikimedia.org/wiki/File:R%C3%BAa_Sagrada_Familia.001_-_A_Coru%C3%B1a.jpg">Fernando Losada Rodríguez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+    <figure id="district-columns" class="district-photo" hidden>
+      <img data-src="assets/grafiti-columnas.jpg" width="1600" height="1063" alt="Filas de columnas de hormigón y muros cubiertos de grafitis">
+      <figcaption><span>Grafitis bajo el paseo, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_30_(9792125023).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
     </figure>
-    <figure id="district-avenue" class="district-photo" hidden>
-      <img data-src="assets/mallos-placa.jpg" width="1050" height="788" alt="Placa antigua de la Avenida de Los Mallos sobre ladrillo">
-      <figcaption><span>Placa de la Avenida dos Mallos</span><small><a href="https://commons.wikimedia.org/wiki/File:Avenida_Los_Mallos.002_-_A_Coru%C3%B1a.jpg">Fernando Losada Rodríguez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+    <figure id="district-viaduct" class="district-photo" hidden>
+      <img data-src="assets/grafiti-viaducto.jpg" width="1600" height="1200" alt="Mural de tres vecinos bajo el viaducto de Cuatro Caminos">
+      <figcaption><span>Viaducto de Cuatro Caminos</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_Graffiti_09.JPG">Zarateman</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></figcaption>
     </figure>
     <p class="district-note">Imágenes redimensionadas. Los fondos del recorrido usan encuadres y tonos adaptados.</p>
     <p class="visually-hidden district-status" role="status"></p>
