@@ -94,6 +94,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   height: 1.55rem;
   background: var(--spray-image) center / 100% 100% no-repeat;
   clip-path: var(--spray-hidden);
+  transform: scaleX(-1);
   content: "";
   pointer-events: none;
   transition: clip-path .16s ease-in;
