@@ -76,7 +76,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .topbar :focus-visible { outline-color: var(--paint-orange); outline-offset: 3px; }
 .topbar nav { display: flex; align-items: center; gap: clamp(.85rem, 3.5vw, 3.6rem); }
 .topbar nav a {
-  --spray-duration: .5s;
+  --spray-duration: .35s;
   position: relative;
   display: grid;
   min-height: 2.75rem;
