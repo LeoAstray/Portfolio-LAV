@@ -1067,6 +1067,54 @@ ul, ol {
   font-weight: 700;
 }
 
+/* Tiempo diario de gestión de etiquetas y albaranes, en la misma escala. */
+.order-time {
+  max-width: 62ch;
+  margin: 1.15rem 0;
+  line-height: 1.55;
+}
+.order-time strong {
+  color: #ffab87;
+}
+.order-time dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .45rem 1rem;
+  margin: .9rem 0 0;
+  font-weight: 700;
+}
+.order-time dt {
+  font-size: .88rem;
+}
+.order-time dd {
+  display: grid;
+  grid-template-columns: 1fr 4rem;
+  align-items: center;
+  gap: .8rem;
+  margin: 0;
+  font: 900 1.55rem/1.1 var(--display);
+}
+.order-time dd::before {
+  content: "";
+  height: .75rem;
+  background: linear-gradient(#efeeebcf, #efeeebcf), var(--paper-texture) center / cover;
+  clip-path: polygon(0 5%, 99% 0, 100% 80%, 0 100%);
+  transform-origin: left;
+}
+.order-time dd:last-child::before {
+  width: 10%;
+  background: #ff986f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in-view .order-time dd::before {
+    animation: reveal-time .8s var(--ease-out) both;
+  }
+}
+@keyframes reveal-time {
+  from { transform: scaleX(0); }
+}
+
 /* Contacto y retrato */
 .contact {
   isolation: isolate;

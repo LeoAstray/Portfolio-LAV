@@ -25,9 +25,10 @@ Repetir en [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](ht
 
 Disponibles en [español](https://leoastray.github.io/Portfolio-LAV/#proyectos) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html#projects) las fichas de Nodo Norte, Portfolio LAV y Spring Boot. «Ver todos» abre la galería de seis proyectos públicos en mosaico o lista. La ficha de Nodo Norte enlaza al código, la de LAV vuelve al mural y la de Spring Boot permite abrir la guía.
 
+En [Trayectoria](https://leoastray.github.io/Portfolio-LAV/#trayectoria) y [Experience](https://leoastray.github.io/Portfolio-LAV/en.html#experience) se compara el tiempo diario dedicado a etiquetas y albaranes en Led-Atomant antes y después de la automatización vía API. Pasó de 5 horas a 30 minutos, con un ahorro de 4 horas y media al día.
+
 Pendiente
 
-- Dar visibilidad al trabajo de automatización en Led-Atomant. El dato de cinco horas a treinta minutos diarios corresponde a la gestión de etiquetas y albaranes.
 - Seleccionar un proyecto de Java o automatización con código o demostración pública. Vincular las tecnologías que se mencionen a ejemplos concretos.
 
 Prueba en móvil y escritorio. Abre cada cartel, alterna las capturas con los botones y las flechas y comprueba los enlaces. Cierra con Escape y con la cruz en pruebas separadas. Desde «Ver todos», cambia a lista y abre una ficha. Al cerrarla debes volver al mismo proyecto de la lista. Al cerrar la galería se recupera el botón de acceso. Repite con movimiento reducido.
