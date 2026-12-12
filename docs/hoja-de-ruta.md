@@ -2,6 +2,10 @@
 
 El objetivo es que quien visite el sitio pueda identificar el perfil de Leo, consultar un proyecto, compartirlo y contactar desde cualquier dispositivo.
 
+## Punto de partida
+
+Las fases 1 y 2 están completas. De la fase 3 queda automatizar las comprobaciones de navegación e idiomas. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio y dónde está cada función. Las pruebas descritas aquí se pueden repetir manualmente. El repositorio todavía no incluye una batería de pruebas automatizadas.
+
 ## 1. Navegación del recorrido
 
 La primera entrega corrige las flechas de teclado, el paso entre la portada y los carteles con Tab y la URL que queda al terminar un gesto. Las reglas generales de publicación están en [AGENTS.md](../AGENTS.md).
@@ -51,6 +55,11 @@ Para repetir la prueba, desactiva la caché en la pestaña Red, filtra por `asse
 
 Cuarta entrega. Las tarjetas para compartir usan el mural LAV y la fachada de A Coruña. Cada idioma tiene una imagen JPEG de 1200 × 630 en `assets/brand/`. Comprueba sin JavaScript que cada URL pública devuelve su propio título, descripción, URL canónica e imagen, y que los valores de Open Graph y Twitter coinciden.
 
-| Prioridad | Trabajo | Cómo comprobarlo |
-| --- | --- | --- |
-| Media | Automatizar las pruebas de navegación y la comparación entre idiomas | Detectar anclas sin destino, CV intercambiados y diferencias entre la parada visible y la URL. |
+### Pendiente · Pruebas automáticas de navegación e idiomas
+
+La entrega estará lista cuando se pueda ejecutar desde una copia limpia del repositorio con instrucciones reproducibles. Estos son los casos mínimos en español e inglés.
+
+- Detectar enlaces internos sin destino, identificadores duplicados y referencias rotas de fichas o fotos. Distinguir las anclas del HTML de las que cambia el recorrido al iniciarse.
+- Comprobar que cabecera y pie descargan el mismo PDF del idioma correcto, que el selector funciona en ambos sentidos y que las rutas y versiones de hojas de estilo y módulos coinciden.
+- En un navegador, recorrer los carteles con teclado en ambos sentidos. Tras cada transición deben coincidir el cartel visible, el paso activo del mapa y la URL. Abrir también los enlaces directos y comprobar la lista con movimiento reducido.
+- Comprobar que un fallo deliberado en una copia temporal se detecta e identifica el idioma, el elemento y el resultado esperado. Documentar los requisitos y el comando de ejecución.

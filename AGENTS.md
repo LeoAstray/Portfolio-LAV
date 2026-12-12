@@ -1,7 +1,17 @@
 # Mantenimiento del portfolio
 
-- Antes de empezar o retomar una fase, lee la [hoja de ruta](docs/hoja-de-ruta.md). Revisa los criterios de la entrega y actualiza su estado al terminar.
+- Al empezar en otro equipo o conversación, lee la [guía de continuidad](docs/continuidad.md) y la [hoja de ruta](docs/hoja-de-ruta.md). Comprueba la rama y los cambios locales con `git status -sb` antes de editar. Respeta las modificaciones previas.
+- Antes de empezar o retomar una fase, revisa sus criterios en la hoja de ruta. Al terminar, anota allí lo hecho, lo comprobado y el siguiente paso. Si cambian las herramientas o la estructura, actualiza la guía de continuidad.
 - Registra en este archivo las políticas de mantenimiento y revisión. Reserva la hoja de ruta para avances, tareas pendientes y pruebas de cada entrega.
+
+## Identidad y contenido
+
+- Mantén la voz de Leo en primera persona, natural y concreta. Conserva la estética de la Coruña urbana, el grafiti LAV en blanco y negro, la textura de los carteles, los acentos naranjas y el retrato circular en color.
+- Conserva la autoría de Leo. No añadas firmas, créditos de herramientas ni coautores automáticos. Mantén las atribuciones y licencias de los recursos de terceros.
+- Mantén el sonido desactivado hasta que el visitante lo active. Conserva la alternativa sin animaciones y el avance de una parada por gesto, sin acelerar los enlaces del menú.
+
+## Proyectos e idiomas
+
 - En las fichas de proyectos, comprueba la autoría y los destinos disponibles. Distingue el código de la demo y verifica que al cerrar se recuperan el cartel, el foco y la URL en ambos idiomas.
 - Al incorporar un proyecto público, actualiza el mosaico y la lista desde el mismo marcado en cada idioma. Los destacados deben abrir la misma ficha desde el cartel y desde la galería. Comprueba que sus repositorios siguen siendo públicos y evita incluir el repositorio de perfil.
 - Prueba el bote sobre los controles y enlaces de cada diálogo, también al abrir una ficha desde la galería y volver a ella. Conserva el cursor nativo con movimiento reducido.
@@ -16,6 +26,7 @@
 
 - Sirve la raíz del proyecto por HTTP para comprobar los módulos y el audio. Si tienes Python, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`.
 - Los estilos compartidos están en `styles/`, los módulos en `scripts/` y las imágenes, fuentes, sonidos y CV en `assets/`.
+- Al publicar archivos con versión en la URL, actualiza el parámetro `?v=` de las referencias afectadas hasta llegar a las dos páginas. Si varios módulos importan el mismo archivo, usa la misma URL para no inicializarlo dos veces.
 - El orden de los artículos de `.project-grid` define las paradas. En ambos HTML, asigna a cada cartel un `id` único, un nombre corto en `data-stop` y el identificador de una figura del visor en `data-photo`. Para centrarlo o colocarlo a la derecha usa `data-side="center"` o `data-side="right"`. Por defecto queda a la izquierda.
 - La primera parada usa el ancla local de la sección de proyectos. Las demás usan el `id` del cartel. No dupliques las paradas en el mapa ni en los estilos. Al cambiar el recorrido, comprueba los enlaces directos, el orden, la foto, el avance, la vuelta y la salida hacia la experiencia.
 - Incluye en el visor solo las fotos que se usan como fondos de la portada o del recorrido. Identifica al autor y enlaza la fuente y la licencia en ambos idiomas.

@@ -20,4 +20,4 @@ python -m http.server 8000
 
 Abre [http://localhost:8000/](http://localhost:8000/) en el navegador.
 
-Si quieres editar el portfolio, consulta las reglas de mantenimiento y revisión de ambos idiomas en [AGENTS.md](AGENTS.md).
+Para editar el portfolio desde otro equipo, consulta la [guía de continuidad](docs/continuidad.md). Las reglas de mantenimiento de ambos idiomas están en [AGENTS.md](AGENTS.md).

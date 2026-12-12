@@ -1,0 +1,62 @@
+# Retomar el portfolio desde otro equipo
+
+El proyecto es un sitio estático de Leo Astray Villanueva. Se edita directamente en HTML, CSS y JavaScript. No hay compilación, base de datos, variables de entorno ni dependencias de npm para ver la web. El repositorio incluye las imágenes, fuentes, texturas, sonidos y los dos CV en PDF.
+
+## Empezar
+
+Si es tu primera vez en este equipo, abre una terminal en la carpeta donde quieras guardar el proyecto. Con Git y Python 3 puedes clonar el repositorio y arrancar la web localmente.
+
+```sh
+git clone https://github.com/LeoAstray/Portfolio-LAV.git
+cd Portfolio-LAV
+git status -sb
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+En macOS o Linux el comando puede llamarse `python3` y en Windows, `py -3`. También sirve un servidor HTTP estático del editor con la raíz del repositorio como directorio público. Abrir el HTML con doble clic puede bloquear los módulos y el audio.
+
+Abre [español](http://127.0.0.1:8000/) e [inglés](http://127.0.0.1:8000/en.html). Con el servidor de Python, pulsa Ctrl+C para detenerlo. Si ya tenías una copia, comprueba `git status -sb` y, con el árbol limpio en `main`, usa `git pull --ff-only` antes de retomar el trabajo.
+
+## Empezar un chat nuevo
+
+Abre la carpeta `Portfolio-LAV` completa en el editor. El historial de la conversación, las sesiones de GitHub y las herramientas temporales del equipo anterior no viajan con Git. Puedes empezar con este mensaje.
+
+> Lee AGENTS.md, docs/continuidad.md y docs/hoja-de-ruta.md. Revisa el estado de Git y continúa con la primera tarea pendiente de la hoja de ruta. Mantén las dos versiones del portfolio y comprueba los cambios en ambas.
+
+Las [reglas de mantenimiento](../AGENTS.md) recogen las decisiones que conviene conservar. La [hoja de ruta](hoja-de-ruta.md) contiene el estado de las entregas y sus pruebas. Los cambios sin confirmar o sin subir desde el otro equipo solo están en aquella copia.
+
+## Dónde editar
+
+| Parte | Archivos y referencias |
+| --- | --- |
+| Contenido | [index.html](../index.html) y [en.html](../en.html) son páginas independientes. Contienen los textos, vínculos, SVG del mural, fichas, galerías, CV y metadatos. |
+| Estética | [portfolio.css](../styles/portfolio.css) define colores, tipografías, cabecera y secciones. [portada.css](../styles/portada.css) ajusta móviles y tabletas. Las fuentes locales son Barlow Condensed y DM Sans. |
+| Arranque | [portfolio.js](../scripts/portfolio.js) importa los módulos. El código de la cabecera de ambos HTML prepara el fondo antes de la animación. [intro.js](../scripts/intro.js) mueve el mismo mural entre la intro y la portada. |
+| Interacciones | [mural.js](../scripts/mural.js) gestiona los trazos y el cartel LAV, [audio.js](../scripts/audio.js) el sonido, [cursor.js](../scripts/cursor.js) el bote y [revelado.js](../scripts/revelado.js) la aparición de secciones. |
+| Destacados | Los artículos de `.project-grid`, [recorrido.js](../scripts/recorrido.js) y [recorrido.css](../styles/recorrido.css) definen los carteles, los fondos y el mapa. |
+| Todos los proyectos | El diálogo `.project-archive` contiene el mosaico y la lista. Los enlaces `data-sheet` apuntan a las fichas. Véanse [ficha.js](../scripts/ficha.js), [ficha.css](../styles/ficha.css) y [archivo.css](../styles/archivo.css). |
+| Fotos del barrio | El diálogo `.district-viewer` incluye fuentes, licencias y rutas `data-src`. [galeria.js](../scripts/galeria.js) y [galeria.css](../styles/galeria.css) controlan el visor. Es independiente del archivo de proyectos. |
+| Idiomas | [idioma.js](../scripts/idioma.js) controla el selector y redirige anclas antiguas en inglés. La traducción se mantiene en los HTML. |
+| Recursos | [assets](../assets/) contiene los archivos publicados. Las tarjetas para compartir son `assets/brand/portfolio-es.jpg` y `portfolio-en.jpg`. Son imágenes estáticas y no se regeneran al editar la portada. |
+
+## Comprobaciones rápidas
+
+| Destino | Español | Inglés |
+| --- | --- | --- |
+| Portada | `/#inicio` | `/en.html#home` |
+| Primer cartel | `/#proyectos` | `/en.html#projects` |
+| Portfolio LAV | `/#lav` | `/en.html#lav` |
+| Spring Boot | `/#spring-boot` | `/en.html#spring-boot` |
+| Experiencia | `/#trayectoria` | `/en.html#experience` |
+| Formación | `/#formacion` | `/en.html#education` |
+| Contacto | `/#contacto` | `/en.html#contact` |
+
+Estas rutas son relativas a la raíz del servidor local. En GitHub Pages el sitio vive bajo `/Portfolio-LAV/`.
+
+La intro automática se reproduce en la primera visita de la sesión sin ancla. Para verla otra vez, usa «Repetir mural» o abre una sesión nueva sin fragmento de URL. El indicador está en `sessionStorage` con la clave `lav-mural-seen`. Con movimiento reducido se omite la intro. En pantallas bajas o con texto ampliado, el recorrido puede pasar a una lista para que todo siga siendo accesible.
+
+## Publicación y cambio de equipo
+
+El [repositorio](https://github.com/LeoAstray/Portfolio-LAV) es público. Para publicar necesitas acceso de escritura con tu cuenta de GitHub en el nuevo dispositivo. La autenticación se configura allí, fuera del repositorio.
+
+GitHub Pages publica la raíz de `main`. Antes de cambiar de equipo, `git status -sb` y `git log -1 --oneline` permiten comprobar la rama, los cambios y el último commit. Tras subirlo, compara el commit con GitHub y revisa [la portada española](https://leoastray.github.io/Portfolio-LAV/) y [la inglesa](https://leoastray.github.io/Portfolio-LAV/en.html).
