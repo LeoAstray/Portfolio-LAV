@@ -23,4 +23,6 @@ El servidor HTTP permite que el navegador cargue los módulos de JavaScript y lo
 
 Edita los textos en español en `index.html` y su traducción en `en.html`. Ambas páginas comparten los estilos, las imágenes y los módulos de JavaScript. Si cambias el orden o la cantidad de proyectos del recorrido, revisa también las paradas, los enlaces del mapa y sus destinos en `scripts/recorrido.js`.
 
+Aplica los cambios comunes a los dos idiomas en el mismo cambio y comprueba ambas páginas publicadas. Las reglas de mantenimiento bilingüe están en [AGENTS.md](AGENTS.md).
+
 Antes de publicar, comprueba los enlaces y la descarga del CV, el recorrido con rueda y teclado, la pintura en el mural y la galería. Prueba también una pantalla pequeña y la preferencia de movimiento reducido. Los cambios en `main` se publican desde GitHub Pages.
