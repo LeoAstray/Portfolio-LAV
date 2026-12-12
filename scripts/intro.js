@@ -165,5 +165,6 @@ if (typeof mural.animate === 'function') {
   } catch {
     // La intro sigue disponible si el navegador bloquea el almacenamiento de sesión.
   }
-  if (firstVisit && !location.hash) playIntro(null);
+  // Si el tiempo de espera venció, no interrumpas una portada ya visible.
+  if (firstVisit && !location.hash && document.documentElement.classList.contains('preparing')) playIntro(null);
 }

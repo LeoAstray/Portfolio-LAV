@@ -312,7 +312,13 @@ ul, ol {
   background: #222;
   color: var(--chalk);
 }
-.street-wall::before {
+.preparing body {
+  visibility: hidden;
+}
+.preparing {
+  background: #222;
+}
+.preparing::before, .street-wall::before {
   position: absolute;
   z-index: -2;
   inset: 0;
@@ -668,7 +674,7 @@ ul, ol {
   place-items: center;
   overflow: hidden;
 }
-.intro::before {
+.preparing::before, .intro::before {
   background-position: center, center, center 46%;
 }
 .intro-stage {

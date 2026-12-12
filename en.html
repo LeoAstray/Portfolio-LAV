@@ -10,12 +10,24 @@
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="assets/brand/lav.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/portfolio.css?v=4">
+  <link rel="stylesheet" href="styles/portfolio.css?v=5">
   <link rel="stylesheet" href="styles/recorrido.css?v=3">
   <link rel="stylesheet" href="styles/galeria.css?v=3">
-  <link rel="stylesheet" href="styles/ficha.css?v=2">
+  <link rel="stylesheet" href="styles/ficha.css?v=3">
   <link rel="stylesheet" href="styles/archivo.css">
-  <script type="module" src="scripts/portfolio.js?v=7"></script>
+  <script type="module" src="scripts/portfolio.js?v=8"></script>
+  <script>
+    // Mantén el fondo del muro hasta que los módulos preparen la primera escena.
+    if ('noModule' in HTMLScriptElement.prototype && !location.hash &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const entry = document.currentScript.previousElementSibling;
+      const reveal = () => document.documentElement.classList.remove('preparing');
+      document.documentElement.classList.add('preparing');
+      entry.addEventListener('load', reveal);
+      entry.addEventListener('error', reveal);
+      setTimeout(reveal, 5000);
+    }
+  </script>
 </head>
 <body id="home">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -405,6 +417,51 @@
     </div>
   </dialog>
 
+  <dialog class="project-sheet" id="cinema-api-details" aria-labelledby="cinema-title">
+    <header class="district-header">
+      <h2 id="cinema-title">Cinema API</h2>
+      <form method="dialog"><button class="district-close" aria-label="Close project details" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </header>
+    <div class="sheet-layout">
+      <div>
+        <div class="district-select" role="group" aria-label="Test cases">
+          <button type="button" aria-pressed="true">Add actor</button>
+          <button type="button" aria-pressed="false">Missing film</button>
+          <button type="button" aria-pressed="false">Duplicate</button>
+        </div>
+        <div class="sheet-prints api-example">
+          <code>POST /api/peliculas/{id}/reparto</code>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="api-case">
+              <strong>201 Created</strong>
+              <p>The actor joins the cast. The response includes the updated film and its URL in the Location header.</p>
+              <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/test/java/leoastray/examencinerest/controller/PeliculaRepartoTests.java#L70-L98">View test on GitHub ↗</a>
+            </div>
+            <div class="api-case" hidden>
+              <strong>404 Not Found</strong>
+              <p>The film does not exist. The request ends without saving the new role.</p>
+              <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/test/java/leoastray/examencinerest/controller/PeliculaRepartoTests.java#L125-L132">View test on GitHub ↗</a>
+            </div>
+            <div class="api-case" hidden>
+              <strong>409 Conflict</strong>
+              <p>The actor is already in the cast. The API rejects the duplicate and keeps the original cast.</p>
+              <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/test/java/leoastray/examencinerest/controller/PeliculaRepartoTests.java#L143-L150">View test on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-story">
+        <p>For a web development exam, I built a REST API in Java with Spring Boot to manage films and their casts.</p>
+        <h3>What if I add an actor twice?</h3>
+        <p>I used MockMvc to check how the API responds when adding an actor. You can compare three expected test results here without connecting to a server.</p>
+        <div class="sheet-actions">
+          <a class="sheet-code" href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA">View code ↗</a>
+          <a class="sheet-demo" href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/main/java/leoastray/examencinerest/controller/PeliculaController.java#L66-L72">View controller ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="project-archive" id="project-gallery" aria-labelledby="archive-title" data-view="grid">
     <header class="district-header">
       <h2 id="archive-title">Gallery</h2>
@@ -447,10 +504,10 @@
         </a>
       </li>
       <li>
-        <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA">
+        <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA" data-sheet="cinema-api-details">
           <span class="print-art art-film" aria-hidden="true">FILM</span>
           <span class="work-caption"><strong>Cinema API</strong><small>Java / REST</small></span>
-          <span class="work-open">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span>
+          <span class="work-open">Details</span>
         </a>
       </li>
       <li>

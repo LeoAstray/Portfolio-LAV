@@ -21,15 +21,15 @@ Repetir en [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](ht
 | Abrir la portada en móvil y pintar sobre el grafiti | Se pinta sobre el mural. Deslizar fuera permite avanzar. |
 | Activar movimiento reducido | Los tres proyectos se pueden consultar y abrir en una lista. |
 
-## 2. En curso · Proyectos y perfil profesional
+## 2. Proyectos y perfil profesional
 
 Disponibles en [español](https://leoastray.github.io/Portfolio-LAV/#proyectos) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html#projects) las fichas de Nodo Norte, Portfolio LAV y Spring Boot. «Ver todos» abre la galería de seis proyectos públicos en mosaico o lista. La ficha de Nodo Norte enlaza al código, la de LAV vuelve al mural y la de Spring Boot permite abrir la guía.
 
 En [Trayectoria](https://leoastray.github.io/Portfolio-LAV/#trayectoria) y [Experience](https://leoastray.github.io/Portfolio-LAV/en.html#experience) se compara el tiempo diario dedicado a etiquetas y albaranes en Led-Atomant antes y después de la automatización vía API. Pasó de 5 horas a 30 minutos, con un ahorro de 4 horas y media al día.
 
-Pendiente
+La ficha «API de cine» de la galería enlaza el controlador de Spring Boot y las pruebas de Java con MockMvc. Comprueba los casos 201, 404 y 409 con las flechas y los botones. Son ejemplos de las pruebas, sin servidor en vivo.
 
-- Seleccionar un proyecto de Java o automatización con código o demostración pública. Vincular las tecnologías que se mencionen a ejemplos concretos.
+Al probar la primera visita, retrasa la carga de los módulos y comprueba que el muro aparece antes de la animación sin mostrar la portada estática. Si falla la descarga debe quedar accesible el contenido.
 
 Prueba en móvil y escritorio. Abre cada cartel, alterna las capturas con los botones y las flechas y comprueba los enlaces. Cierra con Escape y con la cruz en pruebas separadas. Desde «Ver todos», cambia a lista y abre una ficha. Al cerrarla debes volver al mismo proyecto de la lista. Al cerrar la galería se recupera el botón de acceso. Repite con movimiento reducido.
 

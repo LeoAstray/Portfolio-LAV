@@ -10,12 +10,24 @@
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="assets/brand/lav.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/portfolio.css?v=4">
+  <link rel="stylesheet" href="styles/portfolio.css?v=5">
   <link rel="stylesheet" href="styles/recorrido.css?v=3">
   <link rel="stylesheet" href="styles/galeria.css?v=3">
-  <link rel="stylesheet" href="styles/ficha.css?v=2">
+  <link rel="stylesheet" href="styles/ficha.css?v=3">
   <link rel="stylesheet" href="styles/archivo.css">
-  <script type="module" src="scripts/portfolio.js?v=7"></script>
+  <script type="module" src="scripts/portfolio.js?v=8"></script>
+  <script>
+    // Mantén el fondo del muro hasta que los módulos preparen la primera escena.
+    if ('noModule' in HTMLScriptElement.prototype && !location.hash &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const entry = document.currentScript.previousElementSibling;
+      const reveal = () => document.documentElement.classList.remove('preparing');
+      document.documentElement.classList.add('preparing');
+      entry.addEventListener('load', reveal);
+      entry.addEventListener('error', reveal);
+      setTimeout(reveal, 5000);
+    }
+  </script>
 </head>
 <body id="inicio">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -405,6 +417,51 @@
     </div>
   </dialog>
 
+  <dialog class="project-sheet" id="ficha-api-cine" aria-labelledby="cinema-title">
+    <header class="district-header">
+      <h2 id="cinema-title">API de cine</h2>
+      <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </header>
+    <div class="sheet-layout">
+      <div>
+        <div class="district-select" role="group" aria-label="Casos de prueba">
+          <button type="button" aria-pressed="true">Alta</button>
+          <button type="button" aria-pressed="false">Sin película</button>
+          <button type="button" aria-pressed="false">Duplicado</button>
+        </div>
+        <div class="sheet-prints api-example">
+          <code>POST /api/peliculas/{id}/reparto</code>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="api-case">
+              <strong>201 Created</strong>
+              <p>El actor se incorpora al reparto. La respuesta incluye la película actualizada y su dirección en la cabecera Location.</p>
+              <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/test/java/leoastray/examencinerest/controller/PeliculaRepartoTests.java#L70-L98">Ver prueba en GitHub ↗</a>
+            </div>
+            <div class="api-case" hidden>
+              <strong>404 Not Found</strong>
+              <p>La película no existe. La petición termina sin guardar el nuevo papel.</p>
+              <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/test/java/leoastray/examencinerest/controller/PeliculaRepartoTests.java#L125-L132">Ver prueba en GitHub ↗</a>
+            </div>
+            <div class="api-case" hidden>
+              <strong>409 Conflict</strong>
+              <p>El actor ya forma parte del reparto. La API rechaza el duplicado y mantiene el reparto original.</p>
+              <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/test/java/leoastray/examencinerest/controller/PeliculaRepartoTests.java#L143-L150">Ver prueba en GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-story">
+        <p>Para un examen de desarrollo web creé una API REST en Java con Spring Boot para gestionar películas y sus repartos.</p>
+        <h3>¿Qué pasa si repito un actor?</h3>
+        <p>Usé MockMvc para comprobar cómo responde la API al añadir un actor. Puedes comparar tres resultados esperados de mis pruebas sin conectarte a un servidor.</p>
+        <div class="sheet-actions">
+          <a class="sheet-code" href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA">Ver código ↗</a>
+          <a class="sheet-demo" href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA/blob/11b45b28f6da22906874fe0cb9fa57d276c76283/examencinerest/src/main/java/leoastray/examencinerest/controller/PeliculaController.java#L66-L72">Ver controlador ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="project-archive" id="galeria-proyectos" aria-labelledby="archive-title" data-view="grid">
     <header class="district-header">
       <h2 id="archive-title">Galería</h2>
@@ -447,10 +504,10 @@
         </a>
       </li>
       <li>
-        <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA">
+        <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA" data-sheet="ficha-api-cine">
           <span class="print-art art-film" aria-hidden="true">CINE</span>
           <span class="work-caption"><strong>API de cine</strong><small>Java / REST</small></span>
-          <span class="work-open">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span>
+          <span class="work-open">Ver ficha</span>
         </a>
       </li>
       <li>

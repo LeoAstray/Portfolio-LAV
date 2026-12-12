@@ -1,11 +1,11 @@
 // Las fichas se comparten entre los carteles y la galería.
 for (const sheet of document.querySelectorAll('.project-sheet')) {
   const buttons = [...sheet.querySelectorAll('.district-select button')];
-  const images = sheet.querySelectorAll('.sheet-prints img');
+  const panels = sheet.querySelectorAll('.sheet-prints img, .api-case');
   function select(index) {
     buttons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
-      images[i].hidden = i !== index;
+      panels[i].hidden = i !== index;
     });
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));

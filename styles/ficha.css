@@ -49,6 +49,26 @@
 .sheet-story {
   line-height: 1.48;
 }
+.api-example {
+  padding: clamp(1rem, 3vw, 2rem);
+  color: var(--chalk);
+  background: linear-gradient(#181716ec, #181716dc), var(--concrete) center / cover;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.api-case strong {
+  display: block;
+  margin: 1rem 0;
+  color: #ffab87;
+  font: 900 clamp(2rem, 4vw, 3.5rem)/1 var(--display);
+  text-transform: uppercase;
+}
+.api-case a {
+  display: inline-block;
+  padding-block: .75rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 .sheet-story h3 {
   font: 900 1.6rem/1 var(--display);
   text-transform: uppercase;
