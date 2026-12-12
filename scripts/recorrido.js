@@ -35,10 +35,18 @@ import { stopWallPainting } from './mural.js';
     const scene = document.createElement('div');
     scene.className = 'street-scene';
     scene.dataset.photo = image.closest('figure').id;
-    scene.style.backgroundImage = `url("${image.dataset.src}")`;
     streetScenes.append(scene);
     return scene;
   });
+
+  // La opacidad cero no evita la descarga. Asigna el fondo original solo al
+  // acercarse a la parada y consérvalo para los giros en sentido inverso.
+  function prepareScene(index) {
+    const scene = scenes[index];
+    if (!scene || scene.style.backgroundImage) return;
+    scene.style.backgroundImage = `url("${photos[index].dataset.src}")`;
+  }
+
   walk.style.setProperty('--count', posters.length);
   const stops = posters.map((poster, i) => {
     const link = document.createElement('a');
@@ -62,6 +70,9 @@ import { stopWallPainting } from './mural.js';
   function setStop(index) {
     if (activeStop === index) return;
     activeStop = index;
+    prepareScene(index);
+    prepareScene(index + 1);
+    prepareScene(index - 1);
     if (index) stopWallPainting?.();
     wall.inert = index !== 0;
     projects.inert = nav.inert = index === 0;
@@ -419,6 +430,9 @@ import { stopWallPainting } from './mural.js';
     });
     measure();
     if (!running) return;
+    // Un enlace directo puede saltarse varias paradas al restaurar el scroll.
+    const destination = ids.indexOf(location.hash.slice(1));
+    if (destination >= 0) prepareScene(destination + 1);
     [header, view, projects, ...posters].forEach(item => observer.observe(item));
     draw();
   }

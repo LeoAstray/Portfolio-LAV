@@ -43,8 +43,13 @@ Segunda entrega. El recorrido genera las paradas, el mapa, los fondos y el progr
 
 Prueba de ampliación local. Añade un cuarto cartel temporal con una foto ya utilizada en otra parada. Recorre los cuatro con el teclado, abre la foto del último, comprueba su enlace y vuelve con las flechas del mapa. Verifica el enlace directo y activa y desactiva el movimiento reducido. La web publicada mantiene tres destacados.
 
+Tercera entrega. La portada prepara la fachada y A Falperra. Al llegar a Nodo Norte se carga el local pintado y al llegar a LAV, las columnas. Cada parada conserva el original para la vuelta. Los enlaces directos también preparan el fondo de destino.
+
+Medición en Chrome sin caché en español e inglés. Al entrar por la portada, los cuerpos de las imágenes de `assets/barrio/` pasan de 1.514.916 a 743.732 bytes (50,9 % menos). Con movimiento reducido se descarga solo la fachada (358.497 bytes). El recorrido completo sigue usando los cuatro originales sin recomprimir.
+
+Para repetir la prueba, desactiva la caché en la pestaña Red, filtra por `assets/barrio/` y recarga sin ancla. Comprueba que se ven dos peticiones al inicio, tres al llegar al primer cartel y cuatro en el segundo. Verifica el fondo durante el primer giro, vuelve atrás y abre la foto en el visor.
+
 | Prioridad | Trabajo | Cómo comprobarlo |
 | --- | --- | --- |
-| Media | Reducir el peso inicial de las fotos | Comparar los bytes descargados en una visita sin caché y comprobar que el primer giro tiene fondo. Las cuatro fotos actuales suman unos 1,51 MB. |
 | Media | Preparar la vista previa al compartir el portfolio | Verificar título, descripción, URL e imagen de cada idioma. |
 | Media | Automatizar las pruebas de navegación y la comparación entre idiomas | Detectar anclas sin destino, CV intercambiados y diferencias entre la parada visible y la URL. |
