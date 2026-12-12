@@ -5,6 +5,21 @@ const wallLight = hero.querySelector('.wall-light');
 const finePointer = matchMedia('(any-pointer: fine)');
 let hoveredPoster;
 
+// Los diálogos se pintan por encima del body, incluso con un z-index alto.
+// Conservamos un único bote y lo movemos con la pila de ventanas abiertas.
+const layers = new Set();
+const watchDialogs = new MutationObserver(changes => {
+  for (const { target } of changes) {
+    layers.delete(target);
+    if (target.open) layers.add(target);
+  }
+  const top = [...layers].at(-1) || document.body;
+  if (pointer.parentElement !== top) top.append(pointer);
+});
+document.querySelectorAll('dialog').forEach(dialog => {
+  watchDialogs.observe(dialog, { attributeFilter: ['open'] });
+});
+
 function resetPoster() {
   if (!hoveredPoster) return;
   hoveredPoster.style.removeProperty('--print-x');

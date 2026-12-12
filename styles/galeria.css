@@ -75,11 +75,11 @@
 body:has(dialog[open]) {
   overflow: hidden;
 }
-.has-street-pointer dialog {
-  cursor: auto;
-}
-.has-street-pointer dialog :is(a, button) {
-  cursor: pointer;
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .has-street-pointer dialog:has(> .street-pointer),
+  .has-street-pointer dialog:has(> .street-pointer)::backdrop {
+    cursor: none;
+  }
 }
 .district-header {
   display: flex;
@@ -155,7 +155,7 @@ body:has(dialog[open]) {
 .district-note {
   margin-top: .25rem;
 }
-@keyframes district-enter { from { opacity: 0; transform: translateY(12px); } }
+@keyframes district-enter { from { opacity: 0; } }
 @keyframes district-print { from { clip-path: inset(0 13% 0 0); opacity: .63; } }
 @media (prefers-reduced-motion: reduce) {
   .district-viewer[open], .district-photo.is-entering img {

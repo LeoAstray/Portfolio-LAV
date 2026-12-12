@@ -3,6 +3,8 @@
 - Antes de empezar o retomar una fase, lee la [hoja de ruta](docs/hoja-de-ruta.md). Revisa los criterios de la entrega y actualiza su estado al terminar.
 - Registra en este archivo las políticas de mantenimiento y revisión. Reserva la hoja de ruta para avances, tareas pendientes y pruebas de cada entrega.
 - En las fichas de proyectos, comprueba la autoría y los destinos disponibles. Distingue el código de la demo y verifica que al cerrar se recuperan el cartel, el foco y la URL en ambos idiomas.
+- Al incorporar un proyecto público, actualiza el mosaico y la lista desde el mismo marcado en cada idioma. Los destacados deben abrir la misma ficha desde el cartel y desde la galería. Comprueba que sus repositorios siguen siendo públicos y evita incluir el repositorio de perfil.
+- Prueba el bote sobre los controles y enlaces de cada diálogo, también al abrir una ficha desde la galería y volver a ella. Conserva el cursor nativo con movimiento reducido.
 
 - Aplica en `index.html` (español) y `en.html` (inglés) cualquier cambio que afecte al contenido, la estructura o las interacciones comunes del sitio.
 - Traduce también los mensajes dinámicos, los textos alternativos y los nombres accesibles. Mantén en ambas páginas las mismas rutas y versiones de los estilos y scripts compartidos.

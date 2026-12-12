@@ -12,9 +12,10 @@
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/portfolio.css?v=3">
   <link rel="stylesheet" href="styles/recorrido.css?v=3">
-  <link rel="stylesheet" href="styles/galeria.css?v=2">
-  <link rel="stylesheet" href="styles/ficha.css">
-  <script type="module" src="scripts/portfolio.js?v=6"></script>
+  <link rel="stylesheet" href="styles/galeria.css?v=3">
+  <link rel="stylesheet" href="styles/ficha.css?v=2">
+  <link rel="stylesheet" href="styles/archivo.css">
+  <script type="module" src="scripts/portfolio.js?v=7"></script>
 </head>
 <body id="inicio">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -179,7 +180,7 @@
             <h2 id="titulo-proyectos" class="marked-heading">Proyectos<span class="heading-dot">.</span></h2>
             <div class="project-actions">
               <button type="button" class="district-open" data-photo="1" aria-haspopup="dialog" hidden>Ver esta foto <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
-              <a class="text-link" href="https://github.com/LeoAstray?tab=repositories">Más en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a class="text-link archive-open" href="https://github.com/LeoAstray?tab=repositories" data-sheet="galeria-proyectos"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg> Ver todos</a>
             </div>
           </div>
           <div class="project-grid">
@@ -194,24 +195,24 @@
               <ul class="project-tags" aria-label="Tecnologías"><li>Bootstrap</li><li>JavaScript</li></ul>
             </article>
             <article class="project project-lav" id="lav">
-              <a class="project-link" href="https://github.com/LeoAstray/Portfolio-LAV">
+              <a class="project-link" href="https://github.com/LeoAstray/Portfolio-LAV" data-sheet="ficha-lav">
                 <div class="project-poster">
                   <div class="mural-preview">
                     <svg viewBox="0 0 640 470" role="img" aria-label="Grafiti LAV con los trazos pintados en el muro"><use href="#mural-source"/></svg>
                     <canvas width="960" height="705" aria-hidden="true"></canvas>
                   </div>
                 </div>
-                <div class="project-title"><h3>Portfolio LAV</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+                <div class="project-title"><h3>Portfolio LAV</h3><span class="sheet-hint" hidden>Ver ficha</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
               </a>
               <p>Un paseo entre grafitis de A Coruña. Lo que pintas con el aerosol al inicio aparece también en este cartel.</p>
               <ul class="project-tags" aria-label="Tecnologías"><li>JavaScript</li><li>Canvas</li><li>Web Audio</li></ul>
             </article>
             <article class="project project-spring" id="spring-boot">
-              <a class="project-link" href="https://leoastray.github.io/Guia-Animada-SpringBoot/guia/index.html">
+              <a class="project-link" href="https://leoastray.github.io/Guia-Animada-SpringBoot/guia/index.html" data-sheet="ficha-spring">
                 <div class="project-poster">
                   <div class="project-print"><img src="assets/projects/guia-spring.webp" width="1080" height="688" loading="lazy" alt="Selector interactivo de la guía de Spring Boot, con el modo Guía completa destacado"></div>
                 </div>
-                <div class="project-title"><h3>Spring Boot de cero a REST</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+                <div class="project-title"><h3>Spring Boot de cero a REST</h3><span class="sheet-hint" hidden>Ver ficha</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
               </a>
               <p>Guía interactiva en español para construir una API REST, con 38 pasos, ejercicios resueltos y ejemplos de pruebas.</p>
               <ul class="project-tags" aria-label="Tecnologías"><li>Spring Boot</li><li>Data JPA</li><li>MySQL</li></ul>
@@ -333,6 +334,126 @@
         <a class="sheet-code" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap">Ver código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
       </div>
     </div>
+  </dialog>
+
+  <dialog class="project-sheet" id="ficha-lav" aria-labelledby="lav-title">
+    <header class="district-header">
+      <h2 id="lav-title">Portfolio LAV</h2>
+      <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </header>
+    <div class="sheet-layout">
+      <div>
+        <div class="sheet-prints" aria-live="polite">
+          <img src="assets/projects/lav-wall.webp" width="1080" height="688" loading="lazy" alt="Portada con el grafiti LAV y los controles del aerosol">
+          <img src="assets/projects/lav-walk.webp" width="1080" height="688" loading="lazy" alt="Cartel de Nodo Norte sobre una pared de A Coruña" hidden>
+        </div>
+        <div class="district-select" role="group" aria-label="Capturas del proyecto">
+          <button type="button" aria-pressed="true">Mural</button>
+          <button type="button" aria-pressed="false">Recorrido</button>
+        </div>
+      </div>
+      <div class="sheet-story">
+        <p>Quería que visitar mi portfolio se pareciera a dar un paseo por A Coruña. El recorrido empieza en un muro que puedes pintar.</p>
+        <h3>Mi aportación</h3>
+        <p>Diseñé el recorrido y programé el aerosol con Canvas y Web Audio. En el móvil puedes activar «Pintar» para dibujar con el dedo.</p>
+        <h3>Del muro al cartel</h3>
+        <p>Copio los trazos del mural al cartel de LAV. Así, cuando llegas al segundo proyecto, reconoces tu propia firma.</p>
+        <div class="sheet-actions">
+          <a class="sheet-code" href="https://github.com/LeoAstray/Portfolio-LAV">Ver código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <a class="sheet-demo" href="#inicio">Pintar el mural <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-sheet" id="ficha-spring" aria-labelledby="spring-title">
+    <header class="district-header">
+      <h2 id="spring-title">Spring Boot</h2>
+      <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </header>
+    <div class="sheet-layout">
+      <div>
+        <div class="sheet-prints" aria-live="polite">
+          <img src="assets/projects/guia-spring.webp" width="1080" height="688" loading="lazy" alt="Selector de los cuatro modos de la guía">
+          <img src="assets/projects/spring-guide.webp" width="1080" height="688" loading="lazy" alt="Guía completa para crear la API de una biblioteca" hidden>
+          <img src="assets/projects/spring-ex.webp" width="1080" height="688" loading="lazy" alt="Ejercicios de práctica con enunciados y soluciones" hidden>
+        </div>
+        <div class="district-select" role="group" aria-label="Capturas del proyecto">
+          <button type="button" aria-pressed="true">Inicio</button>
+          <button type="button" aria-pressed="false">Guía</button>
+          <button type="button" aria-pressed="false">Ejercicios</button>
+        </div>
+      </div>
+      <div class="sheet-story">
+        <p>¿Cómo se pasa de una tabla de MySQL a una API REST? Esta guía en español sigue el ejemplo de una biblioteca en 38 pasos.</p>
+        <h3>Mi aportación</h3>
+        <p>Organicé el contenido en tarjetas interactivas, desde las entidades de Spring Data JPA hasta las pruebas de la API. Añadí ejercicios y soluciones paso a paso.</p>
+        <h3>Dos formas de repasar</h3>
+        <p>Enlacé cada tarjeta del resumen con su explicación completa. Puedes consultar el código y volver al detalle de ese paso sin buscarlo en el índice.</p>
+        <div class="sheet-actions">
+          <a class="sheet-code" href="https://github.com/LeoAstray/Guia-Animada-SpringBoot">Ver código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <a class="sheet-demo" href="https://leoastray.github.io/Guia-Animada-SpringBoot/guia/index.html">Probar guía <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-archive" id="galeria-proyectos" aria-labelledby="archive-title" data-view="grid">
+    <header class="district-header">
+      <h2 id="archive-title">Galería</h2>
+      <form method="dialog"><button class="district-close" aria-label="Cerrar galería" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </header>
+    <div class="archive-tools">
+      <div class="district-select" role="group" aria-label="Vista de proyectos">
+        <button data-layout="grid" aria-pressed="true">Mosaico</button>
+        <button data-layout="list" aria-pressed="false">Lista</button>
+      </div>
+      <a href="https://github.com/LeoAstray?tab=repositories">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+    </div>
+    <ol class="archive-works">
+      <li>
+        <a href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap" data-sheet="ficha-nodo-norte">
+          <img loading="lazy" src="assets/projects/nodo-norte.webp" alt="" width="1080" height="688">
+          <span class="work-caption"><strong>Nodo Norte</strong><small>Bootstrap / JavaScript</small></span>
+          <span class="work-open">Ver ficha</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/LeoAstray/Portfolio-LAV" data-sheet="ficha-lav">
+          <img loading="lazy" src="assets/projects/lav-wall.webp" alt="" width="1080" height="688">
+          <span class="work-caption"><strong>Portfolio LAV</strong><small>Canvas / Web Audio</small></span>
+          <span class="work-open">Ver ficha</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://leoastray.github.io/Guia-Animada-SpringBoot/guia/index.html" data-sheet="ficha-spring">
+          <img loading="lazy" src="assets/projects/guia-spring.webp" alt="" width="1080" height="688">
+          <span class="work-caption"><strong>Spring Boot</strong><small>Guía interactiva</small></span>
+          <span class="work-open">Ver ficha</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/LeoAstray/HPA-Herramienta_Personal_de_Administracion">
+          <span class="print-art art-hpa" aria-hidden="true">HPA</span>
+          <span class="work-caption"><strong>HPA</strong><small>Gestión personal · Documentación</small></span>
+          <span class="work-open">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/LeoAstray/EXAMEN_REST_LEO_ASTRAY_VILLANUEVA">
+          <span class="print-art art-film" aria-hidden="true">CINE</span>
+          <span class="work-caption"><strong>API de cine</strong><small>Java / REST</small></span>
+          <span class="work-open">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/LeoAstray/EXAMEN_DATAJPA_LEO_ASTRAY_VILLANUEVA">
+          <span class="print-art art-jpa" aria-hidden="true">JPA</span>
+          <span class="work-caption"><strong>Asignaturas</strong><small>Java / Data JPA</small></span>
+          <span class="work-open">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span>
+        </a>
+      </li>
+    </ol>
   </dialog>
 
   <dialog class="district-viewer" id="fotos-del-barrio" aria-labelledby="district-title">

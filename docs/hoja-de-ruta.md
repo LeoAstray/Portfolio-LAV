@@ -23,15 +23,14 @@ Repetir en [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](ht
 
 ## 2. En curso · Proyectos y perfil profesional
 
-Primera entrega para revisión en [español](https://leoastray.github.io/Portfolio-LAV/#proyectos) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html#projects). La ficha de Nodo Norte muestra la portada, el alta de socio y los errores de validación. El [repositorio](https://github.com/LeoAstray/Nodo-Norte-Bootstrap) permite consultar el código. No hay una demo pública confirmada.
+Disponibles en [español](https://leoastray.github.io/Portfolio-LAV/#proyectos) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html#projects) las fichas de Nodo Norte, Portfolio LAV y Spring Boot. «Ver todos» abre la galería de seis proyectos públicos en mosaico o lista. La ficha de Nodo Norte enlaza al código, la de LAV vuelve al mural y la de Spring Boot permite abrir la guía.
 
-Pendiente tras revisar la ficha
+Pendiente
 
-- Decidir si se aplica el mismo formato a los otros carteles.
 - Dar visibilidad al trabajo de automatización en Led-Atomant. El dato de cinco horas a treinta minutos diarios corresponde a la gestión de etiquetas y albaranes.
 - Seleccionar un proyecto de Java o automatización con código o demostración pública. Vincular las tecnologías que se mencionen a ejemplos concretos.
 
-Prueba de la ficha en móvil y escritorio. Abre el cartel, alterna las capturas y comprueba el enlace al código. Cierra con Escape y con la cruz en pruebas separadas. El foco debe volver a Nodo Norte sin cambiar de parada. Repite con movimiento reducido.
+Prueba en móvil y escritorio. Abre cada cartel, alterna las capturas con los botones y las flechas y comprueba los enlaces. Cierra con Escape y con la cruz en pruebas separadas. Desde «Ver todos», cambia a lista y abre una ficha. Al cerrarla debes volver al mismo proyecto de la lista. Al cerrar la galería se recupera el botón de acceso. Repite con movimiento reducido.
 
 ## 3. Siguientes mejoras propuestas
 

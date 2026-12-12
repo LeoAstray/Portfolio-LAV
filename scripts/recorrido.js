@@ -317,7 +317,7 @@ import { stopWallPainting } from './mural.js';
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!running || event.defaultPrevented ||
-        !link?.matches('.topbar nav a, .walk-nav a, .walk-start, .hero-copy .button-primary') ||
+        !link?.matches('.topbar nav a, .walk-nav a, .walk-start, .hero-copy .button-primary, .sheet-demo[href^="#"]') ||
         event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     navigateTo(link, event.detail === 0);
