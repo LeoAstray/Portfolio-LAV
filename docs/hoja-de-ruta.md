@@ -39,9 +39,12 @@ Primera entrega. La cabecera mantiene el selector a la derecha del CV, las accio
 
 Prueba en ambos idiomas a 320 × 568, 390 × 680 y 820 × 1180. Comprueba que se puede pintar, cambiar de tinta y limpiar, y que los botones no se superponen. Repite con teclado y movimiento reducido. Revisa el selector y ambas descargas de CV también en escritorio.
 
+Segunda entrega. El recorrido genera las paradas, el mapa, los fondos y el progreso a partir de los carteles. El visor muestra solo la foto elegida desde la primera apertura.
+
+Prueba de ampliación local. Añade un cuarto cartel temporal con una foto ya utilizada en otra parada. Recorre los cuatro con el teclado, abre la foto del último, comprueba su enlace y vuelve con las flechas del mapa. Verifica el enlace directo y activa y desactiva el movimiento reducido. La web publicada mantiene tres destacados.
+
 | Prioridad | Trabajo | Cómo comprobarlo |
 | --- | --- | --- |
-| Alta | Centralizar la configuración de paradas antes de añadir otro proyecto | Probar un cuarto cartel localmente y comprobar orden, foto, enlace y navegación inversa. |
 | Media | Reducir el peso inicial de las fotos | Comparar los bytes descargados en una visita sin caché y comprobar que el primer giro tiene fondo. Las cuatro fotos actuales suman unos 1,51 MB. |
 | Media | Preparar la vista previa al compartir el portfolio | Verificar título, descripción, URL e imagen de cada idioma. |
 | Media | Automatizar las pruebas de navegación y la comparación entre idiomas | Detectar anclas sin destino, CV intercambiados y diferencias entre la parada visible y la URL. |

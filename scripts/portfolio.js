@@ -2,7 +2,7 @@
 import './intro.js?v=3';
 import './revelado.js';
 import './cursor.js?v=2';
-import './recorrido.js?v=5';
+import './recorrido.js?v=6';
 import './ficha.js?v=3';
-import './galeria.js';
+import './galeria.js?v=2';
 import './idioma.js?v=2';

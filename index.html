@@ -11,12 +11,12 @@
   <link rel="icon" href="assets/brand/lav.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/portfolio.css?v=5">
-  <link rel="stylesheet" href="styles/recorrido.css?v=3">
+  <link rel="stylesheet" href="styles/recorrido.css?v=4">
   <link rel="stylesheet" href="styles/galeria.css?v=3">
   <link rel="stylesheet" href="styles/ficha.css?v=3">
   <link rel="stylesheet" href="styles/archivo.css">
   <link rel="stylesheet" href="styles/portada.css">
-  <script type="module" src="scripts/portfolio.js?v=8"></script>
+  <script type="module" src="scripts/portfolio.js?v=9"></script>
   <script>
     // Mantén el fondo del muro hasta que los módulos preparen la primera escena.
     if ('noModule' in HTMLScriptElement.prototype && !location.hash &&
@@ -68,12 +68,7 @@
     <!-- El recorrido agrupa la portada y los carteles. En pantallas bajas se leen en orden vertical. -->
     <div class="walk">
       <div class="walk-view">
-        <div class="street-scenes" hidden aria-hidden="true">
-          <div class="street-scene scene-facade"></div>
-          <div class="street-scene scene-falperra"></div>
-          <div class="street-scene scene-painted-shop"></div>
-          <div class="street-scene scene-columns"></div>
-        </div>
+        <div class="street-scenes" hidden aria-hidden="true"></div>
         <section class="hero wrap street-wall" aria-labelledby="nombre">
           <div class="wall-light" aria-hidden="true"></div>
           <div class="hero-inner">
@@ -83,7 +78,7 @@
               <p class="hero-text">Backend con Java, desarrollo web y automatización de procesos.</p>
               <div class="hero-actions">
                 <a class="button button-primary" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-                <button type="button" class="district-open" data-photo="0" aria-haspopup="dialog" hidden><span class="district-long">Explorar el barrio</span><span class="district-short">Ver fotos</span> <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+                <button type="button" class="district-open" data-photo="district-facade" aria-haspopup="dialog" hidden><span class="district-long">Explorar el barrio</span><span class="district-short">Ver fotos</span> <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
               </div>
             </div>
 
@@ -192,12 +187,12 @@
           <div class="section-head">
             <h2 id="titulo-proyectos" class="marked-heading">Proyectos<span class="heading-dot">.</span></h2>
             <div class="project-actions">
-              <button type="button" class="district-open" data-photo="1" aria-haspopup="dialog" hidden>Ver esta foto <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+              <button type="button" class="district-open" aria-haspopup="dialog" hidden>Ver esta foto <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
               <a class="text-link archive-open" href="https://github.com/LeoAstray?tab=repositories" data-sheet="galeria-proyectos"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg> Ver todos</a>
             </div>
           </div>
           <div class="project-grid">
-            <article class="project project-nodo">
+            <article class="project project-nodo" id="nodo-norte" data-stop="Nodo Norte" data-photo="district-falperra">
               <a class="project-link" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap" data-sheet="ficha-nodo-norte">
                 <div class="project-poster">
                   <div class="project-print"><img src="assets/projects/nodo-norte.webp" width="1080" height="688" loading="lazy" alt="Portada de Nodo Norte con su próximo evento y opciones de inscripción"></div>
@@ -207,7 +202,7 @@
               <p>Web de una comunidad tecnológica de A Coruña, con un calendario de eventos y formularios de inscripción.</p>
               <ul class="project-tags" aria-label="Tecnologías"><li>Bootstrap</li><li>JavaScript</li></ul>
             </article>
-            <article class="project project-lav" id="lav">
+            <article class="project project-lav" id="lav" data-stop="LAV" data-photo="district-painted-shop" data-side="center">
               <a class="project-link" href="https://github.com/LeoAstray/Portfolio-LAV" data-sheet="ficha-lav">
                 <div class="project-poster">
                   <div class="mural-preview">
@@ -220,7 +215,7 @@
               <p>Un paseo entre grafitis de A Coruña. Lo que pintas con el aerosol al inicio aparece también en este cartel.</p>
               <ul class="project-tags" aria-label="Tecnologías"><li>JavaScript</li><li>Canvas</li><li>Web Audio</li></ul>
             </article>
-            <article class="project project-spring" id="spring-boot">
+            <article class="project project-spring" id="spring-boot" data-stop="Spring Boot" data-photo="district-columns" data-side="right">
               <a class="project-link" href="https://leoastray.github.io/Guia-Animada-SpringBoot/guia/index.html" data-sheet="ficha-spring">
                 <div class="project-poster">
                   <div class="project-print"><img src="assets/projects/guia-spring.webp" width="1080" height="688" loading="lazy" alt="Selector interactivo de la guía de Spring Boot, con el modo Guía completa destacado"></div>
@@ -238,17 +233,10 @@
           <a class="walk-prev" data-label="Volver a" href="#inicio" aria-label="Volver al mural"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
           <div class="walk-map">
             <a href="#inicio">Mural</a>
-            <a href="#proyectos">Nodo Norte</a>
-            <a href="#lav">LAV</a>
-            <a href="#spring-boot">Spring Boot</a>
           </div>
-          <a class="walk-next" data-label="Ver" data-exit="Ir a la trayectoria" href="#spring-boot" aria-label="Ver Spring Boot"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a class="walk-next" data-label="Ver" data-exit="Ir a la trayectoria"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </nav>
       </div>
-      <!-- El recorrido mide estas tres paradas para encuadrar cada proyecto. -->
-      <div class="walk-stop" hidden></div>
-      <div class="walk-stop" hidden></div>
-      <div class="walk-stop" hidden></div>
     </div>
 
     <div class="trajectory" id="trayectoria">

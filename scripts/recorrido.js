@@ -9,11 +9,12 @@ import { stopWallPainting } from './mural.js';
   const projects = walk.querySelector('.projects');
   const projectPhoto = projects.querySelector('.district-open');
   const posters = [...projects.querySelectorAll('.project')];
-  const stops = [...walk.querySelectorAll('.walk-stop')];
+  if (!posters.length) return;
+  projectPhoto.dataset.photo = posters[0].dataset.photo;
   const nav = walk.querySelector('.walk-nav');
   const previous = nav.querySelector('.walk-prev');
   const next = nav.querySelector('.walk-next');
-  const map = [...nav.querySelectorAll('.walk-map a')];
+  const route = nav.querySelector('.walk-map');
   const header = document.querySelector('.topbar');
   const enabled = matchMedia('(min-height: 39rem) and (prefers-reduced-motion: no-preference)');
   if (!CSS.supports('height', '100svh') || !CSS.supports('overflow', 'clip') ||
@@ -22,8 +23,36 @@ import { stopWallPainting } from './mural.js';
   const clamp = t => Math.max(0, Math.min(t, 1));
   const ease = t => t * t * (3 - 2 * t);
   const between = (value, from, to) => ease(clamp((value - from) / (to - from)));
+  // La primera parada conserva el enlace de sección de cada idioma.
   const anchors = [projects, ...posters.slice(1)];
   const ids = anchors.map(anchor => anchor.id);
+  const photos = [wall.querySelector('.district-open'), ...posters].map(item =>
+    document.getElementById(item.dataset.photo)?.querySelector('img[data-src]'));
+  // Ante un cartel incompleto se conserva la lista estática y sus enlaces.
+  if (ids.some(id => !id) || new Set(ids).size !== ids.length || photos.some(img => !img)) return;
+
+  const scenes = photos.map(image => {
+    const scene = document.createElement('div');
+    scene.className = 'street-scene';
+    scene.dataset.photo = image.closest('figure').id;
+    scene.style.backgroundImage = `url("${image.dataset.src}")`;
+    streetScenes.append(scene);
+    return scene;
+  });
+  walk.style.setProperty('--count', posters.length);
+  const stops = posters.map((poster, i) => {
+    const link = document.createElement('a');
+    link.href = '#' + ids[i];
+    link.textContent = poster.dataset.stop || poster.querySelector('h3').textContent;
+    link.style.setProperty('--position', (i + 1) / posters.length * 100 + '%');
+    route.append(link);
+    const stop = document.createElement('div');
+    stop.className = 'walk-stop';
+    stop.style.setProperty('--index', i + 1);
+    walk.append(stop);
+    return stop;
+  });
+  const map = [...route.querySelectorAll('a')];
   let width, height, step, pin, top, activeStop, drag, frame;
   let lookX = 0, lookY = 0, targetX = 0, targetY = 0;
   let running = false;
@@ -43,7 +72,7 @@ import { stopWallPainting } from './mural.js';
     });
     const back = map[Math.max(0, index - 1)];
     const forward = map[index + 1];
-    projectPhoto.dataset.photo = Math.max(1, index);
+    projectPhoto.dataset.photo = posters[Math.max(0, index - 1)].dataset.photo;
     previous.href = back.hash;
     previous.setAttribute('aria-label', previous.dataset.label + ' ' + back.textContent);
     next.href = forward?.hash || '#' + sections[0].id;
@@ -56,25 +85,27 @@ import { stopWallPainting } from './mural.js';
     if (!running) return;
     // La distancia normalizada sincroniza cámara, carteles y navegación.
     const distance = (scrollY - top + pin) / step;
-    if (activeStop != null && (distance > 4.2 || distance < -1)) return;
+    if (activeStop != null && (distance > stops.length + 1.2 || distance < -1)) return;
     const approach = between(distance, 0, .9);
-    const turn = (between(distance, 1.04, 1.96) + between(distance, 2.04, 2.96)) / 2;
-    const crossing = approach + 2 * turn;
+    // Cada tramo mantiene la misma pausa al llegar, también en sentido inverso.
+    const segment = Math.max(1, Math.floor(distance));
+    const turn = between(distance - segment, .04, .96);
+    const crossing = Math.min(stops.length, approach + segment - 1 + turn);
     const reveal = between(distance, .25, .67);
-    const station = distance < .49 ? 0 : 1 + Math.round(turn * 2);
+    const station = distance < .49 ? 0 : Math.round(crossing);
     setStop(station);
 
     lookX += (targetX - lookX) * .12;
     lookY += (targetY - lookY) * .12;
     // Cada parada encuadra una foto local. Durante el giro se mezclan las dos contiguas.
-    streetScenes.style.setProperty('--falperra', between(crossing, .14, .92));
-    streetScenes.style.setProperty('--painted-shop', between(crossing, 1.12, 1.92));
-    streetScenes.style.setProperty('--columns', between(crossing, 2.12, 2.92));
+    for (let i = 1; i < scenes.length; i++) {
+      scenes[i].style.opacity = between(crossing, i === 1 ? .14 : i - .88, i - .08);
+    }
     streetScenes.style.setProperty('--pan-x', (Math.sin(crossing * Math.PI) * 4 + lookX * 1.5) + '%');
     streetScenes.style.setProperty('--pan-y', (lookY * 1.5) + '%');
     streetScenes.style.setProperty('--photo-scale', 1 + Math.abs(Math.sin(crossing * Math.PI)) * .08);
     streetScenes.style.setProperty('--shade', 1 - reveal);
-    if (turn > .02 || drag?.moved) nav.classList.add('has-turned');
+    if (crossing > 1.04 || drag?.moved) nav.classList.add('has-turned');
 
     wall.style.opacity = 1 - between(distance, .04, .48);
     wall.style.transform = approach
@@ -82,7 +113,7 @@ import { stopWallPainting } from './mural.js';
     wall.style.visibility = station ? 'hidden' : '';
     projects.style.opacity = nav.style.opacity = reveal;
     projects.style.visibility = nav.style.visibility = station ? '' : 'hidden';
-    nav.style.setProperty('--route', crossing / 3);
+    nav.style.setProperty('--route', crossing / stops.length);
 
     for (const [i, poster] of posters.entries()) {
       const offset = i + 1 - crossing;
@@ -90,7 +121,7 @@ import { stopWallPainting } from './mural.js';
       const visible = station && abs < .78;
       poster.style.visibility = visible ? 'visible' : 'hidden';
       if (!visible) continue;
-      const side = 1 - i;
+      const side = poster.dataset.side === 'center' ? 0 : poster.dataset.side === 'right' ? -1 : 1;
       const shift = width * offset * 1.08 + lookX * width * .017;
       const depth = width * abs * .85;
       const angle = side * (width > 768 ? 11 : 3) - 53 * offset + lookX * 2.4;
@@ -363,6 +394,7 @@ import { stopWallPainting } from './mural.js';
     frame = 0;
     drag = activeStop = null;
     walk.classList.remove('is-on');
+    projectPhoto.dataset.photo = posters[0].dataset.photo;
     for (const item of [wall, projects, nav, ...posters]) {
       item.inert = false;
       item.removeAttribute('style');

@@ -4,7 +4,7 @@
 }
 .walk.is-on::after {
   display: block;
-  height: calc(3 * var(--step));
+  height: calc(var(--count) * var(--step));
   content: "";
 }
 .is-on .walk-view {
@@ -20,14 +20,8 @@
   position: absolute;
   width: 1px;
   height: 1px;
-  top: calc(var(--step) - var(--pin));
+  top: calc(var(--index) * var(--step) - var(--pin));
   pointer-events: none;
-}
-.walk-stop:nth-last-child(2) {
-  top: calc(2 * var(--step) - var(--pin));
-}
-.walk-stop:last-child {
-  top: calc(3 * var(--step) - var(--pin));
 }
 .is-on .hero {
   width: 100%;
@@ -96,24 +90,17 @@
   transform: translate3d(var(--pan-x, 0), var(--pan-y, 0), 0) scale(var(--photo-scale, 1));
   filter: saturate(.62);
 }
-.scene-facade {
-  background-image: url("../assets/barrio/grafiti-fachada.jpg");
+.street-scene[data-photo="district-facade"] {
   background-position: 64% 57%;
 }
-.scene-falperra {
-  background-image: url("../assets/barrio/grafiti-falperra.jpg");
+.street-scene[data-photo="district-falperra"] {
   background-position: 63% 55%;
-  opacity: var(--falperra, 0);
 }
-.scene-painted-shop {
-  background-image: url("../assets/barrio/grafiti-local.jpg");
+.street-scene[data-photo="district-painted-shop"] {
   background-position: center 54%;
-  opacity: var(--painted-shop, 0);
 }
-.scene-columns {
-  background-image: url("../assets/barrio/grafiti-columnas.jpg");
+.street-scene[data-photo="district-columns"] {
   background-position: 57% 63%;
-  opacity: var(--columns, 0);
 }
 .street-scenes::before, .street-scenes::after {
   content: "";
@@ -174,7 +161,7 @@
   isolation: isolate;
   filter: drop-shadow(.5rem 1rem 1rem #09090987);
 }
-.is-on .project-spring {
+.is-on [data-side="right"] {
   --tilt: 2.5deg;
   left: auto;
   right: max(11%, (100% - 76rem) / 2);
@@ -342,7 +329,7 @@
     width: min(60vw, 64svh);
     left: 8%;
   }
-  .is-on .project-spring {
+  .is-on [data-side="right"] {
     left: auto;
     right: 8%;
   }
@@ -367,7 +354,7 @@
     margin-left: max(-42vw, -31.5svh);
     --tilt: -2deg;
   }
-  .is-on .project-spring {
+  .is-on [data-side="right"] {
     --tilt: 2deg;
   }
   .is-on .project p {
@@ -481,20 +468,17 @@
   width: 100%;
   height: 100%;
 }
-.is-on .project-lav {
+.is-on [data-side="center"] {
   left: 50%;
   translate: -50% 0;
   margin-left: 0;
   --tilt: -.8deg;
 }
 @media (min-width: 48.01rem) {
-  .walk-map a:nth-child(2), .walk-map a:nth-child(3) {
+  .walk-map a:not(:first-child, :last-child) {
     position: absolute;
-    left: 33.333%;
+    left: var(--position);
     transform: translateX(-50%);
-  }
-  .walk-map a:nth-child(3) {
-    left: 66.667%;
   }
 }
 @media (max-width: 23rem) {

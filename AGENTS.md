@@ -16,7 +16,8 @@
 
 - Sirve la raíz del proyecto por HTTP para comprobar los módulos y el audio. Si tienes Python, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`.
 - Los estilos compartidos están en `styles/`, los módulos en `scripts/` y las imágenes, fuentes, sonidos y CV en `assets/`.
-- Si cambias el orden o la cantidad de proyectos, actualiza las paradas, los enlaces del mapa y sus destinos en `scripts/recorrido.js`.
+- El orden de los artículos de `.project-grid` define las paradas. En ambos HTML, asigna a cada cartel un `id` único, un nombre corto en `data-stop` y el identificador de una figura del visor en `data-photo`. Para centrarlo o colocarlo a la derecha usa `data-side="center"` o `data-side="right"`. Por defecto queda a la izquierda.
+- La primera parada usa el ancla local de la sección de proyectos. Las demás usan el `id` del cartel. No dupliques las paradas en el mapa ni en los estilos. Al cambiar el recorrido, comprueba los enlaces directos, el orden, la foto, el avance, la vuelta y la salida hacia la experiencia.
 - Incluye en el visor solo las fotos que se usan como fondos de la portada o del recorrido. Identifica al autor y enlaza la fuente y la licencia en ambos idiomas.
 - Cuando un cambio afecte al recorrido, al mural o a la galería, verifica la interacción correspondiente con teclado, en una pantalla pequeña y con la preferencia de movimiento reducido.
 - GitHub Pages publica la raíz de la rama `main`.
