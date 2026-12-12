@@ -22,8 +22,8 @@ import { stopWallPainting } from './mural.js';
   const clamp = t => Math.max(0, Math.min(t, 1));
   const ease = t => t * t * (3 - 2 * t);
   const between = (value, from, to) => ease(clamp((value - from) / (to - from)));
-  const ids = ['proyectos', 'lav', 'spring-boot'];
   const anchors = [projects, ...posters.slice(1)];
+  const ids = anchors.map(anchor => anchor.id);
   let width, height, step, pin, top, activeStop, drag, frame;
   let lookX = 0, lookY = 0, targetX = 0, targetY = 0;
   let running = false;
@@ -46,7 +46,8 @@ import { stopWallPainting } from './mural.js';
     projectPhoto.dataset.photo = Math.max(1, index);
     previous.href = back.hash;
     previous.setAttribute('aria-label', previous.dataset.label + ' ' + back.textContent);
-    next.href = forward?.hash || '#trayectoria';
+    next.href = forward?.hash || '#' + sections[0].id;
+    next.classList.toggle('walk-exit', !forward);
     next.setAttribute('aria-label', forward ? next.dataset.label + ' ' + forward.textContent : next.dataset.exit);
   }
 
@@ -127,7 +128,7 @@ import { stopWallPainting } from './mural.js';
   }
 
   // Una ráfaga de rueda o de trackpad solo puede iniciar un desplazamiento.
-  const sections = ['#trayectoria', '#formacion', '#contacto'].map(id => document.querySelector(id));
+  const sections = [...document.querySelectorAll('.trajectory, .education, .contact')];
   let travel, lastWheel = -Infinity, touch;
   function destinations() {
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -280,7 +281,7 @@ import { stopWallPainting } from './mural.js';
     if (focusStop >= 0 && !posters[focusStop].inert) focusProject();
 
     if (!running || event.defaultPrevented ||
-        !link?.matches('.topbar nav a, .walk-nav a, .walk-start, .hero-copy a[href="#proyectos"]') ||
+        !link?.matches('.topbar nav a, .walk-nav a, .walk-start, .hero-copy .button-primary') ||
         event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;

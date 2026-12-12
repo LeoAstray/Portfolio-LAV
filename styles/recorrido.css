@@ -269,7 +269,7 @@
 .walk-prev .icon {
   transform: rotate(180deg);
 }
-.walk-next[href="#trayectoria"] .icon {
+.walk-next.walk-exit .icon {
   transform: rotate(90deg);
 }
 :is(.walk-prev, .walk-next):hover {

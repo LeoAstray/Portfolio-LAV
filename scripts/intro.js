@@ -60,7 +60,7 @@ function endIntro(transition = true) {
   const previous = mural.getBoundingClientRect();
   const introFocus = document.activeElement;
   let focusTarget = returnFocus;
-  if (!focusTarget && introFocus === skip) focusTarget = document.querySelector('#nombre');
+  if (!focusTarget && introFocus === skip) focusTarget = document.querySelector('.hero h1');
   if (!focusTarget && intro.contains(introFocus)) focusTarget = soundButtons[0];
 
   paintedLetters.removeAttribute('mask');
