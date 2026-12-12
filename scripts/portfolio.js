@@ -4,3 +4,4 @@ import './revelado.js';
 import './cursor.js';
 import './recorrido.js';
 import './galeria.js';
+import './idioma.js';
