@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leo Astray Villanueva’s portfolio. Junior full-stack developer working on web applications, Java backends and automation.">
+  <meta name="theme-color" content="#181716">
+  <title>Leo Astray Villanueva · Portfolio</title>
+  <link rel="alternate" hreflang="es" href="./">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" href="assets/brand/lav.svg?v=3" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/portfolio.css">
+  <link rel="stylesheet" href="styles/recorrido.css">
+  <link rel="stylesheet" href="styles/galeria.css">
+  <script type="module" src="scripts/portfolio.js"></script>
+</head>
+<body id="inicio">
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+    <symbol id="nav-signature" viewBox="0 0 200 26" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C30 1 57 3 98 3 S176 1 198 9 C170 5 142 12 111 13 S71 18 63 22 Q108 16 136 24"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M14 4 8 9H4v6h4l6 5Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner wrap">
+      <a class="wordmark" href="#inicio" aria-label="LAV, home"><img src="assets/brand/lav-tag.svg" width="531" height="340" alt=""></a>
+      <nav aria-label="Main navigation">
+        <a href="#proyectos">Projects<svg class="nav-signature" aria-hidden="true" focusable="false"><use href="#nav-signature"/></svg></a>
+        <a href="#trayectoria">Experience<svg class="nav-signature" aria-hidden="true" focusable="false"><use href="#nav-signature"/></svg></a>
+        <a href="#contacto">Contact<svg class="nav-signature" aria-hidden="true" focusable="false"><use href="#nav-signature"/></svg></a>
+      </nav>
+      <div class="header-actions">
+        <a class="cv-link" href="assets/CV_Leo_Astray_Villanueva.png" download>Download CV (ES) <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        <a class="language-link" href="./" lang="es" hreflang="es" aria-label="Español">ES</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- El recorrido agrupa la portada y los carteles. En pantallas bajas se leen en orden vertical. -->
+    <div class="walk">
+      <div class="walk-view">
+        <div class="street-scenes" hidden aria-hidden="true">
+          <div class="street-scene scene-facade"></div>
+          <div class="street-scene scene-falperra"></div>
+          <div class="street-scene scene-painted-shop"></div>
+          <div class="street-scene scene-columns"></div>
+        </div>
+        <section class="hero wrap street-wall" aria-labelledby="nombre">
+          <div class="wall-light" aria-hidden="true"></div>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <h1 id="nombre"><span>Leo Astray</span><span>Villanueva<span class="name-dot" aria-hidden="true">.</span></span></h1>
+              <p class="hero-role">Junior full-stack developer</p>
+              <p class="hero-text">Java backend development, web applications and process automation.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#proyectos">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+                <button type="button" class="district-open" data-photo="0" aria-haspopup="dialog" hidden>Explore the neighbourhood <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+              </div>
+            </div>
+
+            <div class="mural-position">
+              <div class="mural" id="mural">
+                <svg class="mural-art" id="mural-source" viewBox="0 0 640 470" role="img" aria-labelledby="mural-title">
+                  <title id="mural-title">A graffiti artist paints the rounded letters LAV in black and white on a wall</title>
+                  <defs>
+                    <path id="letter-l" d="M91 130C109 112 139 112 154 126C168 138 164 160 157 183L139 248C137 255 142 259 150 256C170 249 182 239 199 237C219 235 232 249 232 269C231 290 211 303 191 310L121 337C97 346 77 342 67 326C56 311 60 290 67 267L94 173C80 179 68 174 67 159C65 148 77 139 91 130Z"/>
+                    <path id="letter-a" fill-rule="evenodd" d="M189 274C208 221 221 164 246 128C263 103 285 92 309 95C334 98 344 121 351 151L371 237C377 262 366 278 346 283C322 289 306 278 304 256L301 242L266 252L257 280C250 305 230 316 209 310C190 305 182 294 189 274ZM275 208C282 209 293 205 298 202C297 190 293 176 289 168C284 173 277 196 275 208Z"/>
+                    <path id="letter-v" d="M339 135C330 112 341 94 360 88C380 80 399 88 406 109L424 177C428 170 449 113 461 87C472 62 489 48 510 53C532 58 542 79 531 101C516 131 502 165 487 198L468 237C458 258 435 272 413 266C393 264 382 253 374 230Z"/>
+                    <g id="lav-letters"><use href="#letter-l"/><use href="#letter-a"/><use href="#letter-v"/></g>
+                    <radialGradient id="mist-color"><stop stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                    <mask id="paint-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="470">
+                      <rect width="640" height="470" fill="#000"/>
+                      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="paint-trace" stroke-width="116" d="M118 140C125 170 112 218 101 254S98 313 125 308L203 272"/>
+                        <path class="paint-trace" stroke-width="120" d="M222 280C244 224 254 137 289 127C316 119 325 159 330 195L343 255"/>
+                        <path class="paint-trace" stroke-width="124" d="M369 113C394 144 391 212 421 237C447 239 472 141 502 80"/>
+                      </g>
+                    </mask>
+                  </defs>
+
+                  <g class="wall-marks" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M37 193q93-67 200-119m-49 29 49-29-33 42M476 292l63-13 25-16m-24-2 24 2-14 16" stroke="#bdbdbd" opacity=".46" stroke-width="3"/>
+                    <path d="M181 381Q288 329 417 300q-18 16-63 25m-126 43q22-11 60-20m56-19 11-2" stroke="#ebebeb" stroke-width="5"/>
+                    <path d="M531 139q32-6 57-29m-4 18 7-21-26 5M41 185l17-7m-13-2 13 2-8 9" stroke="#a0a0a0" stroke-width="3"/>
+                  </g>
+                  <g class="tag-finish" fill="#cfcfcf">
+                    <circle cx="47" cy="238" r="5"/><circle cx="57" cy="217" r="2.2"/><circle cx="32" cy="248" r="1.7"/>
+                    <circle cx="527" cy="170" r="4.5"/><circle cx="553" cy="168" r="2.4"/><circle cx="537" cy="195" r="2"/>
+                    <circle cx="199" cy="104" r="4"/><circle cx="208" cy="91" r="1.8"/>
+                  </g>
+                  <g class="painted-letters">
+                    <use href="#lav-letters" transform="translate(9 11)" fill="#111" stroke="#a8a8a8" stroke-width="19" stroke-linejoin="round" opacity=".78"/>
+                    <use href="#lav-letters" transform="translate(8 10)" fill="#111" stroke="#111" stroke-width="16" stroke-linejoin="round"/>
+                    <use href="#lav-letters" fill="#ececea" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="round"/>
+                  </g>
+                  <g class="tag-finish" fill="#ededed">
+                    <path d="M91 339q10-2 9 3l-3 24q-2 9-5 0Zm129-27q8-2 8 2l-3 16q-2 6-4 0Zm229-40q7-5 8 0l-3 14q-3 7-5 0Z"/>
+                    <circle cx="139" cy="353" r="2.4"/><circle cx="37" cy="309" r="3.5"/><circle cx="49" cy="300" r="1.6"/><circle cx="473" cy="276" r="3"/>
+                  </g>
+
+                  <ellipse class="painter-shadow" cx="0" cy="5" rx="56" ry="8" fill="#090909" opacity=".66"/>
+                  <g class="painter" transform="translate(518 407)">
+                    <g fill="#d8d8d4" stroke="#151515" stroke-width="2.8" stroke-linejoin="round">
+                      <path d="M-19-78 24-80 30-59 31-37 39-12 50-7 55-1 55 5 24 4 14-17 8-40 4-50-3-28-15-6-16 4-49 5-53 1-48-5-34-9-23-33-23-54Z"/>
+                      <path d="M-9-132Q-7-123-22-121L-28-110-29-85-26-72Q-7-65 27-74L24-93 30-78 23-61 25-55 33-56 39-77 33-104 23-119 15-126 14-135 22-143 22-153 16-165 6-171-8-170-20-161-24-152-24-145-16-143-15-135Z"/>
+                    </g>
+                    <path d="M-19-148q12-23 28-14 9 7 7 21l-8 8-15-5-3-7Zm1 15 9 6q14 6 20-4l-2 13-11 2Zm24 15 14 1 10 18-10-7-3 32-13 1 4-24-8-6Zm-27 26 10 13 10 4-19-1Zm2 28 6 24-12 24 5-21Zm33-4 8 22 3 24-7-9-7-21Zm-62 66 23-4 5 6-27 2Zm72 0 14-3 10 5Z" fill="#252525"/>
+                    <path d="m-11-163 8-2 7 3m17 37 5 6m-43 50 8 2m-23 55 6-11m50 6 3 9" fill="none" stroke="#a2a2a2" stroke-width="2" stroke-linecap="round"/>
+                    <g class="painting-arm" fill="none" stroke-linecap="round">
+                      <path stroke="#151515" stroke-width="17" d="M-18-112-39-114-57-137"/>
+                      <path stroke="#d8d8d4" stroke-width="11" d="M-18-112-39-114-57-137"/>
+                      <g class="spray-can" transform="translate(-59 -140) rotate(-23)">
+                        <path d="M-7-10q0-2 2-2h8q3 0 3 2v20q0 2-2 2h-9q-2 0-2-2Zm3-3v-4h6v4" fill="#e1e1dc" stroke="#151515" stroke-width="2.5"/>
+                        <path d="M-6-5H5m-11 11H5" stroke="#505050" stroke-width="1.6"/>
+                        <path d="M5 0q5-4 7 0l-3 7-5 1" fill="#aaa" stroke="#151515" stroke-width="2"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g class="paint-mist" opacity="0" pointer-events="none">
+                    <ellipse rx="34" ry="22" fill="url(#mist-color)"/>
+                    <path d="m-14-5 5-2m17 14 7 2m-9-14 6-8m-21 24-2 6" fill="none" stroke="#f4f4f4" stroke-linecap="round" stroke-width="2"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="paint-surface" id="wall-paint-surface" role="group" tabindex="0" aria-label="Paintable wall" aria-describedby="wall-paint-help" hidden>
+                <canvas width="960" height="705" aria-hidden="true"></canvas>
+                <span class="paint-marker" aria-hidden="true"></span>
+              </div>
+              <div class="paint-tools" hidden>
+                <p class="paint-hint" data-idle="Press and hold to paint" data-touch="Tap Paint to draw with your finger" data-drag="Touch and hold, then drag">Press and hold to paint</p>
+                <div class="paint-actions">
+                  <button class="paint-mode" type="button" aria-pressed="false" aria-controls="wall-paint-surface">Paint</button>
+                  <div class="paint-inks" role="group" aria-label="Ink">
+                    <button class="paint-ink" data-ink="chalk" type="button" aria-pressed="true"><span aria-hidden="true"></span> Chalk</button>
+                    <button class="paint-ink" data-ink="carbon" type="button" aria-pressed="false"><span aria-hidden="true"></span> Charcoal</button>
+                  </div>
+                  <button class="paint-clear" type="button" aria-controls="wall-paint-surface">Clear</button>
+                </div>
+                <p class="visually-hidden" id="wall-paint-help">Use the arrow keys to move the spray can and hold Space to paint.</p>
+                <p class="visually-hidden" id="wall-paint-status" data-cleared="Paint cleared." role="status"></p>
+              </div>
+            </div>
+
+            <div class="hero-bottom">
+              <ul class="hero-social" aria-label="Social links and email">
+                <li><a href="https://www.linkedin.com/in/l-a-villanueva/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+                <li><a href="https://github.com/LeoAstray">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+                <li><a href="mailto:l.a.villanueva.tech@gmail.com">Email <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+              </ul>
+              <a class="walk-start" href="#proyectos" hidden><svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg> Walk the neighbourhood</a>
+              <div class="hero-controls">
+                <button class="sound-toggle" type="button" aria-pressed="false" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#speaker"/><path class="sound-waves" d="M17 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/><path class="sound-mute" d="m17 10 5 5m0-5-5 5"/></svg>
+                  Sound
+                </button>
+                <button class="replay" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#replay"/></svg> Replay mural</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section projects wrap" id="proyectos" aria-labelledby="titulo-proyectos">
+          <div class="section-head">
+            <h2 id="titulo-proyectos" class="marked-heading">Projects<span class="heading-dot">.</span></h2>
+            <div class="project-actions">
+              <button type="button" class="district-open" data-photo="1" aria-haspopup="dialog" hidden>View this photo <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+              <a class="text-link" href="https://github.com/LeoAstray?tab=repositories">More on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+          <div class="project-grid">
+            <article class="project project-nodo">
+              <a class="project-link" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap">
+                <div class="project-poster">
+                  <div class="project-print"><img src="assets/projects/nodo-norte.webp" width="1080" height="688" loading="lazy" alt="Nodo Norte homepage showing its next event and how to register"></div>
+                </div>
+                <div class="project-title"><h3>Nodo Norte</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+              </a>
+              <p>A website for a tech community in A Coruña, with an events calendar and registration forms.</p>
+              <ul class="project-tags" aria-label="Technologies"><li>Bootstrap</li><li>JavaScript</li></ul>
+            </article>
+            <article class="project project-lav" id="lav">
+              <a class="project-link" href="https://github.com/LeoAstray/Portfolio-LAV">
+                <div class="project-poster">
+                  <div class="mural-preview">
+                    <svg viewBox="0 0 640 470" role="img" aria-label="LAV graffiti with the marks you painted on the wall"><use href="#mural-source"/></svg>
+                    <canvas width="960" height="705" aria-hidden="true"></canvas>
+                  </div>
+                </div>
+                <div class="project-title"><h3>Portfolio LAV</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+              </a>
+              <p>A walk through the graffiti of A Coruña. Anything you spray on the opening wall also appears on this poster.</p>
+              <ul class="project-tags" aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li>Web Audio</li></ul>
+            </article>
+            <article class="project project-spring" id="spring-boot">
+              <a class="project-link" href="https://leoastray.github.io/Guia-Animada-SpringBoot/guia/index.html">
+                <div class="project-poster">
+                  <div class="project-print"><img src="assets/projects/guia-spring.webp" width="1080" height="688" loading="lazy" alt="Interactive Spring Boot guide with the full guide option highlighted"></div>
+                </div>
+                <div class="project-title"><h3>Spring Boot from scratch to REST</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+              </a>
+              <p>A Spanish-language guide to building a REST API in 38 steps, with worked exercises and examples of how to test the API.</p>
+              <ul class="project-tags" aria-label="Technologies"><li>Spring Boot</li><li>Data JPA</li><li>MySQL</li></ul>
+            </article>
+          </div>
+        </section>
+
+        <nav class="walk-nav" aria-label="Neighbourhood walk" hidden>
+          <span class="walk-hint" aria-hidden="true"><svg class="icon"><use href="#arrow-right"/></svg> Drag to turn <svg class="icon"><use href="#arrow-right"/></svg></span>
+          <a class="walk-prev" data-label="Back to" href="#inicio" aria-label="Back to the mural"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <div class="walk-map">
+            <a href="#inicio">Mural</a>
+            <a href="#proyectos">Nodo Norte</a>
+            <a href="#lav">LAV</a>
+            <a href="#spring-boot">Spring Boot</a>
+          </div>
+          <a class="walk-next" data-label="View" data-exit="Go to experience" href="#spring-boot" aria-label="View Spring Boot"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </nav>
+      </div>
+      <!-- El recorrido mide estas tres paradas para encuadrar cada proyecto. -->
+      <div class="walk-stop" hidden></div>
+      <div class="walk-stop" hidden></div>
+      <div class="walk-stop" hidden></div>
+    </div>
+
+    <div class="trajectory" id="trayectoria">
+      <section class="section story wrap" aria-labelledby="titulo-experiencia">
+        <div class="story-title">
+          <h2 id="titulo-experiencia">Experience<span class="heading-dot">.</span></h2>
+          <p>E-commerce, technical support and automation.</p>
+        </div>
+        <ol class="record-list">
+          <li>
+            <span class="record-date">Oct 2025 – Sep 2026</span>
+            <h3>Sales Manager / IT Technician</h3>
+            <p class="record-place">Led-Atomant</p>
+            <p>I maintained the PrestaShop store and automated shipping labels and delivery notes through an API, cutting a five-hour daily task to thirty minutes. I also supported around twenty computers and printers and analysed sales and pricing across marketplaces.</p>
+          </li>
+          <li>
+            <span class="record-date">Apr 2025 – Oct 2025</span>
+            <h3>Catalogue Manager / IT Technician</h3>
+            <p class="record-place">Led-Atomant</p>
+            <p>I managed over 300 products across Amazon, PrestaShop, Miravia and Temu. I prepared bulk uploads, resolved catalogue issues and improved product listings.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="section story education wrap" id="formacion" aria-labelledby="titulo-formacion">
+      <div class="story-title">
+        <h2 id="titulo-formacion">Education<span class="heading-dot">.</span></h2>
+      </div>
+      <ol class="record-list">
+        <li>
+          <span class="record-date">2025 – Jun 2027 (expected)</span>
+          <h3>Higher Vocational Diploma in Web Application Development</h3>
+          <p class="record-place">Davante Medac (year 1) · CPR Liceo La Paz (year 2)</p>
+        </li>
+        <li>
+          <span class="record-date">2025 – present</span>
+          <h3>Master’s Programme in Artificial Intelligence and Big Data</h3>
+          <p class="record-place">Master.D</p>
+        </li>
+        <li>
+          <span class="record-date">2023 – 2025</span>
+          <h3>Vocational Diploma in Computer Systems and Networks</h3>
+          <p class="record-place">CPR Liceo La Paz</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="contact" id="contacto">
+    <div class="contact-inner wrap">
+      <div class="contact-main">
+        <div>
+          <h2>Get in touch</h2>
+          <a class="contact-email" href="mailto:l.a.villanueva.tech@gmail.com">l.a.villanueva.tech@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+        <img class="portrait" src="assets/profile/leo.jpg" width="280" height="280" loading="lazy" alt="Leo Astray Villanueva">
+      </div>
+      <div class="contact-bottom">
+        <span>Leo Astray Villanueva</span>
+        <ul aria-label="Contact links">
+          <li><a href="https://www.linkedin.com/in/l-a-villanueva/">LinkedIn</a></li>
+          <li><a href="https://github.com/LeoAstray">GitHub</a></li>
+          <li><a href="assets/CV_Leo_Astray_Villanueva.png" download>Download CV (ES)</a></li>
+        </ul>
+        <a href="#inicio" class="back-top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+      </div>
+      <noscript><small>Background photograph by <a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Image resized and cropped.</small></noscript>
+    </div>
+  </footer>
+
+  <dialog class="district-viewer" id="fotos-del-barrio" aria-labelledby="district-title">
+    <div class="district-header">
+      <h2 id="district-title">A Coruña in photographs</h2>
+      <form method="dialog"><button class="district-close" aria-label="Close photos" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </div>
+    <div class="district-select" role="group" aria-label="Neighbourhood photos">
+      <button type="button" aria-pressed="true" aria-controls="district-facade">Façade</button>
+      <button type="button" aria-pressed="false" aria-controls="district-falperra">A Falperra</button>
+      <button type="button" aria-pressed="false" aria-controls="district-painted-shop">Painted shopfront</button>
+      <button type="button" aria-pressed="false" aria-controls="district-columns">Columns</button>
+      <button type="button" aria-pressed="false" aria-controls="district-viaduct">Cuatro Caminos</button>
+    </div>
+    <figure id="district-facade" class="district-photo">
+      <img data-src="assets/barrio/grafiti-fachada.jpg" width="1600" height="1063" alt="A graffiti-covered façade beside a narrow pavement">
+      <figcaption><span>Painted façade, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
+    </figure>
+    <figure id="district-falperra" class="district-photo" hidden>
+      <img data-src="assets/barrio/grafiti-falperra.jpg" width="1600" height="1200" alt="A court wall in A Falperra covered in tags and graffiti lettering">
+      <figcaption><span>Wall in A Falperra</span><small><a href="https://commons.wikimedia.org/wiki/File:Graffiti_Falperra.003_-_A_Coru%C3%B1a.jpg">Fernando Losada Rodríguez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+    </figure>
+    <figure id="district-painted-shop" class="district-photo" hidden>
+      <img data-src="assets/barrio/grafiti-local.jpg" width="1600" height="1063" alt="Street-level shopfront with painted lettering and a cat drawn on the door">
+      <figcaption><span>Graffiti-covered shopfront, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_64_(9792483203).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
+    </figure>
+    <figure id="district-columns" class="district-photo" hidden>
+      <img data-src="assets/barrio/grafiti-columnas.jpg" width="1600" height="1063" alt="Rows of concrete columns and walls covered in graffiti">
+      <figcaption><span>Graffiti beneath the promenade, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_30_(9792125023).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
+    </figure>
+    <figure id="district-viaduct" class="district-photo" hidden>
+      <img data-src="assets/barrio/grafiti-viaducto.jpg" width="1600" height="1200" alt="Mural of three neighbours beneath the Cuatro Caminos viaduct">
+      <figcaption><span>Cuatro Caminos viaduct</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_Graffiti_09.JPG">Zarateman</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></figcaption>
+    </figure>
+    <p class="district-note">Photos have been resized. The street scenes use cropped and colour-adjusted versions.</p>
+    <p class="visually-hidden district-status" role="status"></p>
+  </dialog>
+
+  <!-- La intro recibe temporalmente el SVG del mural de la portada. -->
+  <div class="intro street-wall" id="intro" hidden>
+    <div class="intro-stage" id="intro-stage" aria-hidden="true"></div>
+    <div class="intro-controls">
+      <button class="sound-toggle" type="button" aria-pressed="false" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#speaker"/><path class="sound-waves" d="M17 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/><path class="sound-mute" d="m17 10 5 5m0-5-5 5"/></svg>
+        Sound
+      </button>
+      <button class="intro-skip" type="button">Skip animation <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+    </div>
+  </div>
+  <span class="sound-status" id="sound-status" data-error="Sound could not be enabled. Please try again." role="status"></span>
+  <div class="street-pointer" aria-hidden="true">
+    <svg viewBox="0 0 40 48" focusable="false">
+      <defs>
+        <radialGradient id="nav-mist-core"><stop stop-color="#ff986f" stop-opacity=".85"/><stop offset="1" stop-color="#ff986f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="cursor-nav-mist" fill="#ffb28e">
+        <ellipse cx="-3" cy="8" rx="14" ry="7" fill="url(#nav-mist-core)"/>
+        <circle cx="7" cy="8" r="1.25"/><circle cx="4" cy="7" r=".7"/><circle cx="2" cy="10" r="1.1"/>
+        <circle cx="-1" cy="5" r=".8"/><circle cx="-3" cy="12" r="1"/><circle cx="-5" cy="8" r=".7"/>
+        <circle cx="-7" cy="3" r=".63"/><circle cx="-8" cy="13" r=".6"/><circle cx="-11" cy="8" r=".9"/>
+        <circle cx="-13" cy="4" r=".55"/><circle cx="-15" cy="12" r=".45"/><circle cx="-18" cy="7" r=".5"/>
+      </g>
+      <g class="cursor-dust" fill="currentColor">
+        <circle cx="7" cy="8" r="1.5"/><circle cx="3" cy="5" r=".95"/><circle cx="2" cy="11" r="1.15"/><circle cx="-2" cy="7" r=".7"/>
+      </g>
+      <g class="cursor-can" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path class="cursor-cap" d="M12 9V5h8v8m-11-4h3" fill="none" stroke-width="2"/>
+        <path d="M11 18c0-3 3-5 5-6h5c3 1 5 3 5 6v20c0 2-1 3-3 3h-9c-2 0-3-1-3-3z" fill="currentColor" stroke-width="1.6"/>
+        <path d="M14 20h9m-9 14h9m-6-10-2 4h3l-1 4 5-6h-3l1-2" fill="none" stroke="#000" stroke-width="1.25"/>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

@@ -6,6 +6,8 @@
   <meta name="description" content="Portfolio de Leo Astray Villanueva, desarrollador full-stack junior. Proyectos de desarrollo web, backend con Java y automatización.">
   <meta name="theme-color" content="#181716">
   <title>Leo Astray Villanueva · Portfolio</title>
+  <link rel="alternate" hreflang="es" href="./">
+  <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="assets/brand/lav.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/portfolio.css">
@@ -34,7 +36,10 @@
         <a href="#trayectoria">Trayectoria<svg class="nav-signature" aria-hidden="true" focusable="false"><use href="#nav-signature"/></svg></a>
         <a href="#contacto">Contacto<svg class="nav-signature" aria-hidden="true" focusable="false"><use href="#nav-signature"/></svg></a>
       </nav>
-      <a class="cv-link" href="assets/CV_Leo_Astray_Villanueva.png" download>Descargar CV <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      <div class="header-actions">
+        <a class="cv-link" href="assets/CV_Leo_Astray_Villanueva.png" download>Descargar CV <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        <a class="language-link" href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
     </div>
   </header>
 
@@ -130,7 +135,7 @@
                 <span class="paint-marker" aria-hidden="true"></span>
               </div>
               <div class="paint-tools" hidden>
-                <p class="paint-hint">Mantén pulsado para pintar</p>
+                <p class="paint-hint" data-idle="Mantén pulsado para pintar" data-touch="Activa Pintar para usar el dedo" data-drag="Mantén pulsado y arrastra">Mantén pulsado para pintar</p>
                 <div class="paint-actions">
                   <button class="paint-mode" type="button" aria-pressed="false" aria-controls="wall-paint-surface">Pintar</button>
                   <div class="paint-inks" role="group" aria-label="Tinta">
@@ -140,7 +145,7 @@
                   <button class="paint-clear" type="button" aria-controls="wall-paint-surface">Limpiar</button>
                 </div>
                 <p class="visually-hidden" id="wall-paint-help">Con el teclado, mueve el aerosol con las flechas y mantén pulsado Espacio para pintar.</p>
-                <p class="visually-hidden" id="wall-paint-status" role="status"></p>
+                <p class="visually-hidden" id="wall-paint-status" data-cleared="Trazos borrados." role="status"></p>
               </div>
             </div>
 
@@ -209,14 +214,14 @@
 
         <nav class="walk-nav" aria-label="Recorrido por el barrio" hidden>
           <span class="walk-hint" aria-hidden="true"><svg class="icon"><use href="#arrow-right"/></svg> Arrastra para girar <svg class="icon"><use href="#arrow-right"/></svg></span>
-          <a class="walk-prev" href="#inicio" aria-label="Volver al mural"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a class="walk-prev" data-label="Volver a" href="#inicio" aria-label="Volver al mural"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
           <div class="walk-map">
             <a href="#inicio">Mural</a>
             <a href="#proyectos">Nodo Norte</a>
             <a href="#lav">LAV</a>
             <a href="#spring-boot">Spring Boot</a>
           </div>
-          <a class="walk-next" href="#spring-boot" aria-label="Ver Spring Boot"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a class="walk-next" data-label="Ver" data-exit="Ir a la trayectoria" href="#spring-boot" aria-label="Ver Spring Boot"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </nav>
       </div>
       <!-- El recorrido mide estas tres paradas para encuadrar cada proyecto. -->
@@ -341,7 +346,7 @@
       <button class="intro-skip" type="button">Saltar animación <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
     </div>
   </div>
-  <span class="sound-status" id="sound-status" role="status"></span>
+  <span class="sound-status" id="sound-status" data-error="No se pudo activar el sonido. Puedes volver a intentarlo." role="status"></span>
   <div class="street-pointer" aria-hidden="true">
     <svg viewBox="0 0 40 48" focusable="false">
       <defs>

@@ -45,9 +45,9 @@ import { stopWallPainting } from './mural.js';
     const forward = map[index + 1];
     projectPhoto.dataset.photo = Math.max(1, index);
     previous.href = back.hash;
-    previous.setAttribute('aria-label', 'Volver a ' + back.textContent);
+    previous.setAttribute('aria-label', previous.dataset.label + ' ' + back.textContent);
     next.href = forward?.hash || '#trayectoria';
-    next.setAttribute('aria-label', forward ? 'Ver ' + forward.textContent : 'Ir a la trayectoria');
+    next.setAttribute('aria-label', forward ? next.dataset.label + ' ' + forward.textContent : next.dataset.exit);
   }
 
   function draw() {

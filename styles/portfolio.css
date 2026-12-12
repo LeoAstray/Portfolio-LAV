@@ -152,7 +152,7 @@ ul, ol {
   display: grid;
   place-items: center;
   justify-self: start;
-  width: clamp(5rem, 9.5vw, 7rem);
+  width: clamp(4.5rem, 8.5vw, 6.25rem);
   min-height: 2.75rem;
 }
 .wordmark img {
@@ -227,6 +227,22 @@ ul, ol {
   transform: scaleX(1);
   transform-origin: left;
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: .75rem;
+}
+.language-link {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-size: .82rem;
+  color: var(--paint-orange);
+}
+.language-link:hover { text-decoration: underline; }
 .cv-link {
   display: inline-flex;
   min-height: 2.75rem;

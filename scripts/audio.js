@@ -118,7 +118,7 @@ async function toggleSound() {
     if (request !== soundRequest) return;
     soundEnabled = false;
     reflectSound();
-    soundStatus.textContent = 'No se pudo activar el sonido. Puedes volver a intentarlo.';
+    soundStatus.textContent = soundStatus.dataset.error;
   }
 }
 

@@ -165,8 +165,8 @@ function setupWallPainting(startSpray, stopSpray) {
     surface.classList.toggle('touch-paint', touchPaint);
     mode.setAttribute('aria-pressed', String(touchPaint));
     hint.textContent = coarsePointer.matches
-      ? (touchPaint ? 'Mantén pulsado y arrastra' : 'Activa Pintar para usar el dedo')
-      : 'Mantén pulsado para pintar';
+      ? (touchPaint ? hint.dataset.drag : hint.dataset.touch)
+      : hint.dataset.idle;
   }
 
   mode.addEventListener('click', () => {
@@ -188,7 +188,7 @@ function setupWallPainting(startSpray, stopSpray) {
     stopStroke();
     context.clearRect(0, 0, canvas.width, canvas.height);
     preview?.clearRect(0, 0, canvas.width, canvas.height);
-    status.textContent = 'Trazos borrados.';
+    status.textContent = status.dataset.cleared;
   });
 
   window.addEventListener('blur', stopStroke);
