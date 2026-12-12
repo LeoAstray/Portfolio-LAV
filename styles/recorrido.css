@@ -505,3 +505,25 @@
     font-size: .59rem;
   }
 }
+
+/* En móvil, cada fila reserva su propio espacio bajo el mural. */
+@media (max-width: 48rem) {
+  .hero .hero-inner {
+    padding-block: 1.4rem max(1rem, env(safe-area-inset-bottom));
+    row-gap: .7rem;
+  }
+  .hero .hero-bottom {
+    position: static;
+    align-self: stretch;
+    margin-top: .25rem;
+  }
+  .hero .paint-tools {
+    display: grid;
+    justify-content: stretch;
+    gap: .25rem;
+  }
+  .hero .paint-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}

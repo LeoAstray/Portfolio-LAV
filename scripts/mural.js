@@ -21,7 +21,7 @@ function setupWallPainting(startSpray, stopSpray) {
   let ink = 'chalk';
   let stroke;
   let frame;
-  let touchPaint = false;
+  let touchPaint = coarsePointer.matches;
   const keyboardPoint = { x: canvas.width / 2, y: canvas.height / 2 };
 
   // La textura se genera una sola vez por tinta y se reutiliza para cada pasada.
@@ -176,7 +176,7 @@ function setupWallPainting(startSpray, stopSpray) {
   });
   coarsePointer.addEventListener('change', () => {
     stopStroke();
-    touchPaint = false;
+    touchPaint = coarsePointer.matches;
     updateTouchMode();
   });
   inkButtons.forEach(button => button.addEventListener('click', () => {

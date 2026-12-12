@@ -131,7 +131,9 @@ import { stopWallPainting } from './mural.js';
   let travel, lastWheel = -Infinity, touch;
   function destinations() {
     const max = document.documentElement.scrollHeight - innerHeight;
-    const points = [0, ...stops.map(stop => stop.getBoundingClientRect().top + scrollY),
+    // Antes del primer cartel, deja a la vista las herramientas si la portada desborda.
+    const bottomOfHero = width <= 768 ? Math.min(top - pin, top + wall.offsetHeight - innerHeight) : 0;
+    const points = [0, Math.max(0, bottomOfHero), ...stops.map(stop => stop.getBoundingClientRect().top + scrollY),
       ...sections.map(section => Math.min(max, section.getBoundingClientRect().top + scrollY))];
     // Si una sección es más alta que la ventana, permite leer también el final.
     const result = [];
@@ -139,7 +141,7 @@ import { stopWallPainting } from './mural.js';
       const last = result.at(-1);
       if (last != null && y - last < 3) continue;
       if (last != null && y - last > innerHeight + 12 &&
-          ((last === 0 && wall.offsetHeight > innerHeight + 24) || last >= points[4] - 1)) {
+          ((last === 0 && wall.offsetHeight > innerHeight + 24) || last >= points[2 + stops.length] - 1)) {
         for (let p = last + innerHeight * .85; p < y - innerHeight; p += innerHeight * .85) result.push(p);
         result.push(y - innerHeight);
       }
