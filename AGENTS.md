@@ -4,3 +4,11 @@
 - Traduce también los mensajes dinámicos, los textos alternativos y los nombres accesibles. Mantén en ambas páginas las mismas rutas y versiones de los estilos y scripts compartidos.
 - Si cambias la cabecera, comprueba en ambos idiomas que el desplegable queda a la derecha del botón del CV en móvil y escritorio. Revisa que la cabecera y el pie indiquen el idioma del PDF y enlacen a su descarga correspondiente.
 - Antes de dar por terminado un cambio publicado, abre las dos URL públicas y verifica el resultado en ambas. Si afecta al selector, cambia de idioma en los dos sentidos.
+
+## Desarrollo y revisión
+
+- Sirve la raíz del proyecto por HTTP para comprobar los módulos y el audio. Si tienes Python, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`.
+- Los estilos compartidos están en `styles/`, los módulos en `scripts/` y las imágenes, fuentes, sonidos y CV en `assets/`.
+- Si cambias el orden o la cantidad de proyectos, actualiza las paradas, los enlaces del mapa y sus destinos en `scripts/recorrido.js`.
+- Cuando un cambio afecte al recorrido, al mural o a la galería, verifica la interacción correspondiente con teclado, en una pantalla pequeña y con la preferencia de movimiento reducido.
+- GitHub Pages publica la raíz de la rama `main`.
