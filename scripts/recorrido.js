@@ -154,17 +154,37 @@ import { stopWallPainting } from './mural.js';
   function advance(direction) {
     if (travel) return;
     const points = destinations();
-    const target = direction > 0 ? points.find(y => y > scrollY + 3)
-      : points.reverse().find(y => y < scrollY - 3);
+    // Los cambios de altura del navegador móvil pueden mover ligeramente la parada.
+    const current = top - pin + activeStop * step;
+    const origin = activeStop && Math.abs(scrollY - current) < step * .15 ? current : scrollY;
+    const target = direction > 0 ? points.find(y => y > origin + 3)
+      : points.reverse().find(y => y < origin - 3);
     if (target != null) moveTo(target);
+  }
+
+  // Los gestos actualizan el enlace compartible sin llenar el historial de paradas.
+  function syncLocation() {
+    if (!running || travel || drag?.moved) return;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const section = sections.findLast(item => Math.min(max, item.getBoundingClientRect().top + scrollY) <= scrollY + 2);
+    const hash = section ? '#' + section.id : map[activeStop].hash;
+    if (location.hash !== hash && (location.hash || activeStop || section)) {
+      history.replaceState(history.state, '', hash);
+    }
   }
 
   function moveTo(target, navigation = false, finish) {
     const from = scrollY;
     target = Math.min(target, document.documentElement.scrollHeight - innerHeight);
     const distance = Math.abs(target - from);
-    if (distance < 1) {
+    function complete() {
+      if (!running || travel) return;
+      if (!navigation) syncLocation();
       finish?.();
+    }
+    if (distance < 1) {
+      requestDraw();
+      requestAnimationFrame(complete);
       return;
     }
     const endOfWalk = top - pin + stops.length * step;
@@ -179,9 +199,9 @@ import { stopWallPainting } from './mural.js';
       const t = clamp((now - startTime) / duration);
       scrollTo({ top: from + (target - from) * ease(t), behavior: 'instant' });
       travel = t < 1 ? requestAnimationFrame(move) : 0;
-      if (!travel && finish) {
+      if (!travel) {
         requestDraw();
-        requestAnimationFrame(finish);
+        requestAnimationFrame(complete);
       }
     }
     travel = requestAnimationFrame(move);
@@ -223,7 +243,12 @@ import { stopWallPainting } from './mural.js';
   document.addEventListener('click', event => {
     if (event.target.closest('a, button')) cancelTravel();
   });
-  window.addEventListener('keydown', cancelTravel);
+  window.addEventListener('keydown', event => {
+    if (!event.defaultPrevented && ['Escape', 'Home', 'End', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', ' '].includes(event.key)) {
+      cancelTravel();
+    }
+  });
+  window.addEventListener('popstate', cancelTravel);
   window.addEventListener('resize', cancelTravel);
 
   function endDrag(event) {
@@ -234,7 +259,7 @@ import { stopWallPainting } from './mural.js';
     if (!moved) return;
     blockClick = true;
     setTimeout(() => { blockClick = false; }, 0);
-    const target = Math.max(0, Math.min(3, origin - (Math.abs(delta) > Math.min(90, width * .14) ? Math.sign(delta) : 0)));
+    const target = Math.max(0, Math.min(stops.length, origin - (Math.abs(delta) > Math.min(90, width * .14) ? Math.sign(delta) : 0)));
     moveTo(target ? top - pin + target * step : 0);
   }
 
@@ -266,7 +291,7 @@ import { stopWallPainting } from './mural.js';
     }
     drag.delta = dx;
     const position = drag.scroll - dx / width * step * 1.8;
-    scrollTo({ top: Math.max(0, Math.min(top - pin + 3 * step, position)), behavior: 'instant' });
+    scrollTo({ top: Math.max(0, Math.min(top - pin + stops.length * step, position)), behavior: 'instant' });
   });
   view.addEventListener('click', event => {
     if (blockClick) { event.preventDefault(); event.stopPropagation(); }
@@ -274,49 +299,59 @@ import { stopWallPainting } from './mural.js';
   view.addEventListener('pointerleave', clearLook);
   // Los destinos físicos de los enlaces están fuera del escenario fijo.
   // Tras navegar con teclado, el foco sigue al cartel que entra en pantalla.
-  let focusStop;
+  function navigateTo(link, keyboard, focusTarget) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    cancelTravel();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    moveTo(scrollY + target.getBoundingClientRect().top, true, () => {
+      if (!keyboard) return;
+      const poster = posters[ids.indexOf(target.id)];
+      const destination = focusTarget || poster?.querySelector('a') || target.querySelector('h1, h2');
+      if (!destination) return;
+      if (destination.matches('h1, h2')) destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+    });
+  }
+
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
-    focusStop = running && event.detail === 0 && link ? ids.indexOf(link.hash.slice(1)) : -1;
-    if (focusStop >= 0 && !posters[focusStop].inert) focusProject();
-
     if (!running || event.defaultPrevented ||
         !link?.matches('.topbar nav a, .walk-nav a, .walk-start, .hero-copy .button-primary') ||
         event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
     event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    const fromKeyboard = event.detail === 0;
-    moveTo(scrollY + target.getBoundingClientRect().top, true, fromKeyboard ? () => {
-      if (ids.includes(target.id)) {
-        focusProject();
-        return;
-      }
-      const heading = target.querySelector(target === document.body ? 'h1' : 'h2');
-      if (heading) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-      }
-    } : undefined);
+    navigateTo(link, event.detail === 0);
   });
-  function focusProject() {
-    if (focusStop >= 0 && running && !posters[focusStop].inert) {
-      posters[focusStop].querySelector('a').focus({ preventScroll: true });
-      focusStop = -1;
-    }
-  }
-  window.addEventListener('scrollend', focusProject);
+
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
   window.addEventListener('blur', endDrag);
   view.addEventListener('keydown', event => {
-    if (!running || event.target.closest('.paint-surface') || event.altKey || event.metaKey || event.ctrlKey) return;
-    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    if (!running || event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'Tab') {
+      // Los carteles inactivos son inert. Al cruzar de escena, mueve también el foco.
+      const lastControl = wall.querySelector('.replay');
+      if (!event.shiftKey && event.target === lastControl) {
+        event.preventDefault();
+        navigateTo(map[1], true, projectPhoto);
+      } else if (event.shiftKey && event.target === projectPhoto) {
+        event.preventDefault();
+        navigateTo(map[0], true, lastControl);
+      } else if (event.target.matches('.project-link')) {
+        const index = activeStop + (event.shiftKey ? -1 : 1);
+        if (index > 0 && index <= stops.length) {
+          event.preventDefault();
+          navigateTo(map[index], true);
+        }
+      }
+      return;
+    }
+
+    if (event.target.closest('.paint-surface') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
+    if (travel || event.repeat) return;
     const index = activeStop + (event.key === 'ArrowRight' ? 1 : -1);
-    if (index === 4) next.click();
-    else if (index >= 0) map[index].click();
+    if (index >= 0) navigateTo(map[index] || next, true);
   });
 
   const observer = new ResizeObserver(measure);
