@@ -10,5 +10,6 @@
 - Sirve la raíz del proyecto por HTTP para comprobar los módulos y el audio. Si tienes Python, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`.
 - Los estilos compartidos están en `styles/`, los módulos en `scripts/` y las imágenes, fuentes, sonidos y CV en `assets/`.
 - Si cambias el orden o la cantidad de proyectos, actualiza las paradas, los enlaces del mapa y sus destinos en `scripts/recorrido.js`.
+- Incluye en el visor solo las fotos que se usan como fondos de la portada o del recorrido. Identifica al autor y enlaza la fuente y la licencia en ambos idiomas.
 - Cuando un cambio afecte al recorrido, al mural o a la galería, verifica la interacción correspondiente con teclado, en una pantalla pequeña y con la preferencia de movimiento reducido.
 - GitHub Pages publica la raíz de la rama `main`.
