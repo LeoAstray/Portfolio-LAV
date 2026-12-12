@@ -21,3 +21,4 @@
 - Incluye en el visor solo las fotos que se usan como fondos de la portada o del recorrido. Identifica al autor y enlaza la fuente y la licencia en ambos idiomas.
 - Cuando un cambio afecte al recorrido, al mural o a la galería, verifica la interacción correspondiente con teclado, en una pantalla pequeña y con la preferencia de movimiento reducido.
 - GitHub Pages publica la raíz de la rama `main`.
+- Al modificar la vista previa para compartir, revisa en ambos HTML la URL canónica y los metadatos de Open Graph y Twitter. Usa enlaces absolutos a las imágenes de cada idioma. Verifica las dimensiones, el texto alternativo y los créditos de la foto de fondo.

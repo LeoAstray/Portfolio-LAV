@@ -49,7 +49,8 @@ Medición en Chrome sin caché en español e inglés. Al entrar por la portada, 
 
 Para repetir la prueba, desactiva la caché en la pestaña Red, filtra por `assets/barrio/` y recarga sin ancla. Comprueba que se ven dos peticiones al inicio, tres al llegar al primer cartel y cuatro en el segundo. Verifica el fondo durante el primer giro, vuelve atrás y abre la foto en el visor.
 
+Cuarta entrega. Las tarjetas para compartir usan el mural LAV y la fachada de A Coruña. Cada idioma tiene una imagen JPEG de 1200 × 630 en `assets/brand/`. Comprueba sin JavaScript que cada URL pública devuelve su propio título, descripción, URL canónica e imagen, y que los valores de Open Graph y Twitter coinciden.
+
 | Prioridad | Trabajo | Cómo comprobarlo |
 | --- | --- | --- |
-| Media | Preparar la vista previa al compartir el portfolio | Verificar título, descripción, URL e imagen de cada idioma. |
 | Media | Automatizar las pruebas de navegación y la comparación entre idiomas | Detectar anclas sin destino, CV intercambiados y diferencias entre la parada visible y la URL. |
