@@ -12,8 +12,9 @@
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/portfolio.css?v=3">
   <link rel="stylesheet" href="styles/recorrido.css?v=3">
-  <link rel="stylesheet" href="styles/galeria.css">
-  <script type="module" src="scripts/portfolio.js?v=5"></script>
+  <link rel="stylesheet" href="styles/galeria.css?v=2">
+  <link rel="stylesheet" href="styles/ficha.css">
+  <script type="module" src="scripts/portfolio.js?v=6"></script>
 </head>
 <body id="home">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -183,11 +184,11 @@
           </div>
           <div class="project-grid">
             <article class="project project-nodo">
-              <a class="project-link" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap">
+              <a class="project-link" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap" data-sheet="nodo-norte-details">
                 <div class="project-poster">
                   <div class="project-print"><img src="assets/projects/nodo-norte.webp" width="1080" height="688" loading="lazy" alt="Nodo Norte homepage showing its next event and how to register"></div>
                 </div>
-                <div class="project-title"><h3>Nodo Norte</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+                <div class="project-title"><h3>Nodo Norte</h3><span class="sheet-hint" hidden>View details</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
               </a>
               <p>A website for a tech community in A Coruña, with an events calendar and registration forms.</p>
               <ul class="project-tags" aria-label="Technologies"><li>Bootstrap</li><li>JavaScript</li></ul>
@@ -304,6 +305,35 @@
       <noscript><small>Background photograph by <a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Image resized and cropped.</small></noscript>
     </div>
   </footer>
+
+  <dialog class="project-sheet" id="nodo-norte-details" aria-labelledby="nodo-title">
+    <header class="district-header">
+      <h2 id="nodo-title">Nodo Norte</h2>
+      <form method="dialog"><button class="district-close" aria-label="Close project details" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </header>
+    <div class="sheet-layout">
+      <div>
+        <div class="sheet-prints" aria-live="polite">
+          <img src="assets/projects/nodo-norte.webp" width="1080" height="688" loading="lazy" alt="Nodo Norte homepage featuring the next event">
+          <img src="assets/projects/nodo-alta.webp" width="1080" height="688" loading="lazy" alt="Membership options beside the sign-up form" hidden>
+          <img src="assets/projects/nodo-errores.webp" width="1080" height="688" loading="lazy" alt="Submitting an empty form reveals instructions under each required field" hidden>
+        </div>
+        <div class="district-select" role="group" aria-label="Project screenshots">
+          <button type="button" aria-pressed="true">Home</button>
+          <button type="button" aria-pressed="false">Sign-up</button>
+          <button type="button" aria-pressed="false">Errors</button>
+        </div>
+      </div>
+      <div class="sheet-story">
+        <p>Nodo Norte brings events, membership and talk proposals together on one site for A Coruña’s tech community.</p>
+        <h3>My role</h3>
+        <p>I built the “Únete” (Join) page and its forms as part of a team. I also built the homepage carousel and speaker profiles.</p>
+        <h3>In-browser validation</h3>
+        <p>I used one JavaScript file to validate all the forms. Bootstrap shows each error next to the field that needs fixing. The static site simulates submission without storing data.</p>
+        <a class="sheet-code" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap">View code <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="district-viewer" id="neighbourhood-photos" aria-labelledby="district-title">
     <div class="district-header">

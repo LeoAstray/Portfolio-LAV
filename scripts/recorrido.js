@@ -216,7 +216,7 @@ import { stopWallPainting } from './mural.js';
   window.addEventListener('wheel', event => {
     if (!running || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
         !event.cancelable || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
-        event.target.closest?.('.district-viewer')) return;
+        event.target.closest?.('dialog')) return;
     event.preventDefault();
     const now = performance.now();
     const tail = now - lastWheel < 155;
@@ -227,7 +227,7 @@ import { stopWallPainting } from './mural.js';
 
   // Deja los gestos horizontales al giro manual y el zoom al navegador.
   window.addEventListener('touchstart', event => {
-    touch = running && event.touches.length === 1 && !event.target.closest('.touch-paint, .intro, .district-viewer')
+    touch = running && event.touches.length === 1 && !event.target.closest('.touch-paint, .intro, dialog')
       ? { x: event.touches[0].clientX, y: event.touches[0].clientY, consumed: !!travel } : null;
   }, { passive: true });
   window.addEventListener('touchmove', event => {

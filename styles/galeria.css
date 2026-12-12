@@ -72,13 +72,13 @@
 .district-viewer[open] {
   animation: district-enter .36s var(--ease-out) both;
 }
-body:has(.district-viewer[open]) {
+body:has(dialog[open]) {
   overflow: hidden;
 }
-.has-street-pointer .district-viewer {
+.has-street-pointer dialog {
   cursor: auto;
 }
-.has-street-pointer .district-viewer :is(a, button) {
+.has-street-pointer dialog :is(a, button) {
   cursor: pointer;
 }
 .district-header {

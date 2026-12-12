@@ -1,0 +1,99 @@
+/* El cartel se abre sobre el recorrido sin cambiar de parada. */
+.sheet-hint {
+  margin-left: auto;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.project-sheet {
+  width: min(68rem, 94vw);
+  max-height: 92dvh;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: auto;
+  border: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: linear-gradient(105deg, #f8f6eede, #efece1be), var(--paper-texture) center / cover;
+}
+.project-sheet::backdrop {
+  background: #101013de;
+}
+.project-sheet .district-header {
+  border-bottom: 1px dashed var(--muted);
+  padding-bottom: 1rem;
+  margin-bottom: 1.35rem;
+}
+.project-sheet h2 {
+  text-shadow: 2px 2px #ff986f;
+}
+.sheet-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.sheet-prints {
+  background: #161928;
+  box-shadow: 3px 4px 0 #19191833;
+}
+.sheet-prints img {
+  width: 100%;
+  height: auto;
+}
+.sheet-story {
+  line-height: 1.48;
+}
+.sheet-story h3 {
+  font: 900 1.6rem/1 var(--display);
+  text-transform: uppercase;
+  margin: 1.15rem 0 .4rem;
+}
+.sheet-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--ink);
+  color: var(--chalk);
+  font-weight: 700;
+  padding: .8rem 1rem;
+  margin-top: 1.2rem;
+}
+.sheet-code:is(:hover, :focus-visible) {
+  background: #ff986f;
+  color: var(--ink);
+}
+@media (max-width: 52rem) {
+  .project-sheet {
+    width: min(94vw, 36rem);
+    padding-top: 0;
+    scroll-padding-top: 5rem;
+  }
+  .project-sheet .district-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: .8rem;
+    background: linear-gradient(#f5f2e8de, #f5f2e8de), var(--paper-texture) center / cover;
+    margin-bottom: 1rem;
+  }
+  .sheet-layout {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+  .project-sheet .district-select button {
+    flex: auto;
+    padding-inline: .35rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-sheet[open] {
+    animation: unfold .45s var(--ease-out);
+  }
+  .sheet-prints img {
+    animation: district-print .32s var(--ease-out);
+  }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); }
+}

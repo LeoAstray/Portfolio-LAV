@@ -1,5 +1,9 @@
 # Mantenimiento del portfolio
 
+- Antes de empezar o retomar una fase, lee la [hoja de ruta](docs/hoja-de-ruta.md). Revisa los criterios de la entrega y actualiza su estado al terminar.
+- Registra en este archivo las políticas de mantenimiento y revisión. Reserva la hoja de ruta para avances, tareas pendientes y pruebas de cada entrega.
+- En las fichas de proyectos, comprueba la autoría y los destinos disponibles. Distingue el código de la demo y verifica que al cerrar se recuperan el cartel, el foco y la URL en ambos idiomas.
+
 - Aplica en `index.html` (español) y `en.html` (inglés) cualquier cambio que afecte al contenido, la estructura o las interacciones comunes del sitio.
 - Traduce también los mensajes dinámicos, los textos alternativos y los nombres accesibles. Mantén en ambas páginas las mismas rutas y versiones de los estilos y scripts compartidos.
 - Localiza las anclas que aparecen en la URL de cada idioma. Comprueba los enlaces directos a las secciones y deja que el JavaScript compartido lea sus destinos del HTML.

@@ -21,16 +21,17 @@ Repetir en [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](ht
 | Abrir la portada en móvil y pintar sobre el grafiti | Se pinta sobre el mural. Deslizar fuera permite avanzar. |
 | Activar movimiento reducido | Los tres proyectos se pueden consultar y abrir en una lista. |
 
-## 2. Próxima entrega propuesta · Proyectos y perfil profesional
+## 2. En curso · Proyectos y perfil profesional
 
-Empezar con una ficha de Nodo Norte. Usarla como modelo antes de ampliar las demás.
+Primera entrega para revisión en [español](https://leoastray.github.io/Portfolio-LAV/#proyectos) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html#projects). La ficha de Nodo Norte muestra la portada, el alta de socio y los errores de validación. El [repositorio](https://github.com/LeoAstray/Nodo-Norte-Bootstrap) permite consultar el código. No hay una demo pública confirmada.
 
-- Contar qué problema resuelve, qué hizo Leo, una decisión técnica y su resultado. Confirmar la autoría de cada parte y los enlaces disponibles.
-- Distinguir «Ver código» y «Probar proyecto» cuando existan ambos destinos. Al cerrar la ficha, recuperar el cartel y el foco.
+Pendiente tras revisar la ficha
+
+- Decidir si se aplica el mismo formato a los otros carteles.
 - Dar visibilidad al trabajo de automatización en Led-Atomant. El dato de cinco horas a treinta minutos diarios corresponde a la gestión de etiquetas y albaranes.
 - Seleccionar un proyecto de Java o automatización con código o demostración pública. Vincular las tecnologías que se mencionen a ejemplos concretos.
 
-La ficha estará lista cuando se pueda identificar la aportación de Leo, abrir el recurso adecuado y continuar el recorrido desde el mismo proyecto en móvil y escritorio.
+Prueba de la ficha en móvil y escritorio. Abre el cartel, alterna las capturas y comprueba el enlace al código. Cierra con Escape y con la cruz en pruebas separadas. El foco debe volver a Nodo Norte sin cambiar de parada. Repite con movimiento reducido.
 
 ## 3. Siguientes mejoras propuestas
 

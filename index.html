@@ -12,8 +12,9 @@
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/portfolio.css?v=3">
   <link rel="stylesheet" href="styles/recorrido.css?v=3">
-  <link rel="stylesheet" href="styles/galeria.css">
-  <script type="module" src="scripts/portfolio.js?v=5"></script>
+  <link rel="stylesheet" href="styles/galeria.css?v=2">
+  <link rel="stylesheet" href="styles/ficha.css">
+  <script type="module" src="scripts/portfolio.js?v=6"></script>
 </head>
 <body id="inicio">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -183,11 +184,11 @@
           </div>
           <div class="project-grid">
             <article class="project project-nodo">
-              <a class="project-link" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap">
+              <a class="project-link" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap" data-sheet="ficha-nodo-norte">
                 <div class="project-poster">
                   <div class="project-print"><img src="assets/projects/nodo-norte.webp" width="1080" height="688" loading="lazy" alt="Portada de Nodo Norte con su próximo evento y opciones de inscripción"></div>
                 </div>
-                <div class="project-title"><h3>Nodo Norte</h3><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
+                <div class="project-title"><h3>Nodo Norte</h3><span class="sheet-hint" hidden>Ver ficha</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span></div>
               </a>
               <p>Web de una comunidad tecnológica de A Coruña, con un calendario de eventos y formularios de inscripción.</p>
               <ul class="project-tags" aria-label="Tecnologías"><li>Bootstrap</li><li>JavaScript</li></ul>
@@ -304,6 +305,35 @@
       <noscript><small>Fotografía de fondo de <a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Imagen redimensionada y encuadrada.</small></noscript>
     </div>
   </footer>
+
+  <dialog class="project-sheet" id="ficha-nodo-norte" aria-labelledby="nodo-title">
+    <header class="district-header">
+      <h2 id="nodo-title">Nodo Norte</h2>
+      <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </header>
+    <div class="sheet-layout">
+      <div>
+        <div class="sheet-prints" aria-live="polite">
+          <img src="assets/projects/nodo-norte.webp" width="1080" height="688" loading="lazy" alt="Portada con el próximo evento de Nodo Norte">
+          <img src="assets/projects/nodo-alta.webp" width="1080" height="688" loading="lazy" alt="Comparativa de modalidades junto al formulario de alta de socio" hidden>
+          <img src="assets/projects/nodo-errores.webp" width="1080" height="688" loading="lazy" alt="Al enviar el formulario vacío, cada campo obligatorio muestra cómo completarlo" hidden>
+        </div>
+        <div class="district-select" role="group" aria-label="Capturas del proyecto">
+          <button type="button" aria-pressed="true">Portada</button>
+          <button type="button" aria-pressed="false">Alta de socio</button>
+          <button type="button" aria-pressed="false">Errores</button>
+        </div>
+      </div>
+      <div class="sheet-story">
+        <p>Nodo Norte reúne los eventos de una comunidad tecnológica de A Coruña. Desde la web puedes hacerte socio o proponer una charla.</p>
+        <h3>Mi aportación</h3>
+        <p>En este proyecto en equipo desarrollé la página «Únete» y sus formularios. En la portada monté el carrusel y las fichas de ponentes.</p>
+        <h3>Validación en el navegador</h3>
+        <p>Usé un mismo script de JavaScript para validar los formularios. Bootstrap muestra cada error junto al campo que hay que corregir. La web es estática y simula el envío sin guardar datos.</p>
+        <a class="sheet-code" href="https://github.com/LeoAstray/Nodo-Norte-Bootstrap">Ver código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="district-viewer" id="fotos-del-barrio" aria-labelledby="district-title">
     <div class="district-header">
