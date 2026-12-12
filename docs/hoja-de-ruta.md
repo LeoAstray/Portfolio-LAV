@@ -33,11 +33,14 @@ Al probar la primera visita, retrasa la carga de los módulos y comprueba que el
 
 Prueba en móvil y escritorio. Abre cada cartel, alterna las capturas con los botones y las flechas y comprueba los enlaces. Cierra con Escape y con la cruz en pruebas separadas. Desde «Ver todos», cambia a lista y abre una ficha. Al cerrarla debes volver al mismo proyecto de la lista. Al cerrar la galería se recupera el botón de acceso. Repite con movimiento reducido.
 
-## 3. Siguientes mejoras propuestas
+## 3. En curso · Adaptación móvil y mantenimiento
+
+Primera entrega. La cabecera mantiene el selector a la derecha del CV, las acciones comparten fila y el mural tiene su propio espacio en tabletas verticales. En móviles pequeños, el lienzo se adapta a la altura disponible sin reducir el ancho de los controles.
+
+Prueba en ambos idiomas a 320 × 568, 390 × 680 y 820 × 1180. Comprueba que se puede pintar, cambiar de tinta y limpiar, y que los botones no se superponen. Repite con teclado y movimiento reducido. Revisa el selector y ambas descargas de CV también en escritorio.
 
 | Prioridad | Trabajo | Cómo comprobarlo |
 | --- | --- | --- |
-| Alta | Ajustar cabecera, acciones y mural en móviles pequeños y tabletas verticales | Revisar a 320, 390 y 820 px en ambos idiomas. Comprobar que los controles son legibles y alcanzables. |
 | Alta | Centralizar la configuración de paradas antes de añadir otro proyecto | Probar un cuarto cartel localmente y comprobar orden, foto, enlace y navegación inversa. |
 | Media | Reducir el peso inicial de las fotos | Comparar los bytes descargados en una visita sin caché y comprobar que el primer giro tiene fondo. Las cuatro fotos actuales suman unos 1,51 MB. |
 | Media | Preparar la vista previa al compartir el portfolio | Verificar título, descripción, URL e imagen de cada idioma. |
