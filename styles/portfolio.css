@@ -227,11 +227,11 @@ ul, ol {
   transform: scaleX(1);
   transform-origin: left;
 }
-.header-actions {
+.header-brand {
   display: flex;
   align-items: center;
-  justify-self: end;
-  gap: .75rem;
+  justify-self: start;
+  gap: clamp(.3rem, 1.1vw, .75rem);
 }
 .language-link {
   display: grid;
