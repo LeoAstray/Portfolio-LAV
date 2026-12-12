@@ -1,3 +1,5 @@
+import { startWallSpray, stopWallSpray } from './audio.js';
+
 function setupWallPainting(startSpray, stopSpray) {
   const surface = document.querySelector('.paint-surface');
   const tools = document.querySelector('.paint-tools');
@@ -22,6 +24,7 @@ function setupWallPainting(startSpray, stopSpray) {
   let touchPaint = false;
   const keyboardPoint = { x: canvas.width / 2, y: canvas.height / 2 };
 
+  // La textura se genera una sola vez por tinta y se reutiliza para cada pasada.
   function makeBrush(color) {
     const stamp = document.createElement('canvas');
     stamp.width = stamp.height = radius * 2;
@@ -51,6 +54,7 @@ function setupWallPainting(startSpray, stopSpray) {
     context.restore();
   }
 
+  // Los puntos intermedios mantienen continuo el trazo aunque el puntero se mueva deprisa.
   function stampStroke(point, now) {
     const from = stroke.previous || point;
     const distance = Math.hypot(point.x - from.x, point.y - from.y);
@@ -196,3 +200,5 @@ function setupWallPainting(startSpray, stopSpray) {
   tools.hidden = false;
   return stopStroke;
 }
+
+export const stopWallPainting = setupWallPainting(startWallSpray, stopWallSpray);

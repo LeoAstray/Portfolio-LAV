@@ -16,6 +16,7 @@
     }
     const photo = shots[index];
     const image = photo.querySelector('img');
+    // Carga solo las fotos que el visitante abre.
     if (!image.hasAttribute('src')) image.src = image.dataset.src;
     photo.hidden = false;
     photo.classList.add('is-entering');

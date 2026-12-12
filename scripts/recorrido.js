@@ -1,3 +1,5 @@
+import { stopWallPainting } from './mural.js';
+
 (() => {
   const walk = document.querySelector('.walk');
   const view = walk.querySelector('.walk-view');
@@ -27,6 +29,7 @@
   let running = false;
   let blockClick = false;
 
+  // Solo la parada activa admite foco e interacción mientras la escena queda fijada.
   function setStop(index) {
     if (activeStop === index) return;
     activeStop = index;
@@ -50,6 +53,7 @@
   function draw() {
     frame = 0;
     if (!running) return;
+    // La distancia normalizada sincroniza cámara, carteles y navegación.
     const distance = (scrollY - top + pin) / step;
     if (activeStop != null && (distance > 4.2 || distance < -1)) return;
     const approach = between(distance, 0, .9);
@@ -185,6 +189,7 @@
     travel = 0;
   }
 
+  // Agrupa la inercia de la rueda o del trackpad para avanzar una parada por gesto.
   window.addEventListener('wheel', event => {
     if (!running || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
         !event.cancelable || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
