@@ -1,4 +1,17 @@
 /* Vista fija, transiciones entre fotos y carteles del recorrido */
+:root {
+  --facade: url("../assets/barrio/grafiti-fachada.jpg");
+}
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  :root {
+    --facade: image-set(url("../assets/barrio/grafiti-fachada.avif") type("image/avif"), url("../assets/barrio/grafiti-fachada.jpg"));
+  }
+  @media (max-width: 48rem) {
+    :root {
+      --facade: image-set(url("../assets/barrio/grafiti-fachada-1280.avif") type("image/avif"), url("../assets/barrio/grafiti-fachada.jpg"));
+    }
+  }
+}
 .walk.is-on {
   position: relative;
 }
@@ -85,10 +98,16 @@
 }
 .street-scene {
   inset: -7%;
+  background-image: var(--photo);
   background-position: center;
   background-size: cover;
   transform: translate3d(var(--pan-x, 0), var(--pan-y, 0), 0) scale(var(--photo-scale, 1));
   filter: saturate(.62);
+}
+@media (max-width: 48rem) {
+  .street-scene {
+    background-image: var(--photo-small, var(--photo));
+  }
 }
 .street-scene[data-photo="district-facade"] {
   background-position: 64% 57%;
@@ -115,7 +134,7 @@
   background: linear-gradient(95deg,#0e0e0eec 0%,#141414bf 38%,#1818185c 78%),linear-gradient(0deg,#080808d6,transparent 45%);
 }
 .walk:not(.is-on) .hero::before {
-  background: linear-gradient(100deg,#111e,#1717179e), url("../assets/barrio/grafiti-fachada.jpg") center 55% / cover;
+  background: linear-gradient(100deg,#111e,#1717179e), var(--facade) center 55% / cover;
 }
 
 .is-on .projects {
@@ -459,7 +478,7 @@
   }
 }
 .project-lav .project-poster, .is-on .project-lav .project-poster {
-  background: linear-gradient(#15141266, #111c), url("../assets/barrio/grafiti-fachada.jpg") center / cover;
+  background: linear-gradient(#15141266, #111c), var(--facade) center / cover;
   position: relative;
 }
 .mural-preview {

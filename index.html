@@ -27,13 +27,15 @@
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="assets/brand/lav.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/portfolio.css?v=6">
-  <link rel="stylesheet" href="styles/recorrido.css?v=5">
+  <link rel="preload" as="image" type="image/avif" href="assets/barrio/grafiti-fachada-1280.avif" media="(max-width: 48rem)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" href="assets/barrio/grafiti-fachada.avif" media="not all and (max-width: 48rem)" fetchpriority="high">
+  <link rel="stylesheet" href="styles/portfolio.css?v=7">
+  <link rel="stylesheet" href="styles/recorrido.css?v=6">
   <link rel="stylesheet" href="styles/galeria.css?v=3">
   <link rel="stylesheet" href="styles/ficha.css?v=3">
   <link rel="stylesheet" href="styles/archivo.css">
   <link rel="stylesheet" href="styles/portada.css">
-  <script type="module" src="scripts/portfolio.js?v=12"></script>
+  <script type="module" src="scripts/portfolio.js?v=13"></script>
   <script>
     // Mantén el fondo del muro hasta que los módulos preparen la primera escena.
     if ('noModule' in HTMLScriptElement.prototype && !location.hash &&
@@ -538,19 +540,19 @@
       <button type="button" aria-pressed="false" aria-controls="district-columns">Columnas</button>
     </div>
     <figure id="district-facade" class="district-photo">
-      <img data-src="assets/barrio/grafiti-fachada.jpg" width="1600" height="1063" alt="Una fachada cubierta de grafitis junto a una acera estrecha">
+      <img data-src="assets/barrio/grafiti-fachada.jpg" data-bg="assets/barrio/grafiti-fachada.avif" data-bg-small="assets/barrio/grafiti-fachada-1280.avif" width="1600" height="1063" alt="Una fachada cubierta de grafitis junto a una acera estrecha">
       <figcaption><span>Fachada pintada, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
     </figure>
     <figure id="district-falperra" class="district-photo" hidden>
-      <img data-src="assets/barrio/grafiti-falperra.jpg" width="1600" height="1200" alt="Muro de una cancha de A Falperra lleno de firmas y letras de grafiti">
+      <img data-src="assets/barrio/grafiti-falperra.jpg" data-bg="assets/barrio/grafiti-falperra.avif" data-bg-small="assets/barrio/grafiti-falperra-1280.avif" width="1600" height="1200" alt="Muro de una cancha de A Falperra lleno de firmas y letras de grafiti">
       <figcaption><span>Muro de A Falperra</span><small><a href="https://commons.wikimedia.org/wiki/File:Graffiti_Falperra.003_-_A_Coru%C3%B1a.jpg">Fernando Losada Rodríguez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
     </figure>
     <figure id="district-painted-shop" class="district-photo" hidden>
-      <img data-src="assets/barrio/grafiti-local.jpg" width="1600" height="1063" alt="Fachada de un local a pie de calle con letras pintadas y un gato dibujado en la puerta">
+      <img data-src="assets/barrio/grafiti-local.jpg" data-bg="assets/barrio/grafiti-local.avif" data-bg-small="assets/barrio/grafiti-local-1280.avif" width="1600" height="1063" alt="Fachada de un local a pie de calle con letras pintadas y un gato dibujado en la puerta">
       <figcaption><span>Local cubierto de grafitis, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_64_(9792483203).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
     </figure>
     <figure id="district-columns" class="district-photo" hidden>
-      <img data-src="assets/barrio/grafiti-columnas.jpg" width="1600" height="1063" alt="Filas de columnas de hormigón y muros cubiertos de grafitis">
+      <img data-src="assets/barrio/grafiti-columnas.jpg" data-bg="assets/barrio/grafiti-columnas.avif" data-bg-small="assets/barrio/grafiti-columnas-1280.avif" width="1600" height="1063" alt="Filas de columnas de hormigón y muros cubiertos de grafitis">
       <figcaption><span>Grafitis bajo el paseo, A Coruña</span><small><a href="https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_30_(9792125023).jpg">r2hox</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
     </figure>
     <p class="district-note">Imágenes redimensionadas. Los fondos del recorrido usan encuadres y tonos adaptados.</p>

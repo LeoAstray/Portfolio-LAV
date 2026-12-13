@@ -57,6 +57,14 @@ Si una sección tiene un identificador distinto en cada idioma, su `data-alt-id`
 
 La intro automática se reproduce en la primera visita de la sesión sin ancla. Para verla otra vez, usa «Repetir mural» o abre una sesión nueva sin fragmento de URL. El indicador está en `sessionStorage` con la clave `lav-mural-seen`. Con movimiento reducido se omite la intro. En pantallas bajas o con texto ampliado, el recorrido puede pasar a una lista para que todo siga siendo accesible.
 
+## Fotografías y texturas
+
+En cada imagen del visor, `data-src` apunta al JPEG original. `data-bg` y `data-bg-small` indican los AVIF que se usan como fondos a tamaño completo y hasta 48 rem de ancho, respectivamente. Si se cambia la fachada, hay que revisar también las precargas de ambos HTML y `--facade` en [recorrido.css](../styles/recorrido.css). La precarga y el fondo deben seleccionar el mismo archivo. Las texturas se eligen en [portfolio.css](../styles/portfolio.css).
+
+Los AVIF ya están en el repositorio. Se generaron con Sharp 0.35.6 fuera del proyecto a partir de los JPEG, sin recortar. Se usó `resize({ width })` a 1600 y 1280 px para las fotos y se conservó el tamaño original para las texturas. La codificación fue `avif({ quality: 50, effort: 4 })`, excepto la fachada de 1280 px, con `quality: 42, effort: 6`. No hace falta instalar Sharp para visitar la web ni para ejecutar las pruebas.
+
+Para comprobar la carga, abre la pestaña Red sin caché, filtra por `assets/barrio/` y entra sin ancla. Debe aparecer una sola fachada y después A Falperra. Con movimiento reducido solo se descarga la fachada. Al abrir una foto desde el visor se solicita el JPEG original.
+
 ## Pruebas automáticas de navegación e idiomas
 
 Para ejecutar [las pruebas](../tests/portfolio.spec.js) instala Node.js 20 o posterior con npm y Python 3 (`python` en Windows, `python3` en macOS o Linux). La batería completa usa Google Chrome y Microsoft Edge estables instalados en el equipo, además de las versiones de Firefox y WebKit que descarga Playwright. La web sigue funcionando sin Node.js. Desde la raíz de una copia limpia, con el puerto 8000 libre, ejecuta lo siguiente.

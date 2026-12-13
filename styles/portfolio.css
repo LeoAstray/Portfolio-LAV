@@ -35,6 +35,12 @@
   --concrete: url("../assets/textures/street-concrete.jpg");
   --paper-texture: url("../assets/textures/street-paper.jpg");
 }
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  :root {
+    --concrete: image-set(url("../assets/textures/street-concrete.avif") type("image/avif"), url("../assets/textures/street-concrete.jpg"));
+    --paper-texture: image-set(url("../assets/textures/street-paper.avif") type("image/avif"), url("../assets/textures/street-paper.jpg"));
+  }
+}
 
 /* Base y utilidades de accesibilidad */
 * {

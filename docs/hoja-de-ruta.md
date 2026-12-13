@@ -82,7 +82,7 @@ Comprobación adicional a 390 × 680 en los cuatro navegadores y ambos idiomas. 
 
 Verificación en producción del 13 de diciembre de 2026. Tras el [despliegue de `a53e725`](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49153082727), los dos HTML, `portfolio.js?v=11` y `recorrido.js?v=8` coincidieron con el commit. En [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html) se comprobó en Chrome, Firefox, WebKit y Edge la entrada con Enter, el foco y la ida y vuelta con flechas. Al abrir `#lav` directamente, el cartel y el paso activo correspondían a LAV y el visor cargó la foto del local pintado.
 
-### 4.2. Verificada en local · Navegación y persistencia de la posición
+### 4.2. Verificada en producción · Navegación y persistencia de la posición
 
 La URL se actualiza al terminar el desplazamiento nativo sin añadir entradas al historial. En la auditoría, Av Pág mostraba LAV y Fin llegaba al contacto sin actualizar el ancla del primer cartel. El selector permanece accesible al bajar y conserva la sección o el cartel en ambos sentidos. Cada HTML indica las anclas del otro idioma. Al iniciar el recorrido se realinean también las secciones posteriores para que Firefox no salte de Experiencia o Formación al pie.
 
@@ -90,21 +90,29 @@ Verificación local del 13 de diciembre de 2026. Pasaron 92 de 92 pruebas, 23 po
 
 Comprobaciones adicionales en Chrome en ambos idiomas. Al arrastrar la barra lateral hasta LAV coincidieron el mapa y la URL. En móvil emulado a 390 × 680 cada deslizamiento vertical y arrastre horizontal cambió una parada sin aumentar el historial. El selector quedó separado de los controles del recorrido a 320, 390, 820 y 1280 px y conservó LAV al cambiar de idioma.
 
-Siguiente paso tras publicar. Abrir las dos páginas públicas, comprobar Av Pág, Fin y la barra lateral, cambiar de idioma en ambos sentidos desde un cartel y una sección y revisar Atrás y Adelante. Después, iniciar la entrega 4.3.
+Verificación en producción del 13 de diciembre de 2026. Tras el [despliegue de `add75e7`](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49155074693), los dos HTML, los estilos `portfolio.css` y `recorrido.css` y los módulos de arranque, recorrido e idioma coincidieron con el commit. En [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html) se probaron Av Pág, Re Pág, Inicio, Fin, Atrás, Adelante y el cambio de idioma desde LAV y Experiencia en Chrome, Firefox, WebKit y Edge. En Chrome también se arrastró la barra lateral hasta LAV en ambos idiomas.
 
-### 4.3. Pendiente · Rendimiento móvil
+### 4.3. Verificada en local · Rendimiento móvil
 
-Priorizar la fachada desde el HTML, revisar cuándo se carga A Falperra y comparar tamaños adaptables, WebP y AVIF para los fondos. Evaluar las texturas de papel y hormigón. Conservar originales, créditos y calidad visual. Revisar la primera visita, la vuelta, los enlaces directos, el visor y el movimiento reducido.
+Las dos páginas priorizan la fachada desde el HTML. Las cuatro fotografías tienen versiones AVIF de 1280 y 1600 px de ancho. En la prueba de la fachada a 1280 px, WebP a calidad 78 ocupó 173.464 bytes y el AVIF elegido, 63.282 bytes. Las texturas de hormigón y papel pasan de 215.630 a 107.298 bytes en conjunto. El visor conserva los JPEG originales y sus créditos. Los navegadores sin soporte AVIF siguen usando los JPEG.
 
-Repetir Lighthouse en ambas URL en condiciones comparables y registrar medianas de al menos tres ejecuciones por perfil. La referencia inicial es de laboratorio, sin datos de usuarios reales.
+A Falperra se prepara un segundo después de la carga de la portada o antes si empieza el recorrido. En Chrome a 390 y 1280 px se comparó la portada con la anterior y se comprobó el primer giro antes de ese segundo. La vuelta reutilizó las cuatro fotos. En ambos idiomas se abrió cada cartel por enlace directo y se recorrieron los cuatro originales del visor con teclado. Sin JavaScript se descargó solo la fachada entre las fotos del barrio.
 
-| Métrica | Auditoría ES / EN | Objetivo por idioma |
-| --- | --- | --- |
-| Rendimiento móvil | 87 / 92 | ≥ 95 |
-| Rendimiento de escritorio | 100 / 100 | ≥ 98 |
-| LCP móvil | 4,1 s / 3,3 s | ≤ 2,5 s |
-| Transferencia inicial | 1,11 MiB aprox. | ≤ 800 KiB |
-| CLS móvil | 0 / 0 | ≤ 0,05 |
+Medianas ES / EN de Lighthouse 13.8.0 con Chrome 158. Se hicieron tres cargas sin ancla por idioma y perfil para cada versión en el mismo servidor HTTP local con gzip para HTML, CSS, JS y SVG. La auditoría inicial se hizo sobre GitHub Pages. Para comparar cambios se usan las dos columnas locales. Son datos de laboratorio.
+
+| Métrica | Auditoría inicial | Local `add75e7` | Local 4.3 | Objetivo por idioma |
+| --- | --- | --- | --- | --- |
+| Rendimiento móvil | 87 / 92 | 82 / 81 | 98 / 98 | ≥ 95 |
+| Rendimiento de escritorio | 100 / 100 | 99 / 99 | 100 / 100 | ≥ 98 |
+| LCP móvil | 4,1 s / 3,3 s | 5,04 s / 5,11 s | 2,33 s / 2,33 s | ≤ 2,5 s |
+| Transferencia móvil | 1,11 MiB aprox. | 1135 KiB / 1135 KiB | 459 KiB / 459 KiB | ≤ 800 KiB |
+| CLS móvil | 0 / 0 | 0 / 0,002 | 0,002 / 0,002 | ≤ 0,05 |
+
+En escritorio la transferencia quedó en 588 KiB por idioma. En móvil el tiempo total de bloqueo subió de 0 / 4 ms a 37 / 34 ms.
+
+Pasaron las 100 pruebas de Playwright en Chrome, Firefox, WebKit y Edge. Se comprobó la selección de fondos en móvil, la apertura del original en el visor y la carga con movimiento reducido en los dos idiomas.
+
+Tras publicar la 4.3, repetir en GitHub Pages las tres mediciones por idioma y perfil y comprobar el primer giro, los enlaces directos, el visor y el movimiento reducido. Después, empezar la 4.4.
 
 ### 4.4. Pendiente · Accesibilidad y revisión WCAG 2.2 AA
 

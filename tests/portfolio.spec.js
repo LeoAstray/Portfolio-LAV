@@ -47,7 +47,8 @@ async function leerPagina(page, ruta) {
     return {
       errores, carteles,
       traducciones: todos('[data-alt-id]').map(el => [el.id, el.dataset.altId]),
-      fotos: todos('.district-viewer img[data-src]').map(img => img.dataset.src),
+      fotos: todos('.district-viewer img[data-src]').flatMap(({ dataset }) =>
+        [dataset.src, dataset.bg, dataset.bgSmall].filter(Boolean)),
       estilos: todos('link[rel="stylesheet"]').map(link => link.getAttribute('href')),
       modulos: todos('script[type="module"][src]').map(script => script.getAttribute('src')),
     };
@@ -149,8 +150,41 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
       }
     });
 
+    test('fondos móviles y original del visor en la primera visita', async ({ page, browserName }) => {
+      await page.setViewportSize({ width: 390, height: 680 });
+      const fotos = [];
+      page.on('response', response => {
+        const path = new URL(response.url()).pathname;
+        if (path.startsWith('/assets/barrio/')) fotos.push(path.slice(1));
+      });
+      await page.goto(ruta);
+      const iniciales = await page.locator('.hero .district-open, .project-grid article').evaluateAll(items =>
+        items.slice(0, 2).map(item => {
+          const { src, bgSmall } = document.getElementById(item.dataset.photo).querySelector('img').dataset;
+          return { src, bgSmall };
+        }));
+      await expect(page.locator('#intro')).toBeHidden({ timeout: 10000 });
+      await expect.poll(() => new Set(fotos).size).toBe(2);
+      // WebKit en Windows puede elegir el JPEG de respaldo.
+      for (const { src, bgSmall } of iniciales) {
+        if (browserName === 'chromium') expect(fotos).toContain(bgSmall);
+        else expect(fotos.some(foto => foto === bgSmall || foto === src)).toBeTruthy();
+      }
+      await page.locator('.hero .district-open').press('Enter');
+      const original = page.locator('.district-viewer figure:visible img');
+      await expect(original).toHaveAttribute('src', iniciales[0].src);
+      await original.evaluate(img => img.decode());
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.hero .district-open')).toBeFocused();
+    });
+
     test('lista y fichas con movimiento reducido', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      const fondos = new Set();
+      page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path.startsWith('/assets/barrio/')) fondos.add(path.slice(1));
+      });
       const recorrido = await paradas(page);
       await page.goto(ruta + '#' + proyectos);
       await expect(page.locator('.walk-nav')).toBeHidden();
@@ -169,6 +203,12 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
         await expect(enlace).toBeFocused();
         await expect(page).toHaveURL(ruta + '#' + proyectos);
       }
+      const fachada = await page.locator('.hero .district-open').evaluate(button => {
+        const { src, bg, bgSmall } = document.getElementById(button.dataset.photo).querySelector('img').dataset;
+        return [src, bg, bgSmall];
+      });
+      expect(fondos.size).toBe(1);
+      expect(fachada).toContain([...fondos][0]);
     });
 
     test('desplazamiento nativo y URL sin entradas adicionales', async ({ page }) => {

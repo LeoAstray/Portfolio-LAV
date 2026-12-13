@@ -40,12 +40,19 @@ import { updateLinks } from './idioma.js?v=3';
     return scene;
   });
 
-  // La opacidad cero no evita la descarga. Asigna el fondo original solo al
-  // acercarse a la parada y consérvalo para los giros en sentido inverso.
+  // El visor conserva el JPEG original. Solo se preparan las escenas cercanas.
+  const imageSet = CSS.supports('background-image', 'image-set(url("") type("image/avif"))');
+  const url = file => `url("${new URL(file, document.baseURI).href}")`;
   function prepareScene(index) {
     const scene = scenes[index];
-    if (!scene || scene.style.backgroundImage) return;
-    scene.style.backgroundImage = `url("${photos[index].dataset.src}")`;
+    if (!scene || scene.style.getPropertyValue('--photo')) return;
+    const { src, bg, bgSmall } = photos[index].dataset;
+    // Las variables se consumen desde styles/, pero las rutas nacen en el HTML.
+    const original = url(src);
+    const background = file => file && imageSet
+      ? `image-set(${url(file)} type("image/avif"), ${original})` : original;
+    scene.style.setProperty('--photo', background(bg));
+    if (bgSmall) scene.style.setProperty('--photo-small', background(bgSmall));
   }
 
   walk.style.setProperty('--count', posters.length);
@@ -72,7 +79,7 @@ import { updateLinks } from './idioma.js?v=3';
     if (activeStop === index) return;
     activeStop = index;
     prepareScene(index);
-    prepareScene(index + 1);
+    if (index || !deferFirstPoster) prepareScene(index + 1);
     prepareScene(index - 1);
     if (index) stopWallPainting?.();
     wall.inert = index !== 0;
@@ -97,6 +104,7 @@ import { updateLinks } from './idioma.js?v=3';
     if (!running) return;
     // La distancia normalizada sincroniza cámara, carteles y navegación.
     const distance = (scrollY - top + pin) / step;
+    if (distance > 0 && activeStop === 0 && deferFirstPoster) prepareScene(1);
     if (activeStop != null && (distance > stops.length + 1.2 || distance < -1)) return;
     const approach = between(distance, 0, .9);
     // Cada tramo mantiene la misma pausa al llegar, también en sentido inverso.
@@ -146,6 +154,16 @@ import { updateLinks } from './idioma.js?v=3';
   function requestDraw() {
     if (running && !frame) frame = requestAnimationFrame(draw);
   }
+
+  // Reserva el inicio para la fachada. Si hay un gesto antes, moveTo o draw
+  // preparan la primera foto sin esperar a que termine este plazo.
+  let deferFirstPoster = true;
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      deferFirstPoster = false;
+      if (running && activeStop === 0) prepareScene(1);
+    }, 1000);
+  }, { once: true });
 
   function measure() {
     if (!running) return;
@@ -246,6 +264,7 @@ import { updateLinks } from './idioma.js?v=3';
   }
 
   function moveTo(target, navigation = false, finish) {
+    if (activeStop === 0) prepareScene(1);
     const from = scrollY;
     target = Math.min(target, document.documentElement.scrollHeight - innerHeight);
     const distance = Math.abs(target - from);
