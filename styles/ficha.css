@@ -75,6 +75,30 @@
   text-transform: uppercase;
   margin: 1.15rem 0 .4rem;
 }
+.sheet-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+  margin-top: .65rem;
+  font-size: .88rem;
+}
+.sheet-share button {
+  min-height: 2.75rem;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline 2px #c75938;
+  text-underline-offset: .25em;
+  font-weight: 700;
+}
+.sheet-share input {
+  width: 100%;
+  min-width: 0;
+  padding: .5rem;
+  font: inherit;
+}
 .sheet-actions {
   display: flex;
   flex-wrap: wrap;

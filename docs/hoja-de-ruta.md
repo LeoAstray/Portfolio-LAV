@@ -134,19 +134,25 @@ Después del [despliegue de 827ee7b](https://github.com/LeoAstray/Portfolio-LAV/
 
 Quedan la comprobación manual con el zoom propio del navegador y la escucha con lector de pantalla siguiendo la [guía de continuidad](continuidad.md#revisión-de-accesibilidad). Las pruebas automáticas por sí solas no acreditan la conformidad WCAG 2.2 AA.
 
-### 4.5. Verificada en local · SEO técnico e internacionalización
+### 4.5. Verificada en producción · SEO técnico e internacionalización
 
 Las dos páginas incluyen el perfil profesional en el título y las mismas alternativas absolutas y recíprocas en `hreflang`. El [sitemap](../sitemap.xml) recoge las dos canónicas. El JSON-LD identifica cada página como `ProfilePage` y comparte la misma entidad `Person` con el nombre, el cargo localizado, el retrato y los perfiles públicos de Leo.
 
 Se contrastaron los tipos y propiedades con el vocabulario de Schema.org. El perfil de [GitHub](https://github.com/LeoAstray) enlaza al mismo identificador que figura en el [perfil público de LinkedIn](https://es.linkedin.com/in/l-a-villanueva), cuyo nombre se comprobó en la versión indexada. Ambos enlaces están en `sameAs`.
 
-Lighthouse 13.8.0 obtuvo 100 en SEO en las dos páginas locales, tanto en móvil como en escritorio, frente a los 91 de la auditoría inicial. Pasaron las 40 pruebas seleccionadas de SEO, recursos, destinos, cambio de idioma y CV en Chrome, Firefox, WebKit y Edge. Las [pruebas sin JavaScript](../tests/seo.spec.js) comprueban sitemap, canónicas, alternativas, títulos, perfil, Open Graph, Twitter y las imágenes de 1200 × 630 px. Tras publicar, comprobar las dos URL, el sitemap y las tarjetas sociales, validar el marcado público y repetir Lighthouse antes de continuar con la 4.6.
+Lighthouse 13.8.0 obtuvo 100 en SEO en las dos páginas locales, tanto en móvil como en escritorio, frente a los 91 de la auditoría inicial. Pasaron las 40 pruebas seleccionadas de SEO, recursos, destinos, cambio de idioma y CV en Chrome, Firefox, WebKit y Edge. Las [pruebas sin JavaScript](../tests/seo.spec.js) comprueban sitemap, canónicas, alternativas, títulos, perfil, Open Graph, Twitter y las imágenes de 1200 × 630 px.
 
-### 4.6. Pendiente · Enlaces compartibles de proyectos
+Tras el [despliegue de 05850a5](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49161942404), las dos páginas y el [sitemap público](https://leoastray.github.io/Portfolio-LAV/sitemap.xml) coincidieron con el commit. Pasaron 12 pruebas sin JavaScript en Chrome, Firefox, WebKit y Edge, incluidas las tarjetas sociales y sus imágenes. Se contrastaron los dos JSON-LD publicados con Schema.org. Lighthouse SEO dio 100 en ambos idiomas y perfiles, móvil y escritorio.
 
-Permitir abrir, copiar y recargar enlaces localizados a cada ficha, incluida la API de cine. Conservar las anclas existentes y distinguir el acceso directo, el cartel y la galería.
+### 4.6. Verificada en local · Enlaces compartibles de proyectos
 
-Comprobar Atrás, Adelante, Escape y cierre con la cruz. Recuperar el contexto, el foco y la URL de origen en ambos idiomas, con la galería en mosaico y lista.
+Las cuatro fichas tienen [enlaces localizados](continuidad.md#enlaces-a-fichas) y un botón para copiarlos. Si el navegador bloquea la copia, la URL queda seleccionada. Se conservan las anclas de las secciones y los carteles. Al recargar se recupera el origen de la ficha. En una visita directa, al cerrar se muestra el cartel o la entrada de la API de cine en el mosaico.
+
+Pasaron las 168 pruebas en Chrome, Firefox, WebKit y Edge. Las 40 de [fichas](../tests/fichas.spec.js) cubren la apertura directa, la recarga, la copia con portapapeles simulado y su alternativa manual, Atrás, Adelante, Escape y la cruz. Se verificó el foco y la URL de regreso al cartel y a la galería en mosaico y lista, también con movimiento reducido.
+
+En Chrome a 390 × 680 se probaron los ocho enlaces con y sin movimiento reducido, la correspondencia entre idiomas y la vuelta al mural. Se comprobó el bote sobre 44 controles y enlaces por idioma y el cursor nativo con movimiento reducido. Se verificaron los cuatro repositorios públicos, la participación de Leo y los destinos de la guía de Spring y del código de la API de cine.
+
+Tras publicar la 4.6, abrir los enlaces en ambas URL de GitHub Pages, probar la copia en HTTPS y repetir la navegación desde cartel y galería antes de empezar la 4.7.
 
 ### 4.7. Pendiente · Integración continua y control de regresiones
 

@@ -51,10 +51,10 @@
   <link rel="stylesheet" href="styles/portfolio.css?v=8">
   <link rel="stylesheet" href="styles/recorrido.css?v=6">
   <link rel="stylesheet" href="styles/galeria.css?v=4">
-  <link rel="stylesheet" href="styles/ficha.css?v=4">
+  <link rel="stylesheet" href="styles/ficha.css?v=5">
   <link rel="stylesheet" href="styles/archivo.css?v=1">
   <link rel="stylesheet" href="styles/portada.css?v=1">
-  <script type="module" src="scripts/portfolio.js?v=14"></script>
+  <script type="module" src="scripts/portfolio.js?v=15"></script>
   <script>
     // Mantén el fondo del muro hasta que los módulos preparen la primera escena.
     if ('noModule' in HTMLScriptElement.prototype && !location.hash &&
@@ -353,7 +353,15 @@
     </div>
   </footer>
 
-  <dialog class="project-sheet" id="ficha-nodo-norte" aria-labelledby="nodo-title">
+  <template id="sheet-share">
+    <div class="sheet-share">
+      <button type="button" data-copied="Enlace copiado">Copiar enlace</button>
+      <span role="status"></span>
+      <input type="url" readonly hidden aria-label="Selecciona y copia el enlace del proyecto">
+    </div>
+  </template>
+
+  <dialog class="project-sheet" id="ficha-nodo-norte" data-alt-id="nodo-norte-details" aria-labelledby="nodo-title">
     <header class="district-header">
       <h2 id="nodo-title">Nodo Norte</h2>
       <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
@@ -382,7 +390,7 @@
     </div>
   </dialog>
 
-  <dialog class="project-sheet" id="ficha-lav" aria-labelledby="lav-title">
+  <dialog class="project-sheet" id="ficha-lav" data-alt-id="lav-details" aria-labelledby="lav-title">
     <header class="district-header">
       <h2 id="lav-title">Portfolio LAV</h2>
       <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
@@ -412,7 +420,7 @@
     </div>
   </dialog>
 
-  <dialog class="project-sheet" id="ficha-spring" aria-labelledby="spring-title">
+  <dialog class="project-sheet" id="ficha-spring" data-alt-id="spring-details" aria-labelledby="spring-title">
     <header class="district-header">
       <h2 id="spring-title">Spring Boot</h2>
       <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
@@ -444,7 +452,7 @@
     </div>
   </dialog>
 
-  <dialog class="project-sheet" id="ficha-api-cine" aria-labelledby="cinema-title">
+  <dialog class="project-sheet" id="ficha-api-cine" data-alt-id="cinema-api-details" aria-labelledby="cinema-title">
     <header class="district-header">
       <h2 id="cinema-title">API de cine</h2>
       <form method="dialog"><button class="district-close" aria-label="Cerrar ficha" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>

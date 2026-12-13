@@ -57,6 +57,21 @@ Si una sección tiene un identificador distinto en cada idioma, su `data-alt-id`
 
 La intro automática se reproduce en la primera visita de la sesión sin ancla. Para verla otra vez, usa «Repetir mural» o abre una sesión nueva sin fragmento de URL. El indicador está en `sessionStorage` con la clave `lav-mural-seen`. Con movimiento reducido se omite la intro. En pantallas bajas o con texto ampliado, el recorrido puede pasar a una lista para que todo siga siendo accesible.
 
+## Enlaces a fichas
+
+| Proyecto | Español | Inglés |
+| --- | --- | --- |
+| Nodo Norte | `/#ficha-nodo-norte` | `/en.html#nodo-norte-details` |
+| Portfolio LAV | `/#ficha-lav` | `/en.html#lav-details` |
+| Spring Boot | `/#ficha-spring` | `/en.html#spring-details` |
+| API de cine | `/#ficha-api-cine` | `/en.html#cinema-api-details` |
+
+El fragmento es el `id` del diálogo. Su `data-alt-id` apunta al diálogo del otro idioma. Los enlaces de la galería y del cartel usan ese mismo `id` local en `data-sheet` y mantienen el destino de código o demo en `href`. La plantilla `#sheet-share` aporta el botón y los mensajes traducidos.
+
+Al abrir una ficha desde la página, [ficha.js](../scripts/ficha.js) guarda el origen en la entrada del historial para recuperarlo tras recargar. El enlace compartido solo contiene la URL de la ficha. Al abrirlo en otra pestaña y cerrar, se vuelve al cartel correspondiente o, si no hay cartel, al proyecto en el mosaico. La copia automática requiere un contexto seguro, como HTTPS o localhost. Si el navegador no la permite, se muestra la URL seleccionada.
+
+Ejecuta `npm test -- fichas.spec.js` para comprobar los enlaces, la copia, la recarga y el historial en los cuatro navegadores. Las pruebas simulan el portapapeles para no modificar el del equipo.
+
 ## Fotografías y texturas
 
 En cada imagen del visor, `data-src` apunta al JPEG original. `data-bg` y `data-bg-small` indican los AVIF que se usan como fondos a tamaño completo y hasta 48 rem de ancho, respectivamente. Si se cambia la fachada, hay que revisar también las precargas de ambos HTML y `--facade` en [recorrido.css](../styles/recorrido.css). La precarga y el fondo deben seleccionar el mismo archivo. Las texturas se eligen en [portfolio.css](../styles/portfolio.css).
