@@ -83,7 +83,11 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
 
     async function comprobarParada(page, { indice, hash, nombre }, teclado = false) {
       await expect(page).toHaveURL(ruta + hash);
-      await expect(page.locator('.walk-stop').nth(indice)).toHaveId(hash.slice(1));
+      const parada = page.locator('.walk-stop').nth(indice);
+      await expect(parada).toHaveId(hash.slice(1));
+      // El cartel puede verse completo aunque el navegador haya parado a mitad de tramo.
+      await expect.poll(() => parada.evaluate(el => Math.abs(el.getBoundingClientRect().top)),
+        { message: `La parada ${hash} debe quedar alineada con el borde superior` }).toBeLessThanOrEqual(1);
       const activo = page.locator('.walk-map a[aria-current="step"]');
       await expect(activo).toHaveAttribute('href', hash);
       await expect(activo).toHaveText(nombre);
@@ -127,6 +131,9 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
         await page.goto(ruta + parada.hash);
         await comprobarParada(page, parada);
       }
+      await page.locator('.project-link:visible').press('ArrowRight');
+      await expect(page).toHaveURL(ruta + '#' + secciones[0]);
+      await expect(page.locator('.trajectory h2')).toBeFocused();
       if (idioma === 'en') {
         await page.goto('about:blank');
         await page.goto('/en.html#proyectos');

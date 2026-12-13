@@ -57,14 +57,17 @@ La intro automática se reproduce en la primera visita de la sesión sin ancla. 
 
 ## Pruebas automáticas de navegación e idiomas
 
-Para ejecutar [las pruebas](../tests/portfolio.spec.js) instala Node.js 20 o posterior con npm, Google Chrome estable y Python 3 (`python` en Windows, `python3` en macOS o Linux). Node.js y Chrome solo hacen falta para las pruebas. Desde la raíz de una copia limpia, con el puerto 8000 libre, ejecuta lo siguiente.
+Para ejecutar [las pruebas](../tests/portfolio.spec.js) instala Node.js 20 o posterior con npm y Python 3 (`python` en Windows, `python3` en macOS o Linux). La batería completa usa Google Chrome y Microsoft Edge estables instalados en el equipo, además de las versiones de Firefox y WebKit que descarga Playwright. La web sigue funcionando sin Node.js. Desde la raíz de una copia limpia, con el puerto 8000 libre, ejecuta lo siguiente.
 
 ```sh
 npm ci
+npx playwright install firefox webkit
 npm test
 ```
 
-En PowerShell puedes usar `npm.cmd` si está bloqueado `npm.ps1`. Repite `npm ci` cuando cambie el archivo de bloqueo. La [configuración de Playwright](../playwright.config.js) inicia el servidor local de Python, abre Chrome sin ventana y detiene el servidor al terminar. Para ver el recorrido, usa `npm test -- --headed`.
+En PowerShell puedes usar `npm.cmd` y `npx.cmd` si están bloqueados los scripts de PowerShell. Repite `npm ci` cuando cambie el archivo de bloqueo y la instalación de los navegadores cuando cambie Playwright. La [configuración de Playwright](../playwright.config.js) inicia el servidor local de Python, abre los navegadores sin ventana y detiene el servidor al terminar.
+
+Para una revisión rápida con el navegador de referencia basta con Chrome y `npm test -- --project=chrome` después de `npm ci`. Para aislar un fallo, sustituye `chrome` por `firefox`, `webkit` o `edge`. Añade `--headed` al final para ver la prueba en pantalla. WebKit permite comprobar el motor de Safari, pero la prueba en un dispositivo Apple sigue siendo independiente.
 
 Las pruebas leen el HTML original por HTTP antes de comprobar la navegación con JavaScript. Al añadir carteles, el orden y las anclas se deducen de los artículos de cada página. Si cambian las anclas de sección, revisa también la tabla anterior y los destinos esperados en `idiomas` dentro de las pruebas.
 

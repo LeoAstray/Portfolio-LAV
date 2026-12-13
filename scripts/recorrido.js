@@ -362,7 +362,8 @@ import { stopWallPainting } from './mural.js';
         !link?.matches('.topbar nav a, .walk-nav a, .walk-start, .hero-copy .button-primary, .sheet-demo[href^="#"]') ||
         event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    navigateTo(link, event.detail === 0);
+    // Firefox también envía detail=1 al activar un enlace con Enter.
+    navigateTo(link, event.pointerType === '' || event.detail === 0);
   });
 
   window.addEventListener('pointerup', endDrag);
@@ -418,7 +419,7 @@ import { stopWallPainting } from './mural.js';
     streetScenes.hidden = start.hidden = nav.hidden = true;
   }
 
-  function setup() {
+  function setup(initial = false) {
     if (!enabled.matches) { disable(); return; }
     running = true;
     walk.classList.add('is-on');
@@ -432,11 +433,18 @@ import { stopWallPainting } from './mural.js';
     if (!running) return;
     // Un enlace directo puede saltarse varias paradas al restaurar el scroll.
     const destination = ids.indexOf(location.hash.slice(1));
-    if (destination >= 0) prepareScene(destination + 1);
+    if (destination >= 0) {
+      prepareScene(destination + 1);
+      // Firefox puede saltar al cartel antes de trasladar su id a la parada.
+      // Respeta la posición restaurada por el historial y los cambios de movimiento.
+      if (initial && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        stops[destination].scrollIntoView({ behavior: 'instant' });
+      }
+    }
     [header, view, projects, ...posters].forEach(item => observer.observe(item));
     draw();
   }
-  enabled.addEventListener('change', setup);
+  enabled.addEventListener('change', () => setup());
   window.addEventListener('scroll', requestDraw, { passive: true });
-  setup();
+  setup(true);
 })();

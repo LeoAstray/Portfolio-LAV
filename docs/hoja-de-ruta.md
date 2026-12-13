@@ -4,7 +4,7 @@ El objetivo es que quien visite el sitio pueda identificar el perfil de Leo, con
 
 ## Punto de partida
 
-Las fases 1, 2 y 3 están completas. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio, dónde está cada función y cómo ejecutar las pruebas automáticas. Las comprobaciones manuales de cada entrega se conservan para futuras revisiones.
+Las fases 1, 2 y 3 están completas. La fase 4 empieza por la compatibilidad del recorrido. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio, dónde está cada función y cómo ejecutar las pruebas automáticas. Las comprobaciones manuales de cada entrega se conservan para futuras revisiones.
 
 ## 1. Navegación del recorrido
 
@@ -67,3 +67,61 @@ La [batería de Playwright](../tests/portfolio.spec.js) cubre los siguientes cas
 Verificación local en una copia limpia con `npm ci` y `npm test`. Pasaron las 13 pruebas en Chrome, incluido el recorrido de ida y vuelta a 1280 × 900 y 390 × 680, la redirección de `en.html#proyectos` y la recuperación del foco al cerrar cada ficha con movimiento reducido. Al sustituir la foto de LAV por `foto-ausente` en la copia inglesa, solo falló EN y el mensaje identificó el cartel `lav`, su atributo `data-photo` y la figura con imagen que faltaba.
 
 Siguiente paso al modificar la web. Repetir las [pruebas automáticas](continuidad.md#pruebas-automáticas-de-navegación-e-idiomas) y las comprobaciones manuales de las interacciones afectadas. No quedan tareas pendientes en la fase 3.
+
+## 4. En curso · Calidad, compatibilidad y posicionamiento profesional
+
+El objetivo es que cualquier visitante pueda consultar, compartir y valorar mi trabajo desde los principales navegadores, conservando el mural, los carteles y la identidad de A Coruña.
+
+### 4.1. Verificada en local · Compatibilidad del recorrido
+
+La auditoría de `0b4438b` pasó 46 de 52 pruebas. En Firefox, Enter dejaba el foco fuera de Nodo Norte y el enlace directo a `#lav` mostraba Spring Boot. El recorrido ahora reconoce la activación con teclado aunque Firefox envíe `detail=1` y alinea el enlace inicial al trasladar el identificador del cartel a su parada. Se mantienen los tiempos del menú y se respeta la restauración del historial.
+
+Verificación local del 13 de diciembre de 2026. Pasaron 52 de 52 pruebas con `npm test`, 13 en cada navegador (Chrome, Firefox, WebKit y Edge). Se comprobó en ambos idiomas el foco de ida y vuelta a 1280 y 390 px, la URL, el mapa y el cartel. Las pruebas ahora comprueban también la alineación de las paradas y la salida con flecha derecha hacia Experiencia. Se amplió la cola del servidor local de pruebas tras reproducir rechazos de conexión al cargar módulos en paralelo.
+
+Comprobación adicional a 390 × 680 en los cuatro navegadores y ambos idiomas. Abrir cada cartel por enlace directo, tocar el botón de la foto, verificar la imagen del visor, cerrar con Escape y comprobar la lista con movimiento reducido al entrar por `#lav`.
+
+Siguiente paso tras publicar. Verificar [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html), especialmente en Firefox. Entrar con Enter, avanzar y volver con las flechas, abrir `#lav` directamente y confirmar el cartel, la foto y el paso activo. Después, continuar con la entrega 4.2.
+
+### 4.2. Pendiente · Navegación y persistencia de la posición
+
+Sincronizar la URL al terminar el desplazamiento nativo, incluida la barra lateral. En la auditoría, Av Pág mostraba LAV y Fin llegaba al contacto sin actualizar el ancla del primer cartel. Mantener la sección al cambiar de idioma en ambos sentidos, leyendo el destino localizado de cada página.
+
+Probar Av Pág, Re Pág, Inicio, Fin, Atrás y Adelante. Al copiar y abrir la URL debe recuperarse la posición correspondiente sin crear entradas innecesarias en el historial. Conservar una parada por gesto de rueda o táctil y ampliar las pruebas automáticas.
+
+### 4.3. Pendiente · Rendimiento móvil
+
+Priorizar la fachada desde el HTML, revisar cuándo se carga A Falperra y comparar tamaños adaptables, WebP y AVIF para los fondos. Evaluar las texturas de papel y hormigón. Conservar originales, créditos y calidad visual. Revisar la primera visita, la vuelta, los enlaces directos, el visor y el movimiento reducido.
+
+Repetir Lighthouse en ambas URL en condiciones comparables y registrar medianas de al menos tres ejecuciones por perfil. La referencia inicial es de laboratorio, sin datos de usuarios reales.
+
+| Métrica | Auditoría ES / EN | Objetivo por idioma |
+| --- | --- | --- |
+| Rendimiento móvil | 87 / 92 | ≥ 95 |
+| Rendimiento de escritorio | 100 / 100 | ≥ 98 |
+| LCP móvil | 4,1 s / 3,3 s | ≤ 2,5 s |
+| Transferencia inicial | 1,11 MiB aprox. | ≤ 800 KiB |
+| CLS móvil | 0 / 0 | ≤ 0,05 |
+
+### 4.4. Pendiente · Accesibilidad y revisión WCAG 2.2 AA
+
+Incluir ES y EN en el nombre accesible del selector y revisar la visibilidad y recuperación del foco. Integrar axe-core en las pruebas de portada, recorrido, galería, visor y fichas. Resolver o justificar cada aviso.
+
+Documentar las comprobaciones manuales con teclado, ampliación de texto, zoom y lectores de pantalla, incluidos los gráficos y controles interactivos. Verificar las funciones esenciales sin ratón y con movimiento reducido.
+
+### 4.5. Pendiente · SEO técnico e internacionalización
+
+Usar URL absolutas y recíprocas en `hreflang`, localizar los títulos con el perfil profesional, añadir un sitemap y validar datos estructurados de `Person` y `ProfilePage` con información verificable. Revisar los perfiles públicos antes de incluirlos en `sameAs`.
+
+Objetivo de Lighthouse SEO de 100 en ambos idiomas, frente a 91 en la auditoría. Comprobar sin JavaScript las canónicas, las alternativas y los metadatos. Verificar las tarjetas sociales después de publicar.
+
+### 4.6. Pendiente · Enlaces compartibles de proyectos
+
+Permitir abrir, copiar y recargar enlaces localizados a cada ficha, incluida la API de cine. Conservar las anclas existentes y distinguir el acceso directo, el cartel y la galería.
+
+Comprobar Atrás, Adelante, Escape y cierre con la cruz. Recuperar el contexto, el foco y la URL de origen en ambos idiomas, con la galería en mosaico y lista.
+
+### 4.7. Pendiente · Integración continua y control de regresiones
+
+Configurar GitHub Actions para ejecutar las pruebas de navegación y accesibilidad y revisar recursos, metadatos, referencias internas y rendimiento en cada actualización configurada. Identificar navegador, idioma, elemento y resultado esperado en los fallos.
+
+Documentar en la guía cómo repetir las comprobaciones desde otro equipo. Verificar una ejecución correcta y un fallo controlado. Mantener la web estática sin depender de Node.js para visitarla y sin automatizar commits ni decisiones de publicación.
