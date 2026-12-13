@@ -95,6 +95,14 @@ Repite estas comprobaciones en ambos idiomas y anota navegador, dispositivo, res
 4. Amplía la fuente predeterminada de 16 a 32 px. Por separado, con una ventana de 1280 × 800, prueba el zoom del navegador al 200 % y al 400 %. Comprueba que puedes leer sin desplazamiento horizontal, llegar a los enlaces y cerrar los diálogos sin que el encabezado tape el foco.
 5. Con NVDA en Firefox o VoiceOver en Safari, recorre encabezados, regiones y controles. Escucha el idioma actual, el nombre del mural, sus instrucciones y la confirmación de borrado. En Experiencia comprueba que se entienden las etiquetas antes y después, 5 h y 30 min y el ahorro diario sin depender de las barras. Comprueba los anuncios de foto, tinta, vista y captura seleccionadas, el nombre de cada diálogo y la vuelta al control de origen. Registra el lector y su versión.
 
+## SEO e idiomas
+
+Las canónicas de español e inglés son la raíz pública y `en.html`. En el `head` de cada HTML, los dos enlaces `alternate` apuntan a esas mismas URL absolutas. Los enlaces del selector siguen siendo relativos para funcionar también en local. El [sitemap](../sitemap.xml) incluye las dos páginas sin fragmentos.
+
+El JSON-LD de cada página describe un `ProfilePage` en su idioma. Ambos identifican a Leo con el mismo `@id` de `Person`. Si cambia el perfil profesional, revisa el texto de portada, el título, las tarjetas sociales y `jobTitle` en cada idioma. Incluye en `sameAs` solo perfiles públicos verificados.
+
+Ejecuta `npm test -- seo.spec.js` para comprobar el HTML sin JavaScript, las URL, el perfil, las imágenes de las tarjetas y el sitemap. Si cambia el dominio o la ruta de publicación, actualiza ambos HTML, el XML y la referencia de las [pruebas de SEO](../tests/seo.spec.js). Tras publicar, comprueba los metadatos de cada URL pública, las dos imágenes y la puntuación SEO en Lighthouse.
+
 ## Publicación y cambio de equipo
 
 El [repositorio](https://github.com/LeoAstray/Portfolio-LAV) es público. Para publicar necesitas acceso de escritura con tu cuenta de GitHub en el nuevo dispositivo. La autenticación se configura allí, fuera del repositorio.

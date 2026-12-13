@@ -116,7 +116,7 @@ Verificación en GitHub Pages del 13 de diciembre de 2026. Los HTML en [español
 
 Medianas públicas de tres ejecuciones de Lighthouse por idioma y perfil. En móvil se obtuvo 100 / 100 de rendimiento, LCP de 1,83 / 1,69 s, transferencia de 460 / 460 KiB y CLS de 0 / 0. En escritorio se obtuvo 100 / 100 y LCP de 0,46 / 0,46 s. Se cumplieron todos los objetivos de laboratorio.
 
-### 4.4. En revisión · Accesibilidad WCAG 2.2 AA
+### 4.4. Pruebas automáticas verificadas en producción · Accesibilidad WCAG 2.2 AA
 
 El nombre accesible del selector empieza por ES o EN. El foco de los botones de los diálogos tiene un contorno oscuro con separación clara. Al cambiar de foto con flechas el botón activo puede desplazarse hasta quedar visible. El visor usa la devolución de foco nativa del diálogo, como las fichas. Se ajustaron los carteles y los diálogos para texto grande y las cabeceras dejan de ser fijas cuando queda poco espacio.
 
@@ -130,13 +130,17 @@ En Chrome se simuló el espacio disponible al 200 % y al 400 % de zoom con 640 �
 
 La ejecución final de Playwright pasó las 116 pruebas en Chrome, Firefox, WebKit y Edge, sin infracciones detectadas por las reglas de axe ejecutadas. La primera ejecución completa detectó en Edge una pérdida de foco al pasar del visor al primer cartel. Tras retirar la segunda asignación de foco al cerrar, la secuencia rápida pasó cinco veces por idioma. En el árbol de accesibilidad se comprobaron el nombre del muro, las etiquetas y valores del gráfico y el ahorro diario.
 
-Quedan la comprobación manual con el zoom propio del navegador y la escucha con lector de pantalla siguiendo la [guía de continuidad](continuidad.md#revisión-de-accesibilidad). Tras publicar, revisar ambas URL y los cambios de idioma antes de cerrar la 4.4 y pasar a la 4.5.
+Después del [despliegue de 827ee7b](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49161007766) se compararon los dos HTML, los cinco estilos y los dos módulos modificados con el commit. Pasaron 20 pruebas en producción entre Chrome, Firefox, WebKit y Edge. Se comprobó el teclado, el movimiento reducido, el foco, las vistas con axe y el cambio de idioma en ambos sentidos.
 
-### 4.5. Pendiente · SEO técnico e internacionalización
+Quedan la comprobación manual con el zoom propio del navegador y la escucha con lector de pantalla siguiendo la [guía de continuidad](continuidad.md#revisión-de-accesibilidad). Las pruebas automáticas por sí solas no acreditan la conformidad WCAG 2.2 AA.
 
-Usar URL absolutas y recíprocas en `hreflang`, localizar los títulos con el perfil profesional, añadir un sitemap y validar datos estructurados de `Person` y `ProfilePage` con información verificable. Revisar los perfiles públicos antes de incluirlos en `sameAs`.
+### 4.5. Verificada en local · SEO técnico e internacionalización
 
-Objetivo de Lighthouse SEO de 100 en ambos idiomas, frente a 91 en la auditoría. Comprobar sin JavaScript las canónicas, las alternativas y los metadatos. Verificar las tarjetas sociales después de publicar.
+Las dos páginas incluyen el perfil profesional en el título y las mismas alternativas absolutas y recíprocas en `hreflang`. El [sitemap](../sitemap.xml) recoge las dos canónicas. El JSON-LD identifica cada página como `ProfilePage` y comparte la misma entidad `Person` con el nombre, el cargo localizado, el retrato y los perfiles públicos de Leo.
+
+Se contrastaron los tipos y propiedades con el vocabulario de Schema.org. El perfil de [GitHub](https://github.com/LeoAstray) enlaza al mismo identificador que figura en el [perfil público de LinkedIn](https://es.linkedin.com/in/l-a-villanueva), cuyo nombre se comprobó en la versión indexada. Ambos enlaces están en `sameAs`.
+
+Lighthouse 13.8.0 obtuvo 100 en SEO en las dos páginas locales, tanto en móvil como en escritorio, frente a los 91 de la auditoría inicial. Pasaron las 40 pruebas seleccionadas de SEO, recursos, destinos, cambio de idioma y CV en Chrome, Firefox, WebKit y Edge. Las [pruebas sin JavaScript](../tests/seo.spec.js) comprueban sitemap, canónicas, alternativas, títulos, perfil, Open Graph, Twitter y las imágenes de 1200 × 630 px. Tras publicar, comprobar las dos URL, el sitemap y las tarjetas sociales, validar el marcado público y repetir Lighthouse antes de continuar con la 4.6.
 
 ### 4.6. Pendiente · Enlaces compartibles de proyectos
 
