@@ -65,9 +65,9 @@ Los AVIF ya están en el repositorio. Se generaron con Sharp 0.35.6 fuera del pr
 
 Para comprobar la carga, abre la pestaña Red sin caché, filtra por `assets/barrio/` y entra sin ancla. Debe aparecer una sola fachada y después A Falperra. Con movimiento reducido solo se descarga la fachada. Al abrir una foto desde el visor se solicita el JPEG original.
 
-## Pruebas automáticas de navegación e idiomas
+## Pruebas automáticas de navegación, idiomas y accesibilidad
 
-Para ejecutar [las pruebas](../tests/portfolio.spec.js) instala Node.js 20 o posterior con npm y Python 3 (`python` en Windows, `python3` en macOS o Linux). La batería completa usa Google Chrome y Microsoft Edge estables instalados en el equipo, además de las versiones de Firefox y WebKit que descarga Playwright. La web sigue funcionando sin Node.js. Desde la raíz de una copia limpia, con el puerto 8000 libre, ejecuta lo siguiente.
+Para ejecutar [las pruebas](../tests/portfolio.spec.js) instala Node.js 22.12 o posterior con npm y Python 3 (`python` en Windows, `python3` en macOS o Linux). La versión de Node.js la requiere `@axe-core/playwright`. La batería completa usa Google Chrome y Microsoft Edge estables instalados en el equipo, además de las versiones de Firefox y WebKit que descarga Playwright. La web sigue funcionando sin Node.js. Desde la raíz de una copia limpia, con el puerto 8000 libre, ejecuta lo siguiente.
 
 ```sh
 npm ci
@@ -82,6 +82,18 @@ Para una revisión rápida con el navegador de referencia basta con Chrome y `np
 Las pruebas leen el HTML original por HTTP antes de comprobar la navegación con JavaScript. Al añadir carteles, el orden y las anclas se deducen de los artículos de cada página. Si cambian las anclas de sección, revisa también la tabla anterior y los destinos esperados en `idiomas` dentro de las pruebas.
 
 Para reproducir el fallo de control, en una copia temporal cambia solo en `en.html` el atributo del cartel LAV a `data-photo="foto-ausente"`. Ejecuta `npm test -- --grep "destinos del HTML"`. Debe pasar ES y fallar EN indicando el cartel, la referencia y el destino esperado. Restaura la copia antes de repetir la batería completa.
+
+## Revisión de accesibilidad
+
+Ejecuta `npm test -- accesibilidad` para aislar [estas pruebas](../tests/accesibilidad.spec.js). Con `npm test -- accesibilidad --reporter=html` puedes consultar las anotaciones «Revisión manual» de cada navegador. axe se ejecuta en las pruebas y no se descarga al visitar la web. Los fallos indican vista, regla y selector. Las comprobaciones incompletas requieren revisión, sobre todo cuando hay fotos o texturas bajo el texto.
+
+Repite estas comprobaciones en ambos idiomas y anota navegador, dispositivo, resultado y cualquier bloqueo en la hoja de ruta.
+
+1. Sin ratón, usa Tab y Mayús+Tab desde «Saltar al contenido». Comprueba que ves el foco completo, también al volver hacia arriba. Abre el selector y ciérralo con Escape. Prueba la intro, el sonido inicialmente apagado y la repetición del mural.
+2. Selecciona tinta, mueve el aerosol con las flechas, mantén Espacio para pintar y borra los trazos. Repite con movimiento reducido y comprueba la lista de proyectos, sin giro ni intro automática.
+3. Abre el visor, cambia de foto con las flechas y cierra con Escape. Prueba cada ficha desde el cartel y desde la galería cuando exista. Alterna mosaico y lista. Usa tanto la cruz como Escape y comprueba el retorno al enlace de origen y la URL.
+4. Amplía la fuente predeterminada de 16 a 32 px. Por separado, con una ventana de 1280 × 800, prueba el zoom del navegador al 200 % y al 400 %. Comprueba que puedes leer sin desplazamiento horizontal, llegar a los enlaces y cerrar los diálogos sin que el encabezado tape el foco.
+5. Con NVDA en Firefox o VoiceOver en Safari, recorre encabezados, regiones y controles. Escucha el idioma actual, el nombre del mural, sus instrucciones y la confirmación de borrado. En Experiencia comprueba que se entienden las etiquetas antes y después, 5 h y 30 min y el ahorro diario sin depender de las barras. Comprueba los anuncios de foto, tinta, vista y captura seleccionadas, el nombre de cada diálogo y la vuelta al control de origen. Registra el lector y su versión.
 
 ## Publicación y cambio de equipo
 

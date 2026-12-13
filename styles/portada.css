@@ -69,6 +69,20 @@
     padding-inline: .35rem;
   }
 }
+/* Con fuente ampliada puede quedar menos de 20 rem incluso en móvil. */
+@media (width < 20rem) {
+  .topbar-inner, .topbar nav, .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .header-actions { max-width: 100%; }
+  .hero h1, .marked-heading { font-size: 13vw; }
+  .project-title { flex-wrap: wrap; }
+  .order-time dl { grid-template-columns: 1fr; }
+  .contact-bottom { display: flex; }
+  body { overflow-wrap: anywhere; }
+}
 @media (max-width: 32rem) and (max-height: 50rem) {
   .topbar-inner {
     padding-block: .25rem .1rem;

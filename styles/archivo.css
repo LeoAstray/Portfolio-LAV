@@ -3,6 +3,7 @@
   color: #ff986f;
 }
 .project-archive {
+  overflow-wrap: anywhere;
   width: min(94vw, 72rem);
   max-height: 94dvh;
   margin: auto;
@@ -34,6 +35,7 @@
   font-weight: 700;
 }
 .archive-tools {
+  flex-wrap: wrap;
   justify-content: space-between;
   margin-block: .9rem 1.15rem;
 }
@@ -121,6 +123,13 @@
 @media (max-width: 38rem) {
   .archive-works { grid-template-columns: 1fr; }
   .archive-tools { font-size: .85rem; }
+}
+@media (width < 20rem) {
+  .archive-works a { grid-template-columns: auto 1fr; }
+  .work-open { grid-column: 2; }
+}
+@media (height < 28rem), (width < 20rem) {
+  .project-archive .district-header { position: static; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .project-archive[open] li {

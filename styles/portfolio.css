@@ -67,6 +67,13 @@ body.intro-active {
   outline: 2px solid currentColor;
   outline-offset: 5px;
 }
+/* El contorno sigue visible al invertir los colores del botón seleccionado. */
+.district-select button:focus-visible,
+.district-close:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--chalk);
+}
 [hidden] {
   display: none !important;
 }
@@ -1272,13 +1279,14 @@ ul, ol {
     background: linear-gradient(160deg, #141414de, #22222282 58%, #131313e6), var(--concrete) 57% center / cover;
   }
   .project-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.65rem;
   }
   .project-spring {
     margin: 0;
   }
   .project-poster {
+    min-height: 0;
     aspect-ratio: 1.5;
   }
   .story {

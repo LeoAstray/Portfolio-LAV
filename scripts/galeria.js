@@ -5,7 +5,6 @@
   const shots = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
   const status = viewer.querySelector('.district-status');
   let activeIndex = -1;
-  let previousFocus;
 
   function showPhoto(index) {
     if (activeIndex === index) return;
@@ -26,7 +25,9 @@
   document.querySelectorAll('.district-open').forEach(button => {
     button.hidden = false;
     button.addEventListener('click', () => {
-      previousFocus = button;
+      // El diálogo devuelve el foco al cerrar. Un manejador de "close"
+      // posterior podría quitárselo a quien ya haya pulsado otra tecla.
+      button.focus({ preventScroll: true });
       const index = shots.findIndex(photo => photo.id === button.dataset.photo);
       showPhoto(index < 0 ? 0 : index);
       viewer.showModal();
@@ -40,7 +41,6 @@
     const direction = event.key === 'ArrowRight' ? 1 : -1;
     const index = (activeIndex + direction + shots.length) % shots.length;
     showPhoto(index);
-    buttons[index].focus({ preventScroll: true });
+    buttons[index].focus();
   });
-  viewer.addEventListener('close', () => previousFocus?.focus({ preventScroll: true }));
 })();

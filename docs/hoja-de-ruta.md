@@ -92,7 +92,7 @@ Comprobaciones adicionales en Chrome en ambos idiomas. Al arrastrar la barra lat
 
 Verificación en producción del 13 de diciembre de 2026. Tras el [despliegue de `add75e7`](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49155074693), los dos HTML, los estilos `portfolio.css` y `recorrido.css` y los módulos de arranque, recorrido e idioma coincidieron con el commit. En [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html) se probaron Av Pág, Re Pág, Inicio, Fin, Atrás, Adelante y el cambio de idioma desde LAV y Experiencia en Chrome, Firefox, WebKit y Edge. En Chrome también se arrastró la barra lateral hasta LAV en ambos idiomas.
 
-### 4.3. Verificada en local · Rendimiento móvil
+### 4.3. Verificada en producción · Rendimiento móvil
 
 Las dos páginas priorizan la fachada desde el HTML. Las cuatro fotografías tienen versiones AVIF de 1280 y 1600 px de ancho. En la prueba de la fachada a 1280 px, WebP a calidad 78 ocupó 173.464 bytes y el AVIF elegido, 63.282 bytes. Las texturas de hormigón y papel pasan de 215.630 a 107.298 bytes en conjunto. El visor conserva los JPEG originales y sus créditos. Los navegadores sin soporte AVIF siguen usando los JPEG.
 
@@ -112,13 +112,25 @@ En escritorio la transferencia quedó en 588 KiB por idioma. En móvil el tiempo
 
 Pasaron las 100 pruebas de Playwright en Chrome, Firefox, WebKit y Edge. Se comprobó la selección de fondos en móvil, la apertura del original en el visor y la carga con movimiento reducido en los dos idiomas.
 
-Tras publicar la 4.3, repetir en GitHub Pages las tres mediciones por idioma y perfil y comprobar el primer giro, los enlaces directos, el visor y el movimiento reducido. Después, empezar la 4.4.
+Verificación en GitHub Pages del 13 de diciembre de 2026. Los HTML en [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html) coincidieron con `5dcd46b`. En Chrome a 390 × 680 se comprobó el primer giro, la entrada directa a los tres carteles, las cuatro fotos originales del visor y la carga exclusiva de la fachada con movimiento reducido.
 
-### 4.4. Pendiente · Accesibilidad y revisión WCAG 2.2 AA
+Medianas públicas de tres ejecuciones de Lighthouse por idioma y perfil. En móvil se obtuvo 100 / 100 de rendimiento, LCP de 1,83 / 1,69 s, transferencia de 460 / 460 KiB y CLS de 0 / 0. En escritorio se obtuvo 100 / 100 y LCP de 0,46 / 0,46 s. Se cumplieron todos los objetivos de laboratorio.
 
-Incluir ES y EN en el nombre accesible del selector y revisar la visibilidad y recuperación del foco. Integrar axe-core en las pruebas de portada, recorrido, galería, visor y fichas. Resolver o justificar cada aviso.
+### 4.4. En revisión · Accesibilidad WCAG 2.2 AA
 
-Documentar las comprobaciones manuales con teclado, ampliación de texto, zoom y lectores de pantalla, incluidos los gráficos y controles interactivos. Verificar las funciones esenciales sin ratón y con movimiento reducido.
+El nombre accesible del selector empieza por ES o EN. El foco de los botones de los diálogos tiene un contorno oscuro con separación clara. Al cambiar de foto con flechas el botón activo puede desplazarse hasta quedar visible. El visor usa la devolución de foco nativa del diálogo, como las fichas. Se ajustaron los carteles y los diálogos para texto grande y las cabeceras dejan de ser fijas cuando queda poco espacio.
+
+Las [pruebas de accesibilidad](../tests/accesibilidad.spec.js) ejecutan axe-core en portada, recorrido, visor, mosaico, lista, las cuatro fichas y la página con movimiento reducido. Comprueban también la interacción por teclado con el selector y el mural, las cifras del gráfico, las flechas y la recuperación del foco.
+
+El aviso de contraste del visor se produjo durante el fundido inicial. Se mide al terminar las animaciones finitas. Para los casos que axe deja sin determinar por el fondo se muestreó en Chrome el color bajo las letras visibles de la portada, los tres carteles, la galería y las fichas en ambos idiomas. La muestra no detectó problemas de contraste. Se conservan las anotaciones para revisar otros tamaños y estados.
+
+En Firefox con fuente predeterminada de 32 px se comprobó el ancho de la página, el visor, la galería y la primera ficha a 320 y 390 px en los dos idiomas. En Chrome se verificó el bote sobre 40 controles y enlaces por idioma, incluido el regreso desde las fichas a la galería y el cursor nativo con movimiento reducido.
+
+En Chrome se simuló el espacio disponible al 200 % y al 400 % de zoom con 640 × 400 y 320 × 200 píxeles CSS. El salto al contenido llevó a la acción principal y todos los diálogos permitieron cerrar con teclado sin desplazamiento horizontal. En Firefox con la fuente duplicada el selector quedó a la derecha del CV a 320, 390 y 1280 px.
+
+La ejecución final de Playwright pasó las 116 pruebas en Chrome, Firefox, WebKit y Edge, sin infracciones detectadas por las reglas de axe ejecutadas. La primera ejecución completa detectó en Edge una pérdida de foco al pasar del visor al primer cartel. Tras retirar la segunda asignación de foco al cerrar, la secuencia rápida pasó cinco veces por idioma. En el árbol de accesibilidad se comprobaron el nombre del muro, las etiquetas y valores del gráfico y el ahorro diario.
+
+Quedan la comprobación manual con el zoom propio del navegador y la escucha con lector de pantalla siguiendo la [guía de continuidad](continuidad.md#revisión-de-accesibilidad). Tras publicar, revisar ambas URL y los cambios de idioma antes de cerrar la 4.4 y pasar a la 4.5.
 
 ### 4.5. Pendiente · SEO técnico e internacionalización
 

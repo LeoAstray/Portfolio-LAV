@@ -4,4 +4,4 @@ import './revelado.js';
 import './cursor.js?v=2';
 import './recorrido.js?v=10';
 import './ficha.js?v=3';
-import './galeria.js?v=2';
+import './galeria.js?v=3';

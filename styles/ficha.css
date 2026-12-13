@@ -8,6 +8,7 @@
   text-underline-offset: .22em;
 }
 .project-sheet {
+  overflow-wrap: anywhere;
   width: min(68rem, 94vw);
   max-height: 92dvh;
   padding: clamp(1rem, 3vw, 2rem);
@@ -126,6 +127,9 @@
     flex: auto;
     padding-inline: .35rem;
   }
+}
+@media (height < 28rem), (width < 20rem) {
+  .project-sheet .district-header { position: static; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .project-sheet[open] .sheet-layout {
