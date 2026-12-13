@@ -46,6 +46,7 @@ async function leerPagina(page, ruta) {
     });
     return {
       errores, carteles,
+      traducciones: todos('[data-alt-id]').map(el => [el.id, el.dataset.altId]),
       fotos: todos('.district-viewer img[data-src]').map(img => img.dataset.src),
       estilos: todos('link[rel="stylesheet"]').map(link => link.getAttribute('href')),
       modulos: todos('script[type="module"][src]').map(script => script.getAttribute('src')),
@@ -62,6 +63,7 @@ test('ES y EN comparten rutas y versiones de estilos y módulos', async ({ page 
     for (const url of es[tipo]) expect((await page.request.get(url)).ok(), url).toBeTruthy();
   }
   expect(en.carteles.map(c => c.id)).toEqual(es.carteles.map(c => c.id));
+  expect(en.traducciones).toEqual(es.traducciones.map(([local, alternativo]) => [alternativo, local]));
 });
 
 for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(idiomas)) {
@@ -169,7 +171,92 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
       }
     });
 
-    test('descargas de CV y cambio de idioma', async ({ page }) => {
+    test('desplazamiento nativo y URL sin entradas adicionales', async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      const recorrido = await paradas(page);
+      await page.goto(ruta + recorrido[0].hash);
+      await comprobarParada(page, recorrido[0]);
+      const historial = await page.evaluate(() => history.length);
+      await page.keyboard.press('PageDown');
+      await expect(page).toHaveURL(ruta + recorrido[1].hash);
+      await expect(page.locator('.walk-map [aria-current]')).toHaveText(recorrido[1].nombre);
+      await page.keyboard.press('PageUp');
+      await expect(page).toHaveURL(ruta + recorrido[0].hash);
+      await page.keyboard.press('End');
+      await expect(page).toHaveURL(ruta + '#' + secciones.at(-1));
+      await page.keyboard.press('Home');
+      await expect(page).toHaveURL(ruta + '#' + inicio);
+      // Salto nativo sin pulsación ni rueda, como al mover la barra lateral.
+      await page.locator('.walk-stop').nth(1).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+      await comprobarParada(page, recorrido[1]);
+      expect(await page.evaluate(() => history.length)).toBe(historial);
+      const copia = page.url();
+      await page.goto('about:blank');
+      await page.goto(copia);
+      await comprobarParada(page, recorrido[1]);
+    });
+
+    test('Atrás y Adelante recuperan el cartel', async ({ page }) => {
+      const recorrido = await paradas(page);
+      await page.goto(ruta + '#' + inicio);
+      await page.locator('.hero-copy .button-primary').press('Enter');
+      await comprobarParada(page, recorrido[0], true);
+      await page.keyboard.press('ArrowRight');
+      await comprobarParada(page, recorrido[1], true);
+      await page.goBack();
+      await comprobarParada(page, recorrido[0]);
+      await page.goForward();
+      await comprobarParada(page, recorrido[1]);
+    });
+
+    test('una ráfaga de rueda avanza una sola parada', async ({ page }) => {
+      const recorrido = await paradas(page);
+      await page.goto(ruta + '#' + proyectos);
+      await comprobarParada(page, recorrido[0]);
+      await page.mouse.move(350, 350);
+      for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 350);
+      await comprobarParada(page, recorrido[1]);
+      await page.mouse.wheel(0, -350);
+      await comprobarParada(page, recorrido[0]);
+    });
+
+    test('selector en la lista móvil con movimiento reducido', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 680 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const recorrido = await paradas(page);
+      const otro = idioma === 'es' ? 'en' : 'es';
+      await page.goto(ruta + '#' + proyectos);
+      await page.locator('.project').nth(1).evaluate(el => el.scrollIntoView());
+      await expect(page).toHaveURL(ruta + recorrido[1].hash);
+      await page.locator('.language-picker summary').press('Enter');
+      await page.locator(`.language-picker a[hreflang="${otro}"]`).press('Enter');
+      await expect(page).toHaveURL(idiomas[otro].ruta + recorrido[1].hash);
+      await expect(page.locator(recorrido[1].hash)).toBeInViewport();
+    });
+
+    test('cambiar de idioma conserva cada destino', async ({ page }) => {
+      const otro = idioma === 'es' ? 'en' : 'es';
+      const destino = idiomas[otro];
+      const recorrido = await paradas(page);
+      const pares = [
+        [inicio, destino.inicio], [proyectos, destino.proyectos],
+        ...recorrido.slice(1).map(({ id }) => [id, id]),
+        ...secciones.map((id, i) => [id, destino.secciones[i]]),
+      ];
+      for (const [origen, traducido] of pares) {
+        await page.goto(ruta + '#' + origen);
+        const selector = page.locator('.language-picker summary');
+        await expect(selector).toBeInViewport();
+        await selector.click();
+        await page.locator(`.language-picker a[hreflang="${otro}"]`).click();
+        await expect(page).toHaveURL(destino.ruta + '#' + traducido);
+        await expect(page.locator('html')).toHaveAttribute('lang', otro);
+        await expect(page.locator('.language-picker [aria-current="page"]')).toHaveAttribute('lang', otro);
+        await expect(page.locator('#' + traducido)).toBeInViewport();
+      }
+    });
+
+    test('descargas de CV y selector junto al CV', async ({ page }) => {
       await page.goto(ruta + '#' + inicio);
       const codigo = idioma.toUpperCase();
       const pdf = `CV_${codigo}_Leo_Astray_Villanueva.pdf`;
@@ -183,12 +270,17 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
         expect(archivo.suggestedFilename()).toBe(pdf);
         expect(await archivo.failure()).toBeNull();
       }
-      const otro = idioma === 'es' ? 'en' : 'es';
-      await page.locator('.language-picker summary').click();
-      await page.locator(`.language-picker a[hreflang="${otro}"]`).click();
-      await expect(page).toHaveURL(idiomas[otro].ruta);
-      await expect(page.locator('html')).toHaveAttribute('lang', otro);
-      await expect(page.locator('.language-picker [aria-current="page"]')).toHaveAttribute('lang', otro);
+      await expect(page.locator('html')).toHaveAttribute('lang', idioma);
+      await expect(page.locator('.language-picker [aria-current="page"]')).toHaveAttribute('lang', idioma);
+      for (const width of [320, 390, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto('about:blank');
+        await page.goto(ruta + '#' + inicio);
+        const cv = await page.locator('.cv-link').boundingBox();
+        const selector = await page.locator('.language-picker summary').boundingBox();
+        expect(selector.x).toBeGreaterThanOrEqual(cv.x + cv.width);
+        expect(selector.x + selector.width).toBeLessThanOrEqual(width);
+      }
     });
   });
 }

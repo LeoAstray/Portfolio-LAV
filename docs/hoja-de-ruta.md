@@ -4,7 +4,7 @@ El objetivo es que quien visite el sitio pueda identificar el perfil de Leo, con
 
 ## Punto de partida
 
-Las fases 1, 2 y 3 están completas. La fase 4 empieza por la compatibilidad del recorrido. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio, dónde está cada función y cómo ejecutar las pruebas automáticas. Las comprobaciones manuales de cada entrega se conservan para futuras revisiones.
+Las fases 1, 2 y 3 están completas. La fase 4 está en curso. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio, dónde está cada función y cómo ejecutar las pruebas automáticas. Las comprobaciones manuales de cada entrega se conservan para futuras revisiones.
 
 ## 1. Navegación del recorrido
 
@@ -72,7 +72,7 @@ Siguiente paso al modificar la web. Repetir las [pruebas automáticas](continuid
 
 El objetivo es que cualquier visitante pueda consultar, compartir y valorar mi trabajo desde los principales navegadores, conservando el mural, los carteles y la identidad de A Coruña.
 
-### 4.1. Verificada en local · Compatibilidad del recorrido
+### 4.1. Verificada en producción · Compatibilidad del recorrido
 
 La auditoría de `0b4438b` pasó 46 de 52 pruebas. En Firefox, Enter dejaba el foco fuera de Nodo Norte y el enlace directo a `#lav` mostraba Spring Boot. El recorrido ahora reconoce la activación con teclado aunque Firefox envíe `detail=1` y alinea el enlace inicial al trasladar el identificador del cartel a su parada. Se mantienen los tiempos del menú y se respeta la restauración del historial.
 
@@ -80,13 +80,17 @@ Verificación local del 13 de diciembre de 2026. Pasaron 52 de 52 pruebas con `n
 
 Comprobación adicional a 390 × 680 en los cuatro navegadores y ambos idiomas. Abrir cada cartel por enlace directo, tocar el botón de la foto, verificar la imagen del visor, cerrar con Escape y comprobar la lista con movimiento reducido al entrar por `#lav`.
 
-Siguiente paso tras publicar. Verificar [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html), especialmente en Firefox. Entrar con Enter, avanzar y volver con las flechas, abrir `#lav` directamente y confirmar el cartel, la foto y el paso activo. Después, continuar con la entrega 4.2.
+Verificación en producción del 13 de diciembre de 2026. Tras el [despliegue de `a53e725`](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49153082727), los dos HTML, `portfolio.js?v=11` y `recorrido.js?v=8` coincidieron con el commit. En [español](https://leoastray.github.io/Portfolio-LAV/) e [inglés](https://leoastray.github.io/Portfolio-LAV/en.html) se comprobó en Chrome, Firefox, WebKit y Edge la entrada con Enter, el foco y la ida y vuelta con flechas. Al abrir `#lav` directamente, el cartel y el paso activo correspondían a LAV y el visor cargó la foto del local pintado.
 
-### 4.2. Pendiente · Navegación y persistencia de la posición
+### 4.2. Verificada en local · Navegación y persistencia de la posición
 
-Sincronizar la URL al terminar el desplazamiento nativo, incluida la barra lateral. En la auditoría, Av Pág mostraba LAV y Fin llegaba al contacto sin actualizar el ancla del primer cartel. Mantener la sección al cambiar de idioma en ambos sentidos, leyendo el destino localizado de cada página.
+La URL se actualiza al terminar el desplazamiento nativo sin añadir entradas al historial. En la auditoría, Av Pág mostraba LAV y Fin llegaba al contacto sin actualizar el ancla del primer cartel. El selector permanece accesible al bajar y conserva la sección o el cartel en ambos sentidos. Cada HTML indica las anclas del otro idioma. Al iniciar el recorrido se realinean también las secciones posteriores para que Firefox no salte de Experiencia o Formación al pie.
 
-Probar Av Pág, Re Pág, Inicio, Fin, Atrás y Adelante. Al copiar y abrir la URL debe recuperarse la posición correspondiente sin crear entradas innecesarias en el historial. Conservar una parada por gesto de rueda o táctil y ampliar las pruebas automáticas.
+Verificación local del 13 de diciembre de 2026. Pasaron 92 de 92 pruebas, 23 por navegador en Chrome, Firefox, WebKit y Edge. Se añadieron Av Pág, Re Pág, Inicio, Fin, reapertura de la URL, Atrás y Adelante, ráfagas de rueda, cambio de idioma desde los siete destinos y lista móvil con movimiento reducido. Tras ajustar el margen del selector, se repitieron las 24 pruebas de idiomas y CV sin fallos.
+
+Comprobaciones adicionales en Chrome en ambos idiomas. Al arrastrar la barra lateral hasta LAV coincidieron el mapa y la URL. En móvil emulado a 390 × 680 cada deslizamiento vertical y arrastre horizontal cambió una parada sin aumentar el historial. El selector quedó separado de los controles del recorrido a 320, 390, 820 y 1280 px y conservó LAV al cambiar de idioma.
+
+Siguiente paso tras publicar. Abrir las dos páginas públicas, comprobar Av Pág, Fin y la barra lateral, cambiar de idioma en ambos sentidos desde un cartel y una sección y revisar Atrás y Adelante. Después, iniciar la entrega 4.3.
 
 ### 4.3. Pendiente · Rendimiento móvil
 

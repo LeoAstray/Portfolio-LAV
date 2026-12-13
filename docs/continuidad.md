@@ -36,7 +36,7 @@ Las [reglas de mantenimiento](../AGENTS.md) recogen las decisiones que conviene 
 | Destacados | Los artículos de `.project-grid`, [recorrido.js](../scripts/recorrido.js) y [recorrido.css](../styles/recorrido.css) definen los carteles, los fondos y el mapa. |
 | Todos los proyectos | El diálogo `.project-archive` contiene el mosaico y la lista. Los enlaces `data-sheet` apuntan a las fichas. Véanse [ficha.js](../scripts/ficha.js), [ficha.css](../styles/ficha.css) y [archivo.css](../styles/archivo.css). |
 | Fotos del barrio | El diálogo `.district-viewer` incluye fuentes, licencias y rutas `data-src`. [galeria.js](../scripts/galeria.js) y [galeria.css](../styles/galeria.css) controlan el visor. Es independiente del archivo de proyectos. |
-| Idiomas | [idioma.js](../scripts/idioma.js) controla el selector y redirige anclas antiguas en inglés. La traducción se mantiene en los HTML. |
+| Idiomas | [idioma.js](../scripts/idioma.js) controla el selector y redirige anclas antiguas en inglés. [recorrido.js](../scripts/recorrido.js) lo importa antes de trasladar los identificadores a las paradas y actualiza los enlaces al cambiar el historial. |
 | Recursos | [assets](../assets/) contiene los archivos publicados. Las tarjetas para compartir son `assets/brand/portfolio-es.jpg` y `portfolio-en.jpg`. Son imágenes estáticas y no se regeneran al editar la portada. |
 
 ## Comprobaciones rápidas
@@ -52,6 +52,8 @@ Las [reglas de mantenimiento](../AGENTS.md) recogen las decisiones que conviene 
 | Contacto | `/#contacto` | `/en.html#contact` |
 
 Estas rutas son relativas a la raíz del servidor local. En GitHub Pages el sitio vive bajo `/Portfolio-LAV/`.
+
+Si una sección tiene un identificador distinto en cada idioma, su `data-alt-id` contiene el `id` de la otra página. Por ejemplo, `id="trayectoria" data-alt-id="experience"` en español y `id="experience" data-alt-id="trayectoria"` en inglés. Las anclas comunes como `lav` conservan su valor sin ese atributo. El selector conserva el destino al cambiar de idioma, no la distancia exacta en píxeles.
 
 La intro automática se reproduce en la primera visita de la sesión sin ancla. Para verla otra vez, usa «Repetir mural» o abre una sesión nueva sin fragmento de URL. El indicador está en `sessionStorage` con la clave `lav-mural-seen`. Con movimiento reducido se omite la intro. En pantallas bajas o con texto ampliado, el recorrido puede pasar a una lista para que todo siga siendo accesible.
 

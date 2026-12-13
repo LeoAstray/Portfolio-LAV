@@ -1,4 +1,5 @@
 import { stopWallPainting } from './mural.js';
+import { updateLinks } from './idioma.js?v=3';
 
 (() => {
   const walk = document.querySelector('.walk');
@@ -204,15 +205,44 @@ import { stopWallPainting } from './mural.js';
     if (target != null) moveTo(target);
   }
 
-  // Los gestos actualizan el enlace compartible sin llenar el historial de paradas.
+  // En la lista dos carteles pueden compartir fila. Conserva el enlace directo
+  // si apunta a esa fila y usa su primer cartel al llegar por desplazamiento.
+  function listHash(limit) {
+    if (projects.getBoundingClientRect().top > limit) return map[0].hash;
+    const row = posters.filter(poster => poster.getBoundingClientRect().top <= limit);
+    if (!row.length) return map[1].hash;
+    const top = row.at(-1).getBoundingClientRect().top;
+    const first = row.findIndex(poster => Math.abs(poster.getBoundingClientRect().top - top) < 2);
+    const current = ids.indexOf(location.hash.slice(1));
+    return map[1 + (current >= first && current < row.length ? current : first)].hash;
+  }
+
+  // El desplazamiento reemplaza la entrada actual. Solo los enlaces añaden historial.
   function syncLocation() {
-    if (!running || travel || drag?.moved) return;
+    if (travel || drag?.moved || document.querySelector('dialog[open]')) return;
     const max = document.documentElement.scrollHeight - innerHeight;
-    const section = sections.findLast(item => Math.min(max, item.getBoundingClientRect().top + scrollY) <= scrollY + 2);
-    const hash = section ? '#' + section.id : map[activeStop].hash;
-    if (location.hash !== hash && (location.hash || activeStop || section)) {
+    const limit = innerHeight * .3;
+    const section = sections.findLast(item => item.getBoundingClientRect().top <= limit);
+    // En pantallas altas, Formación y Contacto pueden compartir el último píxel.
+    const atBottom = scrollY >= max - 2;
+    const linked = document.getElementById(location.hash.slice(1));
+    if (atBottom && sections.includes(linked) && linked.getBoundingClientRect().top >= -2) return;
+    if (linked?.matches('main, h1, h2') && Math.abs(linked.getBoundingClientRect().top) <= 2) return;
+    const hash = atBottom ? '#' + sections.at(-1).id : section ? '#' + section.id
+      : running ? map[activeStop].hash : listHash(limit);
+    if (location.hash !== hash && (location.hash || hash !== map[0].hash)) {
       history.replaceState(history.state, '', hash);
+      updateLinks();
     }
+  }
+
+  // Av Pág, Inicio, Fin y la barra lateral no pasan por moveTo.
+  // Espera al final del desplazamiento para no guardar giros intermedios.
+  let scrollTimer;
+  function onScroll() {
+    requestDraw();
+    clearTimeout(scrollTimer);
+    if (!travel && !drag?.moved) scrollTimer = setTimeout(syncLocation, 150);
   }
 
   function moveTo(target, navigation = false, finish) {
@@ -345,7 +375,10 @@ import { stopWallPainting } from './mural.js';
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
     cancelTravel();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    if (location.hash !== link.hash) {
+      history.pushState(null, '', link.hash);
+      updateLinks();
+    }
     moveTo(scrollY + target.getBoundingClientRect().top, true, () => {
       if (!keyboard) return;
       const poster = posters[ids.indexOf(target.id)];
@@ -432,19 +465,19 @@ import { stopWallPainting } from './mural.js';
     measure();
     if (!running) return;
     // Un enlace directo puede saltarse varias paradas al restaurar el scroll.
-    const destination = ids.indexOf(location.hash.slice(1));
-    if (destination >= 0) {
-      prepareScene(destination + 1);
-      // Firefox puede saltar al cartel antes de trasladar su id a la parada.
-      // Respeta la posición restaurada por el historial y los cambios de movimiento.
-      if (initial && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-        stops[destination].scrollIntoView({ behavior: 'instant' });
-      }
+    const id = location.hash.slice(1);
+    const destination = ids.indexOf(id);
+    if (destination >= 0) prepareScene(destination + 1);
+    // Al fijar el recorrido también cambia la posición de las secciones posteriores.
+    // Firefox puede haber saltado ya al destino con la geometría de la lista.
+    if (initial && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      const target = stops[destination] || sections.find(section => section.id === id);
+      target?.scrollIntoView({ behavior: 'instant' });
     }
     [header, view, projects, ...posters].forEach(item => observer.observe(item));
     draw();
   }
   enabled.addEventListener('change', () => setup());
-  window.addEventListener('scroll', requestDraw, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   setup(true);
 })();

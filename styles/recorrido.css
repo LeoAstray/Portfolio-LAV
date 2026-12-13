@@ -130,7 +130,8 @@
 .is-on .section-head {
   position: absolute;
   z-index: 1;
-  inset: clamp(1.1rem, 4svh, 3rem) var(--gutter) auto;
+  /* Reserva el extremo derecho para cambiar de idioma sin salir del cartel. */
+  inset: clamp(1.1rem, 4svh, 3rem) calc(var(--gutter) + 3.5rem) auto var(--gutter);
   flex-direction: row;
   align-items: center;
   margin: 0;
@@ -369,6 +370,10 @@
   }
   .is-on .section-head {
     top: 3.4svh;
+    right: var(--gutter);
+  }
+  .is-on .archive-open {
+    margin-right: 3.5rem;
   }
   .is-on .text-link {
     font-size: .78rem;
@@ -407,7 +412,7 @@
     padding-bottom: 6.4rem;
   }
   .is-on .section-head .marked-heading {
-    font-size: 10.6vw;
+    font-size: 9.3vw;
   }
 
 }

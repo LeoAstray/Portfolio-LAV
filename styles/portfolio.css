@@ -239,6 +239,12 @@ ul, ol {
   position: relative;
   font-size: .82rem;
 }
+.language-picker.is-pinned {
+  position: fixed;
+  top: .625rem;
+  right: var(--gutter);
+  background: var(--ink);
+}
 .language-picker summary {
   display: flex;
   align-items: center;

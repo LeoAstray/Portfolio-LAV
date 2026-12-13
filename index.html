@@ -27,13 +27,13 @@
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="assets/brand/lav.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/portfolio.css?v=5">
-  <link rel="stylesheet" href="styles/recorrido.css?v=4">
+  <link rel="stylesheet" href="styles/portfolio.css?v=6">
+  <link rel="stylesheet" href="styles/recorrido.css?v=5">
   <link rel="stylesheet" href="styles/galeria.css?v=3">
   <link rel="stylesheet" href="styles/ficha.css?v=3">
   <link rel="stylesheet" href="styles/archivo.css">
   <link rel="stylesheet" href="styles/portada.css">
-  <script type="module" src="scripts/portfolio.js?v=11"></script>
+  <script type="module" src="scripts/portfolio.js?v=12"></script>
   <script>
     // Mantén el fondo del muro hasta que los módulos preparen la primera escena.
     if ('noModule' in HTMLScriptElement.prototype && !location.hash &&
@@ -47,7 +47,7 @@
     }
   </script>
 </head>
-<body id="inicio">
+<body id="inicio" data-alt-id="home">
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
     <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
@@ -81,7 +81,7 @@
     </div>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" data-alt-id="content">
     <!-- El recorrido agrupa la portada y los carteles. En pantallas bajas se leen en orden vertical. -->
     <div class="walk">
       <div class="walk-view">
@@ -90,7 +90,7 @@
           <div class="wall-light" aria-hidden="true"></div>
           <div class="hero-inner">
             <div class="hero-copy">
-              <h1 id="nombre"><span>Leo Astray</span><span>Villanueva<span class="name-dot" aria-hidden="true">.</span></span></h1>
+              <h1 id="nombre" data-alt-id="name"><span>Leo Astray</span><span>Villanueva<span class="name-dot" aria-hidden="true">.</span></span></h1>
               <p class="hero-role">Desarrollador full-stack junior</p>
               <p class="hero-text">Backend con Java, desarrollo web y automatización de procesos.</p>
               <div class="hero-actions">
@@ -200,9 +200,9 @@
           </div>
         </section>
 
-        <section class="section projects wrap" id="proyectos" aria-labelledby="titulo-proyectos">
+        <section class="section projects wrap" id="proyectos" data-alt-id="projects" aria-labelledby="titulo-proyectos">
           <div class="section-head">
-            <h2 id="titulo-proyectos" class="marked-heading">Proyectos<span class="heading-dot">.</span></h2>
+            <h2 id="titulo-proyectos" data-alt-id="projects-title" class="marked-heading">Proyectos<span class="heading-dot">.</span></h2>
             <div class="project-actions">
               <button type="button" class="district-open" aria-haspopup="dialog" hidden>Ver esta foto <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
               <a class="text-link archive-open" href="https://github.com/LeoAstray?tab=repositories" data-sheet="galeria-proyectos"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg> Ver todos</a>
@@ -256,10 +256,10 @@
       </div>
     </div>
 
-    <div class="trajectory" id="trayectoria">
+    <div class="trajectory" id="trayectoria" data-alt-id="experience">
       <section class="section story wrap" aria-labelledby="titulo-experiencia">
         <div class="story-title">
-          <h2 id="titulo-experiencia">Experiencia<span class="heading-dot">.</span></h2>
+          <h2 id="titulo-experiencia" data-alt-id="experience-title">Experiencia<span class="heading-dot">.</span></h2>
           <p>E-commerce, soporte técnico y automatización.</p>
         </div>
         <ol class="record-list">
@@ -286,9 +286,9 @@
       </section>
     </div>
 
-    <section class="section story education wrap" id="formacion" aria-labelledby="titulo-formacion">
+    <section class="section story education wrap" id="formacion" data-alt-id="education" aria-labelledby="titulo-formacion">
       <div class="story-title">
-        <h2 id="titulo-formacion">Formación<span class="heading-dot">.</span></h2>
+        <h2 id="titulo-formacion" data-alt-id="education-title">Formación<span class="heading-dot">.</span></h2>
       </div>
       <ol class="record-list">
         <li>
@@ -310,7 +310,7 @@
     </section>
   </main>
 
-  <footer class="contact" id="contacto">
+  <footer class="contact" id="contacto" data-alt-id="contact">
     <div class="contact-inner wrap">
       <div class="contact-main">
         <div>
@@ -526,7 +526,7 @@
     </ol>
   </dialog>
 
-  <dialog class="district-viewer" id="fotos-del-barrio" aria-labelledby="district-title">
+  <dialog class="district-viewer" id="fotos-del-barrio" data-alt-id="neighbourhood-photos" aria-labelledby="district-title">
     <div class="district-header">
       <h2 id="district-title">A Coruña en fotos</h2>
       <form method="dialog"><button class="district-close" aria-label="Cerrar fotos" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
