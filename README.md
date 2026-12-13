@@ -10,6 +10,8 @@ El sitio está hecho con HTML, CSS y JavaScript y se publica en GitHub Pages.
 
 Las vistas previas en [español](assets/brand/portfolio-es.jpg) e [inglés](assets/brand/portfolio-en.jpg) usan una [fotografía de r2hox](https://commons.wikimedia.org/wiki/File:A_Coru%C3%B1a_-_201308_-_95_(9793003526).jpg) recortada y oscurecida, con el mural y el texto superpuestos. Ambas composiciones se comparten bajo [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 
+Los banners de LinkedIn en [español](assets/brand/linkedin-lav.png) e [inglés](assets/brand/linkedin-lav-en.png) miden 1584 × 396 píxeles. Ambos amplían y reinterpretan el fondo de r2hox y conservan la licencia [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+
 ## Ejecutar en local
 
 Con Python 3 instalado, abre una terminal en la raíz del repositorio y ejecuta este comando.
