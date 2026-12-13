@@ -4,7 +4,7 @@ El objetivo es que quien visite el sitio pueda identificar el perfil de Leo, con
 
 ## Punto de partida
 
-Las fases 1 y 2 están completas. De la fase 3 queda automatizar las comprobaciones de navegación e idiomas. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio y dónde está cada función. Las pruebas descritas aquí se pueden repetir manualmente. El repositorio todavía no incluye una batería de pruebas automatizadas.
+Las fases 1, 2 y 3 están completas. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio, dónde está cada función y cómo ejecutar las pruebas automáticas. Las comprobaciones manuales de cada entrega se conservan para futuras revisiones.
 
 ## 1. Navegación del recorrido
 
@@ -37,7 +37,7 @@ Al probar la primera visita, retrasa la carga de los módulos y comprueba que el
 
 Prueba en móvil y escritorio. Abre cada cartel, alterna las capturas con los botones y las flechas y comprueba los enlaces. Cierra con Escape y con la cruz en pruebas separadas. Desde «Ver todos», cambia a lista y abre una ficha. Al cerrarla debes volver al mismo proyecto de la lista. Al cerrar la galería se recupera el botón de acceso. Repite con movimiento reducido.
 
-## 3. En curso · Adaptación móvil y mantenimiento
+## 3. Adaptación móvil y mantenimiento
 
 Primera entrega. La cabecera mantiene el selector a la derecha del CV, las acciones comparten fila y el mural tiene su propio espacio en tabletas verticales. En móviles pequeños, el lienzo se adapta a la altura disponible sin reducir el ancho de los controles.
 
@@ -55,11 +55,15 @@ Para repetir la prueba, desactiva la caché en la pestaña Red, filtra por `asse
 
 Cuarta entrega. Las tarjetas para compartir usan el mural LAV y la fachada de A Coruña. Cada idioma tiene una imagen JPEG de 1200 × 630 en `assets/brand/`. Comprueba sin JavaScript que cada URL pública devuelve su propio título, descripción, URL canónica e imagen, y que los valores de Open Graph y Twitter coinciden.
 
-### Pendiente · Pruebas automáticas de navegación e idiomas
+### Quinta entrega · Pruebas automáticas de navegación e idiomas
 
-La entrega estará lista cuando se pueda ejecutar desde una copia limpia del repositorio con instrucciones reproducibles. Estos son los casos mínimos en español e inglés.
+La [batería de Playwright](../tests/portfolio.spec.js) cubre los siguientes casos en español e inglés.
 
 - Detectar enlaces internos sin destino, identificadores duplicados y referencias rotas de fichas o fotos. Distinguir las anclas del HTML de las que cambia el recorrido al iniciarse.
 - Comprobar que cabecera y pie descargan el mismo PDF del idioma correcto, que el selector funciona en ambos sentidos y que las rutas y versiones de hojas de estilo y módulos coinciden.
 - En un navegador, recorrer los carteles con teclado en ambos sentidos. Tras cada transición deben coincidir el cartel visible, el paso activo del mapa y la URL. Abrir también los enlaces directos y comprobar la lista con movimiento reducido.
 - Comprobar que un fallo deliberado en una copia temporal se detecta e identifica el idioma, el elemento y el resultado esperado. Documentar los requisitos y el comando de ejecución.
+
+Verificación local en una copia limpia con `npm ci` y `npm test`. Pasaron las 13 pruebas en Chrome, incluido el recorrido de ida y vuelta a 1280 × 900 y 390 × 680, la redirección de `en.html#proyectos` y la recuperación del foco al cerrar cada ficha con movimiento reducido. Al sustituir la foto de LAV por `foto-ausente` en la copia inglesa, solo falló EN y el mensaje identificó el cartel `lav`, su atributo `data-photo` y la figura con imagen que faltaba.
+
+Siguiente paso al modificar la web. Repetir las [pruebas automáticas](continuidad.md#pruebas-automáticas-de-navegación-e-idiomas) y las comprobaciones manuales de las interacciones afectadas. No quedan tareas pendientes en la fase 3.
