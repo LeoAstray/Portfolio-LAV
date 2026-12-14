@@ -136,7 +136,11 @@ Leo revisó el zoom en producción y detectó que el subrayado de Proyectos casi
 
 Pasaron las 60 pruebas seleccionadas de teclado, movimiento reducido, accesibilidad y versiones compartidas. La nueva prueba compara los carteles y la posición de los controles a 956 × 474, 478 × 237 y 320 × 200 píxeles CSS. Tras medir el título y el botón en el mismo fotograma, pasó dos veces por idioma en Chrome, Firefox, WebKit y Edge.
 
-Tras publicar el ajuste queda repetir la revisión de Proyectos con el zoom del navegador y confirmar la escucha con lector de pantalla siguiendo la [guía de continuidad](continuidad.md#revisión-de-accesibilidad). Las pruebas automáticas por sí solas no acreditan la conformidad WCAG 2.2 AA.
+Tras publicar [4875d06](https://github.com/LeoAstray/Portfolio-LAV/commit/4875d06), se compararon los dos HTML y la versión 9 de portfolio.css con el commit. Pasaron 32 comprobaciones en producción en Chrome, Firefox, WebKit y Edge, en ambos idiomas y con anchos de 320, 478, 640 y 956 píxeles CSS. Los tres carteles tienen las mismas dimensiones y el selector deja libre el enlace a la galería.
+
+En Chrome de escritorio en Windows se revisaron las capturas de Proyectos en ambos idiomas con zoom nativo al 200 % y al 400 % sobre un área de 1280 × 800. El subrayado queda separado de los controles. La página, el visor y la galería no presentaron desplazamiento horizontal. Al cerrar ambos diálogos con Escape, el foco volvió al botón o enlace de origen.
+
+Queda confirmar la escucha con lector de pantalla siguiendo la [guía de continuidad](continuidad.md#revisión-de-accesibilidad). Las pruebas automáticas por sí solas no acreditan la conformidad WCAG 2.2 AA.
 
 ### 4.5. Verificada en producción · SEO técnico e internacionalización
 
@@ -181,4 +185,6 @@ Con estos cambios pasaron las 192 pruebas locales en los cuatro navegadores. En 
 
 Tras el [despliegue de 5eaf513](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49316256713) pasaron los [cinco trabajos de GitHub Actions](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49316259383). Leo confirmó manualmente la recuperación del foco y el cierre rápido en español e inglés, en mosaico y lista, en un navegador. Las 32 pruebas automáticas de galería en producción pasaron en Chrome, Firefox, WebKit y Edge. Cubrieron el cierre inmediato, la vuelta al cartel tras recargar y el historial en ambas vistas e idiomas.
 
-Para cerrar la fase 4 queda verificar el ajuste de Proyectos en producción y completar la revisión manual de la 4.4.
+Tras el ajuste de zoom de 4875d06 pasaron los [cinco trabajos de GitHub Actions](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49372710501), incluidos los cuatro navegadores y Lighthouse.
+
+Para cerrar la fase 4 queda registrar la revisión con lector de pantalla de la 4.4 en español e inglés, con el lector, su versión, el navegador y el resultado.
