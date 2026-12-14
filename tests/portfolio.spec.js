@@ -18,6 +18,13 @@ async function leerPagina(page, ruta) {
       if (!id || ids.has(id)) errores.push(`id="${id}" debe ser único y no vacío`);
       ids.add(id);
     }
+    for (const atributo of ['aria-controls', 'aria-labelledby', 'aria-describedby']) {
+      for (const el of todos('[' + atributo + ']')) {
+        for (const id of el.getAttribute(atributo).split(/\s+/)) {
+          if (!ids.has(id)) errores.push(`${el.localName} ${atributo}="${id}" requiere un id existente`);
+        }
+      }
+    }
     for (const link of todos('[href^="#"]')) {
       const href = link.getAttribute('href');
       if (!ids.has(href.slice(1))) errores.push(`${link.localName} href="${href}" requiere un destino en el HTML`);
@@ -47,12 +54,44 @@ async function leerPagina(page, ruta) {
     return {
       errores, carteles,
       traducciones: todos('[data-alt-id]').map(el => [el.id, el.dataset.altId]),
-      fotos: todos('.district-viewer img[data-src]').flatMap(({ dataset }) =>
-        [dataset.src, dataset.bg, dataset.bgSmall].filter(Boolean)),
+      recursos: ['src', 'href', 'data-src', 'data-bg', 'data-bg-small'].flatMap(attr =>
+        todos('[' + attr + ']').map(el => el.getAttribute(attr))),
       estilos: todos('link[rel="stylesheet"]').map(link => link.getAttribute('href')),
       modulos: todos('script[type="module"][src]').map(script => script.getAttribute('src')),
     };
   }, await respuesta.text());
+}
+
+// Recorre las dependencias locales sin consultar sitios externos en CI.
+async function comprobarRecursos(request, baseURL, recursos) {
+  const local = new URL(baseURL).origin;
+  const pendientes = new Map();
+  function agregar(ruta, origen) {
+    if (!ruta || ruta.startsWith('#')) return;
+    const url = new URL(ruta, origen);
+    if (url.origin !== local) return;
+    url.hash = '';
+    if (!pendientes.has(url.href)) pendientes.set(url.href, origen);
+  }
+  for (const ruta of recursos) agregar(ruta, baseURL);
+  for (const [url, origen] of pendientes) {
+    const respuesta = await request.get(url, { maxRedirects: 0 });
+    const contexto = `${origen} → ${url}`;
+    expect(respuesta.status(), contexto + ' debe responder HTTP 200').toBe(200);
+    expect((await respuesta.body()).length, contexto + ' debe tener contenido').toBeGreaterThan(0);
+    const ruta = new URL(url).pathname;
+    if (ruta.endsWith('.css')) {
+      for (const [, archivo] of (await respuesta.text()).matchAll(/url\(\s*["']?([^"')\s]+)/g)) {
+        agregar(archivo, url);
+      }
+    }
+    if (ruta.endsWith('.js')) {
+      const codigo = await respuesta.text();
+      for (const [, modulo] of codigo.matchAll(/(?:import|from)\s*['"]([^'"]+)['"]/g)) agregar(modulo, url);
+      // El audio se resuelve desde el HTML, no desde el directorio del módulo.
+      for (const [, audio] of codigo.matchAll(/['"](assets\/audio\/[^'"]+)['"]/g)) agregar(audio, baseURL);
+    }
+  }
 }
 
 test('ES y EN comparten rutas y versiones de estilos y módulos', async ({ page }) => {
@@ -69,11 +108,11 @@ test('ES y EN comparten rutas y versiones de estilos y módulos', async ({ page 
 
 for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(idiomas)) {
   test.describe(idioma.toUpperCase(), () => {
-    test('destinos del HTML, fichas y fotos', async ({ page }) => {
-      const { errores, fotos, carteles } = await leerPagina(page, ruta);
+    test('destinos del HTML, fichas y fotos', async ({ page, baseURL }) => {
+      const { errores, recursos, carteles } = await leerPagina(page, ruta);
       expect(errores, `${idioma} · ${ruta}`).toEqual([]);
       expect(carteles.length).toBeGreaterThan(0);
-      for (const foto of fotos) expect((await page.request.get(foto)).ok(), foto).toBeTruthy();
+      await comprobarRecursos(page.request, baseURL, recursos);
     });
 
     async function paradas(page) {

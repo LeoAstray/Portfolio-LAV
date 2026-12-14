@@ -82,7 +82,7 @@ Para comprobar la carga, abre la pestaña Red sin caché, filtra por `assets/bar
 
 ## Pruebas automáticas de navegación, idiomas y accesibilidad
 
-Para ejecutar [las pruebas](../tests/portfolio.spec.js) instala Node.js 22.12 o posterior con npm y Python 3 (`python` en Windows, `python3` en macOS o Linux). La versión de Node.js la requiere `@axe-core/playwright`. La batería completa usa Google Chrome y Microsoft Edge estables instalados en el equipo, además de las versiones de Firefox y WebKit que descarga Playwright. La web sigue funcionando sin Node.js. Desde la raíz de una copia limpia, con el puerto 8000 libre, ejecuta lo siguiente.
+Para ejecutar [las pruebas](../tests/portfolio.spec.js) instala Node.js 24 con npm y Python 3 (`python` en Windows, `python3` en macOS o Linux). Usa la misma versión principal de Node.js que en GitHub Actions. La batería completa usa Google Chrome y Microsoft Edge estables instalados en el equipo, además de las versiones de Firefox y WebKit que descarga Playwright. La web sigue funcionando sin Node.js. Desde la raíz de una copia limpia, con el puerto 8000 libre, ejecuta lo siguiente.
 
 ```sh
 npm ci
@@ -97,6 +97,21 @@ Para una revisión rápida con el navegador de referencia basta con Chrome y `np
 Las pruebas leen el HTML original por HTTP antes de comprobar la navegación con JavaScript. Al añadir carteles, el orden y las anclas se deducen de los artículos de cada página. Si cambian las anclas de sección, revisa también la tabla anterior y los destinos esperados en `idiomas` dentro de las pruebas.
 
 Para reproducir el fallo de control, en una copia temporal cambia solo en `en.html` el atributo del cartel LAV a `data-photo="foto-ausente"`. Ejecuta `npm test -- --grep "destinos del HTML"`. Debe pasar ES y fallar EN indicando el cartel, la referencia y el destino esperado. Restaura la copia antes de repetir la batería completa.
+
+## Integración continua
+
+El flujo [Comprobar portfolio](../.github/workflows/portfolio.yml) se ejecuta en cada push a `main`, en las solicitudes de cambios dirigidas a esa rama y desde «Run workflow» en GitHub Actions. Las ejecuciones nuevas sustituyen a las anteriores de la misma referencia. El flujo solo necesita lectura del repositorio. La publicación de GitHub Pages sigue siendo independiente.
+
+Hay cuatro trabajos de Playwright en Ubuntu 24.04, uno por navegador, y un quinto trabajo para Lighthouse en Chrome. Para repetir las comprobaciones en otro equipo, sigue la instalación anterior y ejecuta desde la raíz, por separado, los dos comandos siguientes.
+
+```sh
+npm test -- --forbid-only
+npm run rendimiento
+```
+
+Para reproducir el trabajo de un navegador concreto, usa por ejemplo `npm test -- --project=edge --workers=1 --forbid-only --reporter=list,github`. En Linux, el flujo instala el navegador con `npx playwright install --with-deps msedge`. Los demás usan `chrome`, `firefox` o `webkit`. El resumen de cada fallo indica la prueba y el navegador. Busca el idioma y revisa el selector, la URL o el atributo y el valor esperado en el registro. Las pruebas de recursos siguen las rutas locales de los HTML, los estilos y las importaciones de módulos, incluidos fondos, fuentes, audios y CV.
+
+[El control de rendimiento](../tests/rendimiento.mjs) abre Chrome sin ventana y sirve el sitio en un puerto local libre con gzip para los archivos de texto. Usa la mediana de tres cargas por idioma y perfil. Exige una puntuación de rendimiento de al menos 95 en móvil y 98 en escritorio, además de SEO 100. En móvil comprueba también LCP de hasta 2500 ms, transferencia de hasta 800 KiB y CLS de hasta 0,05. Si falla, revisa la métrica del perfil afectado y repite el comando sin otras pruebas pesadas en paralelo.
 
 ## Revisión de accesibilidad
 

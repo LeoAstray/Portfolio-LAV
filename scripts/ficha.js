@@ -104,7 +104,22 @@ function closeSheet() {
   const { sheet, link } = active;
   active = null;
   sheet.close();
-  link.focus({ preventScroll: true });
+  // El salto inicial al fragmento puede ocurrir después de DOMContentLoaded.
+  // Al recargar, deja que el recorrido active el cartel antes de enfocarlo.
+  const restoreFocus = () => requestAnimationFrame(() => {
+    // Firefox puede conservar brevemente el foco en el botón de la ficha cerrada.
+    const focused = document.activeElement;
+    if (!active && (focused === document.body || sheet.contains(focused))) {
+      link.focus({ preventScroll: true });
+    }
+  });
+  if (document.readyState !== 'complete') {
+    window.addEventListener('pageshow', restoreFocus, { once: true });
+  } else if (link.closest('[inert]')) {
+    restoreFocus();
+  } else {
+    link.focus({ preventScroll: true });
+  }
 }
 
 // Solo se retrocede si la apertura creó una entrada en esta pestaña.

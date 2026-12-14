@@ -2,10 +2,13 @@
   "name": "portfolio-lav",
   "private": true,
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "rendimiento": "node tests/rendimiento.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.0",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.8.0"
   }
 }

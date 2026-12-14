@@ -144,7 +144,7 @@ Lighthouse 13.8.0 obtuvo 100 en SEO en las dos páginas locales, tanto en móvil
 
 Tras el [despliegue de 05850a5](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49161942404), las dos páginas y el [sitemap público](https://leoastray.github.io/Portfolio-LAV/sitemap.xml) coincidieron con el commit. Pasaron 12 pruebas sin JavaScript en Chrome, Firefox, WebKit y Edge, incluidas las tarjetas sociales y sus imágenes. Se contrastaron los dos JSON-LD publicados con Schema.org. Lighthouse SEO dio 100 en ambos idiomas y perfiles, móvil y escritorio.
 
-### 4.6. Verificada en local · Enlaces compartibles de proyectos
+### 4.6. Publicada con una corrección local pendiente · Enlaces compartibles de proyectos
 
 Las cuatro fichas tienen [enlaces localizados](continuidad.md#enlaces-a-fichas) y un botón para copiarlos. Si el navegador bloquea la copia, la URL queda seleccionada. Se conservan las anclas de las secciones y los carteles. Al recargar se recupera el origen de la ficha. En una visita directa, al cerrar se muestra el cartel o la entrada de la API de cine en el mosaico.
 
@@ -152,10 +152,18 @@ Pasaron las 168 pruebas en Chrome, Firefox, WebKit y Edge. Las 40 de [fichas](..
 
 En Chrome a 390 × 680 se probaron los ocho enlaces con y sin movimiento reducido, la correspondencia entre idiomas y la vuelta al mural. Se comprobó el bote sobre 44 controles y enlaces por idioma y el cursor nativo con movimiento reducido. Se verificaron los cuatro repositorios públicos, la participación de Leo y los destinos de la guía de Spring y del código de la API de cine.
 
-Tras publicar la 4.6, abrir los enlaces en ambas URL de GitHub Pages, probar la copia en HTTPS y repetir la navegación desde cartel y galería antes de empezar la 4.7.
+Tras el [despliegue de 0f867bb](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49168056325), los dos HTML, los módulos y el estilo de las fichas coincidieron con el commit. Se comprobó la copia real por HTTPS en Chrome para los ocho enlaces. Pasaron 39 de las 40 pruebas públicas. En Edge se reprodujo una pérdida intermitente de foco al cerrar LAV inmediatamente después de recargar. La corrección y su prueba de regresión se incluyen en la 4.7.
 
-### 4.7. Pendiente · Integración continua y control de regresiones
+### 4.7. Verificada en local · Integración continua y control de regresiones
 
-Configurar GitHub Actions para ejecutar las pruebas de navegación y accesibilidad y revisar recursos, metadatos, referencias internas y rendimiento en cada actualización configurada. Identificar navegador, idioma, elemento y resultado esperado en los fallos.
+El [flujo de GitHub Actions](../.github/workflows/portfolio.yml) ejecuta las pruebas de navegación, fichas, accesibilidad y SEO en Chrome, Firefox, WebKit y Edge. Se amplió la comprobación de referencias ARIA y recursos locales. Un trabajo separado comprueba el rendimiento y el SEO con Lighthouse. Las instrucciones para repetirlos están en la [guía de continuidad](continuidad.md#integración-continua).
 
-Documentar en la guía cómo repetir las comprobaciones desde otro equipo. Verificar una ejecución correcta y un fallo controlado. Mantener la web estática sin depender de Node.js para visitarla y sin automatizar commits ni decisiones de publicación.
+Se reprodujo la pérdida de foco de la 4.6 en los dos idiomas cerrando LAV durante la carga. El cierre espera a que el cartel pueda recibir el foco y respeta cualquier cambio de foco del visitante. La prueba de cierre inmediato y la de referencias pasaron en los cuatro navegadores.
+
+Validación local del 14 de diciembre de 2026. Se comprobó el flujo con actionlint 1.7.12. En una copia temporal se instalaron las dependencias con `npm ci` y se cambió únicamente la referencia de la foto de LAV en inglés a `foto-ausente`. Chrome pasó ES y falló EN con código 1. El informe identificó el cartel, el atributo y la figura que faltaba. Después se restauró el HTML.
+
+Con el HTML restaurado y la corrección final de foco, pasaron las 176 pruebas en la copia limpia. Se comprobó el cierre inmediato 25 veces en Firefox. En Chrome se verificó el bote sobre 44 controles y enlaces por idioma, y el cursor nativo con movimiento reducido.
+
+Medianas de tres cargas locales por idioma y perfil con Lighthouse 13.8.0. Rendimiento móvil de 97 / 98 en ES / EN y 100 / 100 en escritorio. LCP móvil de 2,41 / 2,33 s, transferencia de unos 460 KiB y CLS inferior a 0,002 en ambos idiomas. SEO de 100 en los cuatro casos.
+
+Después de publicar, comprobar la primera ejecución en GitHub Actions y repetir en ambas páginas públicas el cierre rápido de LAV, especialmente en Edge y Firefox. Para cerrar la fase 4 también quedan las comprobaciones manuales de zoom y lector de pantalla de la 4.4.

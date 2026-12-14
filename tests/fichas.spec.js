@@ -38,6 +38,23 @@ for (const [lang, ruta, proyectos] of [['ES', '/', '#proyectos'], ['EN', '/en.ht
     }
   });
 
+  test(lang + ' · cierre inmediato antes del primer fotograma del cartel', async ({ page }) => {
+    await page.goto(ruta + proyectos);
+    const cartel = page.locator('.project-lav .project-link');
+    const id = await cartel.getAttribute('data-sheet');
+    // Reproduce el cierre antes de que el recorrido actualice la parada activa.
+    await page.goto('about:blank');
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('.project-sheet[open] .district-close').click();
+      });
+    });
+    await page.goto(ruta + '#' + id);
+    await expect(page).toHaveURL(ruta + '#lav');
+    await expect(cartel).toBeFocused();
+    await expect(cartel).toBeInViewport();
+  });
+
   test(lang + ' · historial de ficha desde cartel y copia manual', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
     await page.goto(ruta + '#lav');
