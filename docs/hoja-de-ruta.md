@@ -156,7 +156,7 @@ Tras el [despliegue de 0f867bb](https://github.com/LeoAstray/Portfolio-LAV/actio
 
 Tras publicar `f5fffe5`, las ocho pruebas de enlaces directos y cierre inmediato de LAV pasaron en las dos páginas públicas con Edge y Firefox.
 
-### 4.7. Correcciones pendientes de publicar · Integración continua y control de regresiones
+### 4.7. Verificada en producción · Integración continua y control de regresiones
 
 El [flujo de GitHub Actions](../.github/workflows/portfolio.yml) ejecuta las pruebas de navegación, fichas, accesibilidad y SEO en Chrome, Firefox, WebKit y Edge. Se amplió la comprobación de referencias ARIA y recursos locales. Un trabajo separado comprueba el rendimiento y el SEO con Lighthouse. Las instrucciones para repetirlos están en la [guía de continuidad](continuidad.md#integración-continua).
 
@@ -175,4 +175,6 @@ El [despliegue de Pages](https://github.com/LeoAstray/Portfolio-LAV/actions/runs
 
 Con estos cambios pasaron las 192 pruebas locales en los cuatro navegadores. En WebKit también pasaron 12 comprobaciones de cierre y recarga sobre las páginas públicas sustituyendo únicamente el módulo de fichas por la copia local en el navegador de prueba.
 
-Después del siguiente push, verificar los cinco trabajos de GitHub Actions y la vuelta a la galería en producción. Para cerrar la fase 4 también quedan las comprobaciones manuales de zoom y lector de pantalla de la 4.4.
+Tras el [despliegue de 5eaf513](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49316256713) pasaron los [cinco trabajos de GitHub Actions](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49316259383). Leo confirmó manualmente la recuperación del foco y el cierre rápido en español e inglés, en mosaico y lista, en un navegador. Las 32 pruebas automáticas de galería en producción pasaron en Chrome, Firefox, WebKit y Edge. Cubrieron el cierre inmediato, la vuelta al cartel tras recargar y el historial en ambas vistas e idiomas.
+
+Para cerrar la fase 4 quedan las comprobaciones manuales de zoom y lector de pantalla de la 4.4.
