@@ -217,38 +217,46 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
       await expect(page.locator('.hero .district-open')).toBeFocused();
     });
 
-    test('lista y fichas con movimiento reducido', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      const fondos = new Set();
-      page.on('request', request => {
-        const path = new URL(request.url()).pathname;
-        if (path.startsWith('/assets/barrio/')) fondos.add(path.slice(1));
+    for (const [width, height] of [[1280, 720], [390, 680]]) {
+      test(`lista y fichas con movimiento reducido a ${width} px`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const fondos = new Set();
+        page.on('request', request => {
+          const path = new URL(request.url()).pathname;
+          if (path.startsWith('/assets/barrio/')) fondos.add(path.slice(1));
+        });
+        const recorrido = await paradas(page);
+        await page.goto(ruta + '#' + proyectos);
+        await expect(page.locator('.walk-nav')).toBeHidden();
+        await expect(page.locator('.projects')).toHaveId(proyectos);
+        for (const { id, indice, ficha, hash } of recorrido) {
+          const cartel = page.locator('.project-grid article').nth(indice);
+          await expect(cartel).toHaveId(id);
+          const enlace = cartel.locator('.project-link');
+          // En escritorio dos carteles pueden compartir fila. El enlace directo
+          // distingue sus anclas. En móvil se llega a cada fila por desplazamiento.
+          if (width === 1280) await page.goto(ruta + hash);
+          else await cartel.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+          await expect(page).toHaveURL(ruta + hash);
+          await expect(enlace).toBeInViewport();
+          await enlace.press('Enter');
+          const dialogo = page.locator('dialog[open]');
+          await expect(dialogo).toHaveId(ficha);
+          await expect(page).toHaveURL(ruta + '#' + ficha);
+          await page.keyboard.press('Escape');
+          await expect(dialogo).toHaveCount(0);
+          await expect(enlace).toBeFocused();
+          await expect(page).toHaveURL(ruta + hash);
+        }
+        const fachada = await page.locator('.hero .district-open').evaluate(button => {
+          const { src, bg, bgSmall } = document.getElementById(button.dataset.photo).querySelector('img').dataset;
+          return [src, bg, bgSmall];
+        });
+        expect(fondos.size).toBe(1);
+        expect(fachada).toContain([...fondos][0]);
       });
-      const recorrido = await paradas(page);
-      await page.goto(ruta + '#' + proyectos);
-      await expect(page.locator('.walk-nav')).toBeHidden();
-      await expect(page.locator('.projects')).toHaveId(proyectos);
-      for (const { id, indice, ficha } of recorrido) {
-        const cartel = page.locator('.project-grid article').nth(indice);
-        await expect(cartel).toHaveId(id);
-        const enlace = cartel.locator('.project-link');
-        await enlace.scrollIntoViewIfNeeded();
-        await expect(enlace).toBeInViewport();
-        await enlace.press('Enter');
-        const dialogo = page.locator('dialog[open]');
-        await expect(dialogo).toHaveId(ficha);
-        await page.keyboard.press('Escape');
-        await expect(dialogo).toHaveCount(0);
-        await expect(enlace).toBeFocused();
-        await expect(page).toHaveURL(ruta + '#' + proyectos);
-      }
-      const fachada = await page.locator('.hero .district-open').evaluate(button => {
-        const { src, bg, bgSmall } = document.getElementById(button.dataset.photo).querySelector('img').dataset;
-        return [src, bg, bgSmall];
-      });
-      expect(fondos.size).toBe(1);
-      expect(fachada).toContain([...fondos][0]);
-    });
+    }
 
     test('desplazamiento nativo y URL sin entradas adicionales', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });

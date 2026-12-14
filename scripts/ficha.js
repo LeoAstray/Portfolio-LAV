@@ -58,8 +58,7 @@ let active;
 // Una galería reconstruida al recargar no siempre tiene un foco previo.
 function dismissArchive(event) {
   event.preventDefault();
-  archive.close();
-  archiveLink.focus({ preventScroll: true });
+  closeDialog(archive, archiveLink);
 }
 archive.addEventListener('cancel', dismissArchive);
 archive.querySelector('form[method="dialog"]').addEventListener('submit', dismissArchive);
@@ -103,13 +102,17 @@ function openSheet(sheet, origin) {
 function closeSheet() {
   const { sheet, link } = active;
   active = null;
-  sheet.close();
+  closeDialog(sheet, link);
+}
+
+function closeDialog(dialog, link) {
+  dialog.close();
   // El salto inicial al fragmento puede ocurrir después de DOMContentLoaded.
   // Al recargar, deja que el recorrido active el cartel antes de enfocarlo.
   const restoreFocus = () => requestAnimationFrame(() => {
     // Firefox puede conservar brevemente el foco en el botón de la ficha cerrada.
     const focused = document.activeElement;
-    if (!active && (focused === document.body || sheet.contains(focused))) {
+    if (!active && !dialog.open && (focused === document.body || focused.closest('dialog:not([open])'))) {
       link.focus({ preventScroll: true });
     }
   });

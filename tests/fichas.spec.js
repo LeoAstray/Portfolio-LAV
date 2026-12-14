@@ -78,6 +78,22 @@ for (const [lang, ruta, proyectos] of [['ES', '/', '#proyectos'], ['EN', '/en.ht
     await expect(page).toHaveURL(ruta + '#lav');
   });
 
+  test(lang + ' · cierre inmediato de ficha y galería durante la carga', async ({ page }) => {
+    await page.goto(ruta + proyectos);
+    const id = await page.locator('.project-archive [data-sheet]').last().getAttribute('data-sheet');
+    await page.goto('about:blank');
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('.project-sheet[open] .district-close').click();
+        document.querySelector('.project-archive[open] .district-close').click();
+      });
+    });
+    await page.goto(ruta + '#' + id);
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(page.locator('.archive-open')).toBeFocused();
+    await expect(page).toHaveURL(ruta + proyectos);
+  });
+
   test(lang + ' · la galería vuelve al cartel de origen tras recargar', async ({ page }) => {
     await page.goto(ruta + '#spring-boot');
     const abrir = page.locator('.archive-open');

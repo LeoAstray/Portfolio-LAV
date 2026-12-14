@@ -144,7 +144,7 @@ Lighthouse 13.8.0 obtuvo 100 en SEO en las dos páginas locales, tanto en móvil
 
 Tras el [despliegue de 05850a5](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49161942404), las dos páginas y el [sitemap público](https://leoastray.github.io/Portfolio-LAV/sitemap.xml) coincidieron con el commit. Pasaron 12 pruebas sin JavaScript en Chrome, Firefox, WebKit y Edge, incluidas las tarjetas sociales y sus imágenes. Se contrastaron los dos JSON-LD publicados con Schema.org. Lighthouse SEO dio 100 en ambos idiomas y perfiles, móvil y escritorio.
 
-### 4.6. Publicada con una corrección local pendiente · Enlaces compartibles de proyectos
+### 4.6. Verificada en producción · Enlaces compartibles de proyectos
 
 Las cuatro fichas tienen [enlaces localizados](continuidad.md#enlaces-a-fichas) y un botón para copiarlos. Si el navegador bloquea la copia, la URL queda seleccionada. Se conservan las anclas de las secciones y los carteles. Al recargar se recupera el origen de la ficha. En una visita directa, al cerrar se muestra el cartel o la entrada de la API de cine en el mosaico.
 
@@ -154,7 +154,9 @@ En Chrome a 390 × 680 se probaron los ocho enlaces con y sin movimiento reducid
 
 Tras el [despliegue de 0f867bb](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49168056325), los dos HTML, los módulos y el estilo de las fichas coincidieron con el commit. Se comprobó la copia real por HTTPS en Chrome para los ocho enlaces. Pasaron 39 de las 40 pruebas públicas. En Edge se reprodujo una pérdida intermitente de foco al cerrar LAV inmediatamente después de recargar. La corrección y su prueba de regresión se incluyen en la 4.7.
 
-### 4.7. Verificada en local · Integración continua y control de regresiones
+Tras publicar `f5fffe5`, las ocho pruebas de enlaces directos y cierre inmediato de LAV pasaron en las dos páginas públicas con Edge y Firefox.
+
+### 4.7. Correcciones pendientes de publicar · Integración continua y control de regresiones
 
 El [flujo de GitHub Actions](../.github/workflows/portfolio.yml) ejecuta las pruebas de navegación, fichas, accesibilidad y SEO en Chrome, Firefox, WebKit y Edge. Se amplió la comprobación de referencias ARIA y recursos locales. Un trabajo separado comprueba el rendimiento y el SEO con Lighthouse. Las instrucciones para repetirlos están en la [guía de continuidad](continuidad.md#integración-continua).
 
@@ -166,4 +168,11 @@ Con el HTML restaurado y la corrección final de foco, pasaron las 176 pruebas e
 
 Medianas de tres cargas locales por idioma y perfil con Lighthouse 13.8.0. Rendimiento móvil de 97 / 98 en ES / EN y 100 / 100 en escritorio. LCP móvil de 2,41 / 2,33 s, transferencia de unos 460 KiB y CLS inferior a 0,002 en ambos idiomas. SEO de 100 en los cuatro casos.
 
-Después de publicar, comprobar la primera ejecución en GitHub Actions y repetir en ambas páginas públicas el cierre rápido de LAV, especialmente en Edge y Firefox. Para cerrar la fase 4 también quedan las comprobaciones manuales de zoom y lector de pantalla de la 4.4.
+El [despliegue de Pages](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49232616431) terminó correctamente. En la [primera ejecución de integración continua](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49232619559) pasaron Chrome, Firefox y Lighthouse. Hubo dos fallos.
+
+- En Edge, la prueba inglesa con movimiento reducido esperaba volver a la sección inicial incluso al llegar a Spring Boot. Ahora verifica el ancla de cada cartel antes de abrir la ficha y al cerrarla, con enlaces directos en escritorio y desplazamiento en móvil.
+- En WebKit, el botón de la galería perdía el foco al cerrar después de recargar. La galería y las fichas comparten la devolución de foco cuando la parada ya admite interacción. La nueva prueba reproduce el cierre inmediato de los dos diálogos en ambos idiomas.
+
+Con estos cambios pasaron las 192 pruebas locales en los cuatro navegadores. En WebKit también pasaron 12 comprobaciones de cierre y recarga sobre las páginas públicas sustituyendo únicamente el módulo de fichas por la copia local en el navegador de prueba.
+
+Después del siguiente push, verificar los cinco trabajos de GitHub Actions y la vuelta a la galería en producción. Para cerrar la fase 4 también quedan las comprobaciones manuales de zoom y lector de pantalla de la 4.4.
