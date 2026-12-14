@@ -880,9 +880,23 @@ ul, ol {
 }
 
 /* Carteles de proyectos */
+.walk:not(.is-on) .section-head {
+  flex-wrap: wrap;
+  row-gap: 1.6rem;
+}
+.walk:not(.is-on) .project-actions {
+  /* Deja libre el espacio del selector de idioma al hacer scroll. */
+  padding-inline-end: 3.75rem;
+  justify-content: flex-start;
+}
+@media (max-height: 20rem) {
+  .walk:not(.is-on) .projects {
+    padding-block-start: 1.6rem;
+  }
+}
 .project-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.4rem, 4.5vw, 4.5rem);
 }
 .project-spring {

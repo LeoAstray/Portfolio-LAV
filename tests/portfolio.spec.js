@@ -258,6 +258,35 @@ for (const [idioma, { ruta, inicio, proyectos, secciones }] of Object.entries(id
       });
     }
 
+    test('carteles y controles de proyectos con zoom', async ({ page }) => {
+      for (const [width, height] of [[956, 474], [478, 237], [320, 200]]) {
+        await page.setViewportSize({ width, height });
+        await page.goto(ruta + '#' + proyectos);
+        await expect(page.locator('.language-picker')).toHaveClass(/is-pinned/);
+        await page.evaluate(() => document.fonts.ready);
+
+        const carteles = await page.locator('.project-poster').evaluateAll(elementos =>
+          elementos.map(el => [el.offsetWidth, el.offsetHeight]));
+        for (const [ancho, alto] of carteles) {
+          expect(Math.abs(ancho - carteles[0][0])).toBeLessThanOrEqual(1);
+          expect(Math.abs(alto - carteles[0][1])).toBeLessThanOrEqual(1);
+        }
+
+        const selector = await page.locator('.language-picker summary').boundingBox();
+        const galeria = await page.locator('.project-actions .archive-open').boundingBox();
+        expect(galeria.x + galeria.width).toBeLessThan(selector.x);
+        if (width <= 478) {
+          // Mide ambos elementos en el mismo fotograma durante el salto al ancla.
+          const espacio = await page.locator('.projects .section-head').evaluate(cabecera => {
+            const titulo = cabecera.querySelector('h2').getBoundingClientRect();
+            const foto = cabecera.querySelector('.district-open').getBoundingClientRect();
+            return foto.top - titulo.bottom;
+          });
+          expect(espacio).toBeGreaterThanOrEqual(20);
+        }
+      }
+    });
+
     test('desplazamiento nativo y URL sin entradas adicionales', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       const recorrido = await paradas(page);
