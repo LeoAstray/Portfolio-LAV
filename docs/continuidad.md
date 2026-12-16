@@ -25,6 +25,13 @@ Abre la carpeta `Portfolio-LAV` completa en el editor. El historial de la conver
 
 Las [reglas de mantenimiento](../AGENTS.md) recogen las decisiones que conviene conservar. La [hoja de ruta](hoja-de-ruta.md) contiene el estado de las entregas y sus pruebas. Los cambios sin confirmar o sin subir desde el otro equipo solo están en aquella copia.
 
+## Dejar el trabajo preparado para otra sesión
+
+1. Cuando se acuerde un cambio, registra el plan y sus motivos en la entrega correspondiente de la hoja de ruta. Separa las ideas pendientes de decisión de las tareas acordadas. Indica en qué orden abordarlas y cómo verificar el resultado.
+2. Si cambia un procedimiento, actualiza los pasos en esta guía. Si cambia una norma de trabajo, actualiza [AGENTS.md](../AGENTS.md).
+3. Antes de parar, revisa el [punto de partida](hoja-de-ruta.md#punto-de-partida). Debe indicar desde dónde continuar y enlazar las instrucciones. En la entrega deja los resultados locales y públicos por separado, los fallos reproducibles y cualquier prueba o decisión pendiente de Leo.
+4. Comprueba con `git status -sb` qué archivos quedan en este equipo. Solo Leo hace los commits. Para que el plan llegue a otra copia, incluye la documentación en el commit y comprueba que se ha subido al repositorio.
+
 ## Dónde editar
 
 | Parte | Archivos y referencias |
@@ -123,7 +130,23 @@ Repite estas comprobaciones en ambos idiomas y anota navegador, dispositivo, res
 2. Selecciona tinta, mueve el aerosol con las flechas, mantén Espacio para pintar y borra los trazos. Repite con movimiento reducido y comprueba la lista de proyectos, sin giro ni intro automática.
 3. Abre el visor, cambia de foto con las flechas y cierra con Escape. Prueba cada ficha desde el cartel y desde la galería cuando exista. Alterna mosaico y lista. Usa tanto la cruz como Escape y comprueba el retorno al enlace de origen y la URL.
 4. Amplía la fuente predeterminada de 16 a 32 px. Por separado, con una ventana de 1280 × 800, prueba el zoom del navegador al 200 % y al 400 %. Comprueba que puedes leer sin desplazamiento horizontal, llegar a los enlaces y cerrar los diálogos sin que el encabezado tape el foco.
-5. Con NVDA en Firefox o VoiceOver en Safari, recorre encabezados, regiones y controles. Escucha el idioma actual, el nombre del mural, sus instrucciones y la confirmación de borrado. En Experiencia comprueba que se entienden las etiquetas antes y después, 5 h y 30 min y el ahorro diario sin depender de las barras. Comprueba los anuncios de foto, tinta, vista y captura seleccionadas, el nombre de cada diálogo y la vuelta al control de origen. Registra el lector y su versión.
+5. Completa la [prueba con lector de pantalla](#prueba-con-lector-de-pantalla) con NVDA en Firefox o VoiceOver en Safari.
+
+### Prueba con lector de pantalla
+
+En Windows, abre Firefox al 100 % de zoom y ejecuta [NVDA](https://www.nvaccess.org/download/). Puedes elegir «Continuar ejecución» para probarlo sin instalarlo. Anota la versión del lector. Repite la lista sin ratón en [español](https://leoastray.github.io/Portfolio-LAV/) y en [inglés](https://leoastray.github.io/Portfolio-LAV/en.html).
+
+En la configuración habitual de [NVDA](https://download.nvaccess.org/documentation/userGuide.html), usa Insert como tecla NVDA. Tab y Mayús+Tab recorren controles, Intro los activa y Escape cierra diálogos. Insert+Tab anuncia el foco, Ctrl interrumpe la voz e Insert+Q seguido de Intro cierra el lector. Los atajos siguientes corresponden a NVDA.
+
+| Zona | Qué hacer y qué debe oírse |
+| --- | --- |
+| Navegación | Desde el principio de la página, pulsa Tab para oír «Saltar al contenido». En modo navegación, recorre los encabezados con H y las regiones con D. Identifica el idioma actual, el selector, la descarga del CV y el estado inicial del sonido. |
+| Mural | Escucha el nombre y las instrucciones. Alterna Tiza y Carbón y comprueba qué tinta se anuncia como seleccionada. Con el foco en el mural, mueve el aerosol con las flechas y mantén Espacio para pintar. Si las flechas leen texto, pulsa Insert+Espacio para cambiar al modo foco. Activa «Limpiar» y escucha «Trazos borrados». |
+| Visor y galería | Abre «Ver esta foto», cambia de foto e identifica la selección. En «Ver todos», alterna Mosaico y Lista y escucha qué vista queda activa. Abre una ficha y cambia de captura. Comprueba el nombre de cada diálogo y, tras cerrar con Escape, usa Insert+Tab para confirmar la vuelta al control de origen. |
+| Experiencia | En modo navegación, lee con flecha abajo. Deben entenderse los valores de antes (5 h), después (30 min) y el ahorro diario (4 h y media) sin ver las barras. |
+| Inglés | Repite todo el recorrido. Comprueba también el idioma de las instrucciones, los estados y las confirmaciones que se anuncian al interactuar. |
+
+Registra en la [hoja de ruta](hoja-de-ruta.md#punto-de-partida) la fecha, el sistema, el lector y su versión, el navegador, las páginas probadas y el resultado por idioma. Si algo falla, anota el control, las teclas pulsadas, qué se esperaba oír y qué se oyó. Deja pendiente la parte afectada hasta corregirla y repetirla.
 
 ## SEO e idiomas
 

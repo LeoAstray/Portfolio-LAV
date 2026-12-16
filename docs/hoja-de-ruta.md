@@ -4,7 +4,11 @@ El objetivo es que quien visite el sitio pueda identificar el perfil de Leo, con
 
 ## Punto de partida
 
-Las fases 1, 2 y 3 están completas. La fase 4 está en curso. La [guía de continuidad](continuidad.md) explica cómo abrir el sitio, dónde está cada función y cómo ejecutar las pruebas automáticas. Las comprobaciones manuales de cada entrega se conservan para futuras revisiones.
+Las fases 1, 2 y 3 están completas. En la fase 4 ya se verificaron en producción las entregas 4.1 a 4.7 salvo la escucha manual de la 4.4. La revisión de zoom está terminada.
+
+**Siguiente paso de Leo** — Realizar la [prueba con lector de pantalla](continuidad.md#prueba-con-lector-de-pantalla) en español e inglés y comunicar el entorno y los resultados. La guía incluye los atajos y lo que debe anunciar cada control.
+
+**Al recibir el resultado** — Registrarlo en la 4.4. Si hay incidencias, reproducirlas, corregirlas y repetir las pruebas afectadas en producción. Cuando ambas versiones estén comprobadas sin incidencias pendientes, cerrar la 4.4 y la fase 4 y actualizar este apartado.
 
 ## 1. Navegación del recorrido
 
@@ -66,7 +70,7 @@ La [batería de Playwright](../tests/portfolio.spec.js) cubre los siguientes cas
 
 Verificación local en una copia limpia con `npm ci` y `npm test`. Pasaron las 13 pruebas en Chrome, incluido el recorrido de ida y vuelta a 1280 × 900 y 390 × 680, la redirección de `en.html#proyectos` y la recuperación del foco al cerrar cada ficha con movimiento reducido. Al sustituir la foto de LAV por `foto-ausente` en la copia inglesa, solo falló EN y el mensaje identificó el cartel `lav`, su atributo `data-photo` y la figura con imagen que faltaba.
 
-Siguiente paso al modificar la web. Repetir las [pruebas automáticas](continuidad.md#pruebas-automáticas-de-navegación-e-idiomas) y las comprobaciones manuales de las interacciones afectadas. No quedan tareas pendientes en la fase 3.
+Al modificar la web, repetir las [pruebas automáticas](continuidad.md#pruebas-automáticas-de-navegación-idiomas-y-accesibilidad) y las comprobaciones manuales de las interacciones afectadas. No quedan tareas pendientes en la fase 3.
 
 ## 4. En curso · Calidad, compatibilidad y posicionamiento profesional
 
@@ -140,7 +144,12 @@ Tras publicar [4875d06](https://github.com/LeoAstray/Portfolio-LAV/commit/4875d0
 
 En Chrome de escritorio en Windows se revisaron las capturas de Proyectos en ambos idiomas con zoom nativo al 200 % y al 400 % sobre un área de 1280 × 800. El subrayado queda separado de los controles. La página, el visor y la galería no presentaron desplazamiento horizontal. Al cerrar ambos diálogos con Escape, el foco volvió al botón o enlace de origen.
 
-Queda confirmar la escucha con lector de pantalla siguiendo la [guía de continuidad](continuidad.md#revisión-de-accesibilidad). Las pruebas automáticas por sí solas no acreditan la conformidad WCAG 2.2 AA.
+Queda registrar la [prueba con lector de pantalla](continuidad.md#prueba-con-lector-de-pantalla) en producción. Las pruebas automáticas por sí solas no acreditan la conformidad WCAG 2.2 AA.
+
+| Idioma | Fecha, sistema, lector, versión y navegador | Resultado e incidencias |
+| --- | --- | --- |
+| Español | Por confirmar | Pendiente |
+| Inglés | Por confirmar | Pendiente |
 
 ### 4.5. Verificada en producción · SEO técnico e internacionalización
 
@@ -187,4 +196,4 @@ Tras el [despliegue de 5eaf513](https://github.com/LeoAstray/Portfolio-LAV/actio
 
 Tras el ajuste de zoom de 4875d06 pasaron los [cinco trabajos de GitHub Actions](https://github.com/LeoAstray/Portfolio-LAV/actions/runs/49372710501), incluidos los cuatro navegadores y Lighthouse.
 
-Para cerrar la fase 4 queda registrar la revisión con lector de pantalla de la 4.4 en español e inglés, con el lector, su versión, el navegador y el resultado.
+El [punto de partida](#punto-de-partida) recoge el siguiente paso y el criterio de cierre de la fase.

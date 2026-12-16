@@ -1,8 +1,9 @@
 # Mantenimiento del portfolio
 
 - Al empezar en otro equipo o conversación, lee la [guía de continuidad](docs/continuidad.md) y la [hoja de ruta](docs/hoja-de-ruta.md). Comprueba la rama y los cambios locales con `git status -sb` antes de editar. Respeta las modificaciones previas.
-- Antes de empezar o retomar una fase, revisa sus criterios en la hoja de ruta. Al terminar, anota allí lo hecho, lo comprobado y el siguiente paso. Si cambian las herramientas o la estructura, actualiza la guía de continuidad.
-- Registra en este archivo las políticas de mantenimiento y revisión. Reserva la hoja de ruta para avances, tareas pendientes y pruebas de cada entrega.
+- Antes de empezar o retomar una fase, revisa el punto de partida y los criterios de la entrega en la hoja de ruta. En cuanto se acuerde o cambie un plan, registra allí el objetivo, las decisiones y sus motivos, el orden de las tareas y cómo comprobar que están terminadas. Distingue las propuestas de los acuerdos.
+- Antes de pausar o entregar trabajo, incluso a mitad de una fase, actualiza el punto de partida y la entrega afectada. Anota qué se hizo, qué se probó en local o en producción, los resultados, los bloqueos y el siguiente paso concreto. Identifica qué depende de Leo. Mantén pendientes las pruebas sin confirmar.
+- Registra aquí las políticas de trabajo. Guarda en la guía de continuidad los procedimientos, herramientas y pasos para repetir las comprobaciones. Enlázalos desde la hoja de ruta para poder retomar el trabajo sin el historial del chat ni archivos temporales.
 - Solo Leo, el socio principal, realiza los commits. Nunca hagas un commit en su nombre. Al entregar cambios, propón siempre un título y una descripción para el commit.
 
 ## Identidad y contenido
